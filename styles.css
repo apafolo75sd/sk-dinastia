@@ -2026,17 +2026,60 @@ a {
 
 .map-zone-label {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 9.5px;
+  font-weight: 600;
   letter-spacing: 0.16em;
-  fill: rgba(28, 25, 22, 0.48);
+  fill: rgba(28, 25, 22, 0.5);
+  paint-order: stroke;
+  stroke: rgba(242, 236, 226, 0.92);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.map-river-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  fill: #4A6A62;
+  paint-order: stroke;
+  stroke: rgba(214, 225, 221, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .map-road-label {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 8.5px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  fill: rgba(88, 80, 71, 0.72);
+  letter-spacing: 0.1em;
+  fill: rgba(74, 64, 54, 0.78);
+  paint-order: stroke;
+  stroke: rgba(242, 236, 226, 0.92);
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+}
+
+.poi-leader {
+  stroke: rgba(28, 25, 22, 0.45);
+  stroke-width: 1.1;
+  stroke-dasharray: 2.5 2.5;
+  pointer-events: none;
+}
+
+.map-scale-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #1C1916;
+}
+
+.map-scale-sub {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  fill: rgba(28, 25, 22, 0.56);
 }
 
 .map-feature {
@@ -2120,12 +2163,20 @@ a {
   font-size: 12.5px;
   font-weight: 600;
   fill: #1C1916;
+  paint-order: stroke;
+  stroke: rgba(242, 236, 226, 0.96);
+  stroke-width: 4.8px;
+  stroke-linejoin: round;
 }
 
 .poi-sublabel {
   font-family: var(--font-sans);
   font-size: 10.5px;
-  fill: #585047;
+  fill: #524A41;
+  paint-order: stroke;
+  stroke: rgba(242, 236, 226, 0.96);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .map-route-line {
