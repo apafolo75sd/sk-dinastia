@@ -3660,11 +3660,16 @@ details[open] > summary .faq-item__icon::after {
    Vivid-Accent Minimalism & 3-Plan Walkable 3D Stage
    ========================================================================== */
 :root {
-  --signal: #EA4E1B;
-  --emerald: #22C55E;
-  --obsidian: #080808;
+  --signal: #B84E27;
+  --emerald: #2E8B57;
+  --obsidian: #0C0C0B;
   --ease-out-emil: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer-emil: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Keep native OS cursor crisp & distraction-free for mature 25+ homebuyers */
+.living-cursor {
+  display: none !important;
 }
 
 /* Tactile Emil Kowalski button press feedback globally */
@@ -3786,11 +3791,11 @@ details[open] > summary .faq-item__icon::after {
 /* Chipsa-Exact Top-Right Floating CTA Card (200x88px = 15.6% W x 11% H at 1280x800) */
 .hud-discuss-card {
   position: relative;
-  width: 200px;
+  width: 224px;
   height: 88px;
-  padding: 11px 14px 12px;
+  padding: 12px 14px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(20, 18, 16, 0.09);
+  border: 1px solid rgba(20, 18, 16, 0.12);
   background: #FFFFFF;
   color: #111111;
   text-align: left;
@@ -3798,14 +3803,14 @@ details[open] > summary .faq-item__icon::after {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 12px 32px rgba(18, 15, 12, 0.09);
-  transition: transform 0.28s var(--ease-out-emil), box-shadow 0.28s ease, border-color 0.25s ease;
+  box-shadow: 0 10px 28px rgba(18, 15, 12, 0.08);
+  transition: transform 0.26s var(--ease-out-emil), box-shadow 0.26s ease, border-color 0.25s ease;
 }
 
 .hud-discuss-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px rgba(18, 15, 12, 0.14);
-  border-color: rgba(234, 78, 27, 0.35);
+  box-shadow: 0 16px 36px rgba(18, 15, 12, 0.12);
+  border-color: rgba(184, 78, 39, 0.45);
 }
 
 .hud-discuss-card__avatar {
@@ -3839,32 +3844,23 @@ details[open] > summary .faq-item__icon::after {
   border-radius: 50%;
   background: var(--emerald);
   border: 2px solid #FFFFFF;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
-  animation: onlinePulse 2.4s ease-out infinite;
-}
-
-@keyframes onlinePulse {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
 .hud-discuss-card__meta {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6B645C;
+  letter-spacing: 0.03em;
+  color: #3A3631;
 }
 
 .hud-discuss-card__label {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: 0.08em;
+  line-height: 1.18;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #111111;
+  color: #0B0B0A;
 }
 
 /* Chipsa-Exact Mid-Left Morphing Menu Trigger (22px left, 50% vertical, 96x40px) */
@@ -4639,6 +4635,90 @@ body[data-active-chapter="home"] .hero[data-chapter="home"] {
 /* Clean breathing room below floating top HUD on chapter start sections */
 .chapter-lead-section {
   padding-top: clamp(128px, 14vh, 166px);
+}
+
+/* Quick 4-Card Buyer Access Hub (Home Chapter — Zero Button Hunting!) */
+.quick-hub {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.quick-hub__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.quick-hub__card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 14, 12, 0.12);
+  border-top: 2px solid var(--signal);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.28s var(--ease-out-emil), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.quick-hub__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 14, 12, 0.08);
+  border-color: var(--signal);
+}
+
+.quick-hub__num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--signal);
+  margin-bottom: 14px;
+}
+
+.quick-hub__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.12;
+  color: #0B0B0A;
+}
+
+.quick-hub__desc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #3A3631;
+  flex: 1;
+}
+
+.quick-hub__go {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* Smooth calm chapter fade instead of heavy theatrical blackout */
+#main {
+  transition: opacity 0.2s ease;
+}
+
+body.is-chapter-fade #main {
+  opacity: 0.18;
+}
+
+@media (max-width: 1120px) {
+  .quick-hub__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .quick-hub__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Chipsa-Style Full-Width Next-Chapter Transitioner */

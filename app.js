@@ -1488,6 +1488,13 @@ const TOUR_ITEMS = {
       }
     }, { passive: true });
 
+    window.addEventListener("chapterchange", () => {
+      running = false;
+      lastTs = 0;
+      currentY = window.scrollY;
+      targetY = window.scrollY;
+    });
+
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -1823,29 +1830,22 @@ const TOUR_ITEMS = {
         window.dispatchEvent(new Event("scroll"));
       }
 
-      if (!animate || !curtain || prefersReducedMotion.matches || sameChapter) {
+      if (!animate || prefersReducedMotion.matches || sameChapter) {
         finishSwitch();
         return;
       }
 
       if (transitioning) return;
       transitioning = true;
-      const meta = CHAPTER_META[chapter];
-      if (curtainNum) curtainNum.textContent = meta.num;
-      if (curtainTitle) curtainTitle.textContent = meta.label;
-
-      curtain.classList.remove("is-out");
-      curtain.classList.add("is-in");
+      document.body.classList.add("is-chapter-fade");
 
       window.setTimeout(() => {
         finishSwitch();
-        curtain.classList.remove("is-in");
-        curtain.classList.add("is-out");
-        window.setTimeout(() => {
-          curtain.classList.remove("is-out");
+        requestAnimationFrame(() => {
+          document.body.classList.remove("is-chapter-fade");
           transitioning = false;
-        }, 430);
-      }, 360);
+        });
+      }, 170);
     }
 
     // Intercept chapter links & cross-chapter anchor links globally
@@ -1884,7 +1884,6 @@ const TOUR_ITEMS = {
   initSmartChrome();
   initSmoothScroll();
   initScrollRail();
-  initLivingCursor();
   initLivingParallax();
   initScrollBackdrop();
   initLiveTour();

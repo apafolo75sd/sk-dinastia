@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" href="./styles.css?v=27">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,19 +121,19 @@
         </span>
         <span class="brand__text">
           <span class="brand__name">Династия</span>
-          <span class="brand__sub">Краснодар · 3D &amp; Дома</span>
+          <span class="brand__sub">Строительная компания · Краснодар</span>
         </span>
       </a>
 
       <nav class="nav hud-nav" aria-label="Основная навигация">
         <a href="#home" data-chapter-link="home" class="is-active">Главная</a>
+        <a href="#cases" data-chapter-link="cases">Дома и цены</a>
         <a href="#studio3d" data-chapter-link="studio3d">3D и видео</a>
-        <a href="#cases" data-chapter-link="cases">Объекты</a>
         <a href="#location" data-chapter-link="location">Карта</a>
-        <a href="#contact" data-chapter-link="contact">Стандарты и связь</a>
+        <a href="#contact" data-chapter-link="contact">Ипотека и контакты</a>
       </nav>
 
-      <!-- Chipsa-Exact Top-Right Floating CTA Card (200x88px, live online green dot) -->
+      <!-- Chipsa-Inspired Top-Right Floating Contact Card (Phone + Discuss House always 1 click away) -->
       <div class="hud-cta-wrap">
         <button
           type="button"
@@ -144,8 +144,8 @@
             <img src="./assets/img/tilda-logo-mark.png" width="34" height="34" alt="" aria-hidden="true">
             <i class="hud-online-dot" aria-hidden="true"></i>
           </span>
-          <span class="hud-discuss-card__meta">На связи</span>
-          <span class="hud-discuss-card__label">Обсудить<br>дом</span>
+          <span class="hud-discuss-card__meta">+7 (918) 777-77-84</span>
+          <span class="hud-discuss-card__label">Обсудить дом<br>с застройщиком</span>
         </button>
 
         <button
@@ -312,8 +312,8 @@
           <div class="hero__split">
             <div class="hero__split-left hero-intro-rise" style="--d: 0.64s;">
               <div class="hero__actions">
-                <a class="btn btn--primary" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="house-3d">3D-обзор и прогулка</a>
-                <a class="btn btn--outline" href="#cases" data-chapter-link="cases">Подобрать дом</a>
+                <a class="btn btn--primary" href="#cases" data-chapter-link="cases">Дома и цены</a>
+                <a class="btn btn--outline" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="house-3d">3D-обзор и прогулка</a>
               </div>
               <p class="hero__trust">
                 Напрямую от застройщика · Без комиссии · Личный показ вживую
@@ -428,7 +428,54 @@
 
           <div class="vision-quote-bar reveal">
             <p class="vision-quote">«Строим так, как строят для своей семьи: спокойно, капитально и на десятилетия.»</p>
-            <a class="btn btn--brass" href="#studio3d" data-chapter-link="studio3d">Перейти к 3D-обзору</a>
+            <a class="btn btn--brass" href="#cases" data-chapter-link="cases">Смотреть дома и цены</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.5. QUICK BUYER NAVIGATION HUB (ALL KEY ACTIONS IN 1 CLICK, ZERO HUNTING) -->
+      <section class="section surface-paper quick-hub" id="quickHub" data-chapter="home" aria-labelledby="quickHubTitle">
+        <div class="container">
+          <div class="section-head reveal" style="margin-bottom: 32px;">
+            <div>
+              <p class="eyebrow">Быстрый доступ</p>
+              <h2 class="section-title" id="quickHubTitle">
+                Всё для выбора дома — <em>в один клик</em>
+              </h2>
+            </div>
+            <p class="lead-text">
+              Переходите сразу в нужный раздел без долгой прокрутки: актуальные дома, 3D-планировки, карта Краснодара или условия ипотеки.
+            </p>
+          </div>
+
+          <div class="quick-hub__grid">
+            <a class="quick-hub__card" href="#cases" data-chapter-link="cases">
+              <span class="quick-hub__num">01</span>
+              <h3 class="quick-hub__title">Дома и цены</h3>
+              <p class="quick-hub__desc">12 реальных объектов и проектов · 65–140 м² · ориентир 6–8,6 млн ₽, фото и кадастр.</p>
+              <span class="quick-hub__go">Открыть каталог &rarr;</span>
+            </a>
+
+            <a class="quick-hub__card" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="house-3d">
+              <span class="quick-hub__num">02</span>
+              <h3 class="quick-hub__title">3D-планировки и видео</h3>
+              <p class="quick-hub__desc">3 проекта в 3D на 360°, снятие крыши, прогулка по комнатам и 4 живых видеообхода.</p>
+              <span class="quick-hub__go">Смотреть в 3D &rarr;</span>
+            </a>
+
+            <a class="quick-hub__card" href="#location" data-chapter-link="location">
+              <span class="quick-hub__num">03</span>
+              <h3 class="quick-hub__title">Карта Краснодара</h3>
+              <p class="quick-hub__desc">п. Индустриальный: школа, детсад, парки, ТЦ, выезд на М-4 и интерактивные Яндекс.Карты.</p>
+              <span class="quick-hub__go">Открыть карту &rarr;</span>
+            </a>
+
+            <a class="quick-hub__card" href="#contact" data-chapter-link="contact">
+              <span class="quick-hub__num">04</span>
+              <h3 class="quick-hub__title">Ипотека, стандарты и показ</h3>
+              <p class="quick-hub__desc">Паспорт качества конструктива, семейная ипотека, честный FAQ и прямая связь с нами.</p>
+              <span class="quick-hub__go">Условия и запись &rarr;</span>
+            </a>
           </div>
         </div>
       </section>
@@ -2082,7 +2129,7 @@
   </div>
 
   <script src="./assets/js/three.min.js" defer></script>
-  <script src="./assets/js/house3d.js?v=26" defer></script>
-  <script src="./app.js?v=26" defer></script>
+  <script src="./assets/js/house3d.js?v=27" defer></script>
+  <script src="./app.js?v=27" defer></script>
 </body>
 </html>
