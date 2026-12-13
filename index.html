@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=25">
+  <link rel="stylesheet" href="./styles.css?v=26">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -126,11 +126,11 @@
       </a>
 
       <nav class="nav hud-nav" aria-label="Основная навигация">
-        <a href="#live-tour">3D-проекты</a>
-        <a href="#collection">Объекты</a>
-        <a href="#location">Карта</a>
-        <a href="#standards">Стандарты</a>
-        <a href="#request">Контакты</a>
+        <a href="#home" data-chapter-link="home" class="is-active">Главная</a>
+        <a href="#studio3d" data-chapter-link="studio3d">3D и видео</a>
+        <a href="#cases" data-chapter-link="cases">Объекты</a>
+        <a href="#location" data-chapter-link="location">Карта</a>
+        <a href="#contact" data-chapter-link="contact">Стандарты и связь</a>
       </nav>
 
       <!-- Chipsa-Exact Top-Right Floating CTA Card (200x88px, live online green dot) -->
@@ -188,21 +188,21 @@
     <aside class="chipsa-menu__panel" role="dialog" aria-modal="true" aria-label="Навигация по сайту СК Династия">
       <div class="chipsa-menu__scroll">
         <div class="chipsa-menu__group">
-          <a class="chipsa-menu__link" href="#top" style="--mi: 0"><span>Главная</span></a>
-          <a class="chipsa-menu__link" href="#live-tour" data-jump-tour="house-3d" style="--mi: 1">
+          <a class="chipsa-menu__link" href="#home" data-chapter-link="home" style="--mi: 0"><span>Главная</span></a>
+          <a class="chipsa-menu__link" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="house-3d" style="--mi: 1">
             <span>3D-планировки</span>
             <em class="chipsa-menu__badge">360° · WALK</em>
           </a>
-          <a class="chipsa-menu__link" href="#live-tour" data-jump-tour="promo-build" style="--mi: 2"><span>Живой обзор</span></a>
-          <a class="chipsa-menu__link" href="#collection" style="--mi: 3"><span>Кейсы и дома</span></a>
+          <a class="chipsa-menu__link" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="promo-build" style="--mi: 2"><span>Живой обзор</span></a>
+          <a class="chipsa-menu__link" href="#cases" data-chapter-link="cases" style="--mi: 3"><span>Кейсы и дома</span></a>
         </div>
 
         <div class="chipsa-menu__group">
           <span class="chipsa-menu__eyebrow">( разделы )</span>
-          <a class="chipsa-menu__link" href="#location" style="--mi: 4"><span>Карта Краснодара</span></a>
-          <a class="chipsa-menu__link" href="#standards" style="--mi: 5"><span>Стандарты качества</span></a>
-          <a class="chipsa-menu__link" href="#purchase" style="--mi: 6"><span>Ипотека и покупка</span></a>
-          <a class="chipsa-menu__link" href="#faq" style="--mi: 7"><span>Частые вопросы</span></a>
+          <a class="chipsa-menu__link" href="#location" data-chapter-link="location" style="--mi: 4"><span>Карта Краснодара</span></a>
+          <a class="chipsa-menu__link" href="#standards" data-chapter-link="contact" style="--mi: 5"><span>Стандарты качества</span></a>
+          <a class="chipsa-menu__link" href="#purchase" data-chapter-link="contact" style="--mi: 6"><span>Ипотека и покупка</span></a>
+          <a class="chipsa-menu__link" href="#faq" data-chapter-link="contact" style="--mi: 7"><span>Частые вопросы</span></a>
         </div>
 
         <div class="chipsa-menu__group">
@@ -227,14 +227,14 @@
     </aside>
   </div>
 
-  <!-- Chipsa-Exact Bottom-Left Section Dots Indicator (22px left, 24px bottom, 40x40px) -->
-  <nav class="hud-dots" id="hudDots" aria-label="Быстрый переход по разделам">
-    <a class="hud-dot is-active" href="#hero" data-hud-sec="hero" aria-label="Главный экран"><span class="hud-dot__tip">Старт</span></a>
-    <a class="hud-dot" href="#vision" data-hud-sec="vision" aria-label="О компании"><span class="hud-dot__tip">Философия</span></a>
-    <a class="hud-dot" href="#live-tour" data-hud-sec="live-tour" aria-label="3D-планировки и обзоры"><span class="hud-dot__tip">3D и Обзоры</span></a>
-    <a class="hud-dot" href="#collection" data-hud-sec="collection" aria-label="Кейсы и дома"><span class="hud-dot__tip">Объекты</span></a>
-    <a class="hud-dot" href="#location" data-hud-sec="location" aria-label="Карта Краснодара"><span class="hud-dot__tip">Карта</span></a>
-    <a class="hud-dot" href="#request" data-hud-sec="request" aria-label="Заявка"><span class="hud-dot__tip">Заявка</span></a>
+  <!-- Chipsa-Exact Bottom-Left Chapter Dots Indicator (22px left, 24px bottom, 40x40px) -->
+  <nav class="hud-dots" id="hudDots" aria-label="Быстрый переход по главам сайта">
+    <a class="hud-dot is-active" href="#home" data-chapter-link="home" data-hud-chapter="home" aria-label="01. Главная"><span class="hud-dot__tip">01 · Главная</span></a>
+    <a class="hud-dot" href="#studio3d" data-chapter-link="studio3d" data-hud-chapter="studio3d" aria-label="02. 3D и видео"><span class="hud-dot__tip">02 · 3D и видео</span></a>
+    <a class="hud-dot" href="#cases" data-chapter-link="cases" data-hud-chapter="cases" aria-label="03. Объекты и кейсы"><span class="hud-dot__tip">03 · Объекты</span></a>
+    <a class="hud-dot" href="#location" data-chapter-link="location" data-hud-chapter="location" aria-label="04. Карта Краснодара"><span class="hud-dot__tip">04 · Карта</span></a>
+    <a class="hud-dot" href="#contact" data-chapter-link="contact" data-hud-chapter="contact" aria-label="05. Стандарты и покупка"><span class="hud-dot__tip">05 · Стандарты</span></a>
+    <a class="hud-dot" href="#request" data-chapter-link="contact" data-hud-chapter="request" aria-label="Заявка"><span class="hud-dot__tip">Заявка</span></a>
   </nav>
 
   <!-- Chipsa-Exact Bottom-Right Sculptural Quick-Chat Orb (22px right, 24px bottom, 58x58px) -->
@@ -254,8 +254,8 @@
 
   <div class="site-shell" id="top">
     <main id="main">
-      <!-- 1. COMPANY-FIRST FLAGSHIP HERO -->
-      <section class="hero" id="hero">
+      <!-- 1. COMPANY-FIRST FLAGSHIP HERO (CHAPTER 01: HOME) -->
+      <section class="hero" id="hero" data-chapter="home">
         <!-- Original Architectural Line-Draw Intro Overlay (Hip Roof, Porch Columns & Bavarian Masonry Courses) -->
         <div class="hero-blueprint" id="heroBlueprint" aria-hidden="true">
           <svg class="hero-blueprint__svg" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" fill="none">
@@ -312,16 +312,16 @@
           <div class="hero__split">
             <div class="hero__split-left hero-intro-rise" style="--d: 0.64s;">
               <div class="hero__actions">
-                <a class="btn btn--primary" href="#live-tour" data-jump-tour="house-3d">3D-обзор и прогулка</a>
-                <a class="btn btn--outline" href="#collection">Подобрать дом</a>
+                <a class="btn btn--primary" href="#studio3d" data-chapter-link="studio3d" data-jump-tour="house-3d">3D-обзор и прогулка</a>
+                <a class="btn btn--outline" href="#cases" data-chapter-link="cases">Подобрать дом</a>
               </div>
               <p class="hero__trust">
-                Напрямую от застройщика · Без агентской комиссии · Личный показ в удобный день
+                Напрямую от застройщика · Без комиссии · Личный показ вживую
               </p>
             </div>
             <div class="hero__split-right hero-intro-rise" style="--d: 0.56s;">
               <p class="lead-text hero__lead">
-                Представьте тихое утро на собственной крытой террасе, солнечную кухню-гостиную без тесных стен и закрытый двор, где всё уже готово для жизни семьи. Строим и продаём капитальные кирпичные дома в Краснодаре с открытым показом вживую.
+                <strong>Капитальные кирпичные дома в Краснодаре:</strong> крытая терраса, светлая кухня-гостиная и готовый закрытый двор. Оцените 3D-планировки онлайн и приезжайте на показ.
               </p>
             </div>
           </div>
@@ -331,23 +331,23 @@
           <div class="hero-intro-rise" style="--d: 0.84s;">
             <div class="hero-pillar__label">01 · Материалы</div>
             <h2 class="hero-pillar__title">Кирпич и монолит</h2>
-            <p class="hero-pillar__desc">Баварская кладка, графитовая кровля и честный конструктив без экономии на скрытых работах.</p>
+            <p class="hero-pillar__desc">Баварская кладка, графитовая кровля и честный конструктив.</p>
           </div>
           <div class="hero-intro-rise" style="--d: 0.94s;">
             <div class="hero-pillar__label">02 · Форматы</div>
             <h2 class="hero-pillar__title">Готовые и под заказ</h2>
-            <p class="hero-pillar__desc">Продажа построенных домов в предчистовой отделке и строительство на вашем участке.</p>
+            <p class="hero-pillar__desc">Дома в предчистовой и с ремонтом, либо стройка на вашем участке.</p>
           </div>
           <div class="hero-intro-rise" style="--d: 1.04s;">
             <div class="hero-pillar__label">03 · Прозрачность</div>
             <h2 class="hero-pillar__title">Личный показ вживую</h2>
-            <p class="hero-pillar__desc">Приезжайте на реальный объект, проверяйте стены, участок и документы напрямую с застройщиком.</p>
+            <p class="hero-pillar__desc">Смотрите реальный дом, участок и документы напрямую с застройщиком.</p>
           </div>
         </div>
       </section>
 
-      <!-- 2. SENSORY VISUALIZATION MANIFESTO (DEEP ESPRESSO LUXURY BAND) -->
-      <section class="section surface-espresso" id="vision" aria-labelledby="visionTitle">
+      <!-- 2. SENSORY VISUALIZATION MANIFESTO (CHAPTER 01: HOME) -->
+      <section class="section surface-espresso" id="vision" data-chapter="home" aria-labelledby="visionTitle">
         <div class="container">
           <div class="vision-head reveal">
             <div>
@@ -360,7 +360,7 @@
               </h2>
             </div>
             <p class="lead-text">
-              Мы проектируем дома вокруг реальной жизни семьи в Краснодаре: с южным солнцем, просторной террасой, тишиной в спальнях и готовым двором.
+              Южное солнце, просторная терраса, тишина в спальнях и готовый двор без компромиссов.
             </p>
           </div>
 
@@ -390,7 +390,7 @@
               <div>
                 <h3 class="vision-item__title">Утро на крытой террасе</h3>
                 <p class="vision-item__text">
-                  Витражный выход из кухни-гостиной ведёт прямо под собственный навес на кирпичных колоннах. Кофе на воздухе весной, тень в летний зной и ужины с близкими.
+                  Витражный выход из кухни-гостиной прямо под навес на кирпичных колоннах — тень в летний зной и ужины с семьёй.
                 </p>
               </div>
             </article>
@@ -398,9 +398,9 @@
             <article class="vision-item reveal">
               <div class="vision-item__idx">02</div>
               <div>
-                <h3 class="vision-item__title">Свет и воздух без лишних метров</h3>
+                <h3 class="vision-item__title">Свет без лишних коридоров</h3>
                 <p class="vision-item__text">
-                  Угловое остекление, изолированные спальни и единое сердце дома для встреч. Каждый квадратный метр работает на комфорт, а не уходит в длинные коридоры.
+                  Изолированные спальни и просторная кухня-гостиная. Каждый квадратный метр работает на жизнь.
                 </p>
               </div>
             </article>
@@ -408,9 +408,9 @@
             <article class="vision-item reveal">
               <div class="vision-item__idx">03</div>
               <div>
-                <h3 class="vision-item__title">Закрытый двор для семьи</h3>
+                <h3 class="vision-item__title">Закрытый двор под ключ</h3>
                 <p class="vision-item__text">
-                  Фасадный забор на кирпичных столбах, бетонированный заезд для машин, отмостка вокруг дома и ровный участок, где легко разместить газон, сад или бассейн.
+                  Забор на кирпичных столбах, бетонный заезд, отмостка и ровный участок под газон, сад или бассейн.
                 </p>
               </div>
             </article>
@@ -418,9 +418,9 @@
             <article class="vision-item reveal">
               <div class="vision-item__idx">04</div>
               <div>
-                <h3 class="vision-item__title">Уверенность в каждом этапе</h3>
+                <h3 class="vision-item__title">Честный конструктив</h3>
                 <p class="vision-item__text">
-                  От фундамента и разводки электрики до чистовой штукатурки стен: показываем объекты вживую и фиксируем понятные условия в официальном договоре.
+                  Показываем фундамент, армопояс и разводку коммуникаций вживую — понятные условия в официальном договоре.
                 </p>
               </div>
             </article>
@@ -428,40 +428,13 @@
 
           <div class="vision-quote-bar reveal">
             <p class="vision-quote">«Строим так, как строят для своей семьи: спокойно, капитально и на десятилетия.»</p>
-            <a class="btn btn--brass" href="#live-tour">Перейти к живому обзору</a>
+            <a class="btn btn--brass" href="#studio3d" data-chapter-link="studio3d">Перейти к 3D-обзору</a>
           </div>
         </div>
       </section>
 
-      <!-- 3. 4-STAGE SCROLL METAMORPHOSIS -->
-      <section class="scroll-story" id="evolution" aria-labelledby="evolutionTitle">
-        <div class="container scroll-story__sticky">
-          <div class="scroll-story__panel">
-            <p class="eyebrow">Рождение архитектуры</p>
-            <h2 class="section-title" id="evolutionTitle">
-              Как чистый участок <em>становится вашим домом</em>
-            </h2>
-            <div class="stage-caption" aria-live="polite">
-              <h3 class="stage-caption__title" id="stageTitle">01. Чистый участок и фундамент</h3>
-              <p class="stage-caption__desc" id="stageDesc">
-                Выносим оси на участке, заливаем монолитный фундамент и задаём точную геометрию будущего дома и двора.
-              </p>
-            </div>
-            <div class="stage-progress" aria-hidden="true">
-              <div class="stage-progress__bar" id="stageBar"></div>
-            </div>
-            <div class="stage-controls" role="group" aria-label="Этап строительства дома">
-              <button type="button" class="stage-btn is-current" data-stage="0" aria-pressed="true">01 Участок</button>
-              <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">02 Кладка</button>
-              <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">03 Готов</button>
-              <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">04 Вечер</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. ЖИВОЙ ОБЗОР (AUTOPLAY FROM-SCRATCH PROMO + OBJECT TOUR SELECTOR) -->
-      <section class="section surface-paper" id="live-tour" aria-labelledby="tourTitle">
+      <!-- 4. ЖИВОЙ ОБЗОР (CHAPTER 02: STUDIO 3D) -->
+      <section class="section surface-paper chapter-lead-section" id="live-tour" data-chapter="studio3d" aria-labelledby="tourTitle">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -619,8 +592,35 @@
         </div>
       </section>
 
-      <!-- 5. КОЛЛЕКЦИЯ ОБЪЕКТОВ (MULTI-OBJECT PORTFOLIO — 91.3 IS OBJECT 01) -->
-      <section class="section surface-linen" id="collection" aria-labelledby="collectionTitle">
+      <!-- 3. 4-STAGE SCROLL METAMORPHOSIS (CHAPTER 02: STUDIO 3D) -->
+      <section class="scroll-story" id="evolution" data-chapter="studio3d" aria-labelledby="evolutionTitle">
+        <div class="container scroll-story__sticky">
+          <div class="scroll-story__panel">
+            <p class="eyebrow">Рождение архитектуры</p>
+            <h2 class="section-title" id="evolutionTitle">
+              Как чистый участок <em>становится вашим домом</em>
+            </h2>
+            <div class="stage-caption" aria-live="polite">
+              <h3 class="stage-caption__title" id="stageTitle">01. Чистый участок и фундамент</h3>
+              <p class="stage-caption__desc" id="stageDesc">
+                Выносим оси на участке, заливаем монолитный фундамент и задаём точную геометрию будущего дома и двора.
+              </p>
+            </div>
+            <div class="stage-progress" aria-hidden="true">
+              <div class="stage-progress__bar" id="stageBar"></div>
+            </div>
+            <div class="stage-controls" role="group" aria-label="Этап строительства дома">
+              <button type="button" class="stage-btn is-current" data-stage="0" aria-pressed="true">01 Участок</button>
+              <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">02 Кладка</button>
+              <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">03 Готов</button>
+              <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">04 Вечер</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. КОЛЛЕКЦИЯ ОБЪЕКТОВ (CHAPTER 03: CASES) -->
+      <section class="section surface-linen chapter-lead-section" id="collection" data-chapter="cases" aria-labelledby="collectionTitle">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -630,7 +630,7 @@
               </h2>
             </div>
             <p class="lead-text">
-              Более 5 лет строим капитальные кирпичные дома в Краснодаре. Ниже — проекты коттеджного комплекса «Лазурный» и реальные сданные дома с адресами, фото, планировками и кадастровыми номерами.
+              12 реальных объектов в Краснодаре: готовые дома с ремонтом, проекты КК «Лазурный» и сданные дома с кадастровыми номерами.
             </p>
           </div>
 
@@ -1097,7 +1097,7 @@
       </section>
 
       <!-- 5.5. ARCHITECTURAL LOCATION MAP & INFRASTRUCTURE GUIDE -->
-      <section class="section surface-paper" id="location" aria-labelledby="locationTitle">
+      <section class="section surface-paper chapter-lead-section" id="location" data-chapter="location" aria-labelledby="locationTitle">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -1107,7 +1107,7 @@
               </h2>
             </div>
             <p class="lead-text">
-              Объект №01 расположен в п. Индустриальный (Прикубанский округ, городская прописка Краснодара). Нажмите на любой объект на карте или в справке ниже, чтобы увидеть маршрут и плюсы расположения.
+              п. Индустриальный — городская прописка Краснодара. Нажмите на любую точку на карте, чтобы увидеть маршрут и плюсы.
             </p>
           </div>
 
@@ -1485,8 +1485,8 @@
         </div>
       </section>
 
-      <!-- 6. STANDARDS (TRAVERTINE BAND) -->
-      <section class="section surface-travertine" id="standards" aria-labelledby="standardsTitle">
+      <!-- 6. STANDARDS (CHAPTER 05: CONTACT & TRUST) -->
+      <section class="section surface-travertine chapter-lead-section" id="standards" data-chapter="contact" aria-labelledby="standardsTitle">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -1496,7 +1496,7 @@
               </h2>
             </div>
             <p class="lead-text">
-              Взяли за ориентир подход ведущих девелоперов: честная геометрия, аккуратная кладка и отсутствие разрыва между проектом и готовым домом.
+              Честная геометрия, аккуратная кладка и точное совпадение проекта с готовым домом.
             </p>
           </div>
 
@@ -1623,7 +1623,7 @@
       </section>
 
       <!-- 7. PURCHASE METHODS (SAGE PLASTER BAND) -->
-      <section class="section surface-sage" id="purchase" aria-labelledby="purchaseTitle">
+      <section class="section surface-sage" id="purchase" data-chapter="contact" aria-labelledby="purchaseTitle">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -1711,7 +1711,7 @@
       </section>
 
       <!-- 7.5. BUYER FAQ ACCORDION (REMOVES HOME-BUYING ANXIETIES) -->
-      <section class="section surface-linen" id="faq" aria-labelledby="faqTitle">
+      <section class="section surface-linen" id="faq" data-chapter="contact" aria-labelledby="faqTitle">
         <div class="container faq-layout">
           <div class="faq-intro reveal">
             <p class="eyebrow">Вопросы перед покупкой</p>
@@ -1791,7 +1791,7 @@
       </section>
 
       <!-- 8. EVENING REVEAL CONTACTS & LEAD FORM -->
-      <section class="section surface-dusk-overlay" id="request" aria-labelledby="requestTitle">
+      <section class="section surface-dusk-overlay" id="request" data-chapter="contact" aria-labelledby="requestTitle">
         <div class="container contact-grid">
           <div class="reveal">
             <p class="eyebrow">Личный показ и консультация</p>
@@ -1896,7 +1896,31 @@
           </form>
         </div>
       </section>
+      <!-- Chipsa-Style Next-Chapter Transitioner (Zero Endless Scrolling!) -->
+      <section class="chapter-next" id="chapterNext" aria-label="Переход к следующему разделу">
+        <button type="button" class="chapter-next__btn" id="chapterNextBtn">
+          <span class="chapter-next__meta">
+            <span class="vivid-pill vivid-pill--signal"><i class="vivid-pill__dot"></i><span id="chapterNextStep">ДАЛЕЕ · РАЗДЕЛ 02 / 05</span></span>
+          </span>
+          <span class="chapter-next__title" id="chapterNextTitle">3D-планировки <em>и живые обзоры</em></span>
+          <span class="chapter-next__sub" id="chapterNextSub">Покрутите 3 реальных дома в 360°, снимите крышу и пройдитесь по комнатам от первого лица</span>
+          <span class="chapter-next__cta">
+            <span>Перейти в раздел</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </section>
     </main>
+
+    <!-- Chipsa Full-Screen Obsidian Chapter Transition Curtain -->
+    <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+      <div class="page-curtain__inner">
+        <span class="page-curtain__num" id="pageCurtainNum">02 / 05</span>
+        <span class="page-curtain__title" id="pageCurtainTitle">3D-планировки и видео</span>
+      </div>
+    </div>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -2058,7 +2082,7 @@
   </div>
 
   <script src="./assets/js/three.min.js" defer></script>
-  <script src="./assets/js/house3d.js?v=23" defer></script>
-  <script src="./app.js?v=23" defer></script>
+  <script src="./assets/js/house3d.js?v=26" defer></script>
+  <script src="./app.js?v=26" defer></script>
 </body>
 </html>

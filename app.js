@@ -631,9 +631,30 @@ const TOUR_ITEMS = {
     document.querySelectorAll("[data-jump-tour]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.jumpTour;
-        selectTour(id, true);
-        section.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+        if (document.body.dataset.activeChapter !== "studio3d" && window.__goToChapter) {
+          window.__goToChapter("studio3d", "studio3d", true);
+          window.setTimeout(() => selectTour(id, true), 400);
+        } else {
+          selectTour(id, true);
+        }
       });
+    });
+
+    window.addEventListener("chapterchange", (e) => {
+      const ch = e.detail && e.detail.chapter;
+      if (ch === "studio3d") {
+        const item = TOUR_ITEMS[activeId];
+        if (item && item.type === "3d") {
+          const ctrl = ensureHouse3D();
+          if (ctrl) {
+            ctrl.start();
+            ctrl.resize();
+          }
+        }
+      } else {
+        video.pause();
+        if (house3dCtrl) house3dCtrl.stop();
+      }
     });
 
     if (playBtn) {
@@ -1470,10 +1491,14 @@ const TOUR_ITEMS = {
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
+      if (link.hasAttribute("data-chapter-link")) return;
       const hash = link.getAttribute("href");
       if (!hash || hash.length < 2) return;
       const dest = document.querySelector(hash);
       if (!dest) return;
+      // If destination belongs to another chapter, let chapter router handle it
+      const sec = dest.closest("[data-chapter]");
+      if (sec && sec.dataset.chapter !== document.body.dataset.activeChapter) return;
       e.preventDefault();
       currentY = window.scrollY;
       targetY = Math.max(0, Math.min(maxScroll(), dest.getBoundingClientRect().top + window.scrollY - 68));
@@ -1658,8 +1683,203 @@ const TOUR_ITEMS = {
     update();
   }
 
+  /* ------------------------------------------------------------------------
+     13. Chipsa Multi-Chapter SPA Architecture + Obsidian Curtain Transitions
+     ------------------------------------------------------------------------ */
+  function initChipsaChapters() {
+    const CHAPTER_ORDER = ["home", "studio3d", "cases", "location", "contact"];
+    const CHAPTER_META = {
+      home: {
+        num: "01 / 05",
+        label: "Главная",
+        nextStep: "ДАЛЕЕ · РАЗДЕЛ 02 / 05",
+        nextTitleHtml: "3D-планировки <em>и живые обзоры</em>",
+        nextSub: "Покрутите 3 реальных дома в 360°, снимите крышу и пройдитесь по комнатам от первого лица",
+        next: "studio3d",
+      },
+      studio3d: {
+        num: "02 / 05",
+        label: "3D-планировки и видео",
+        nextStep: "ДАЛЕЕ · РАЗДЕЛ 03 / 05",
+        nextTitleHtml: "Портфолио <em>и реальные кейсы</em>",
+        nextSub: "12 построенных домов и проектов с адресами, фото отделки, планировками и кадастровыми номерами",
+        next: "cases",
+      },
+      cases: {
+        num: "03 / 05",
+        label: "Объекты и кейсы",
+        nextStep: "ДАЛЕЕ · РАЗДЕЛ 04 / 05",
+        nextTitleHtml: "Реальная <em>карта Краснодара</em>",
+        nextSub: "Точные координаты, школы, парки, ТЦ, выезд на М-4 и интерактивная вкладка Яндекс.Карт",
+        next: "location",
+      },
+      location: {
+        num: "04 / 05",
+        label: "Карта Краснодара",
+        nextStep: "ДАЛЕЕ · РАЗДЕЛ 05 / 05",
+        nextTitleHtml: "Стандарты, покупка <em>и запись на показ</em>",
+        nextSub: "Паспорт конструктива, семейная ипотека, честные ответы на вопросы и прямая заявка застройщику",
+        next: "contact",
+      },
+      contact: {
+        num: "05 / 05",
+        label: "Стандарты и связь",
+        nextStep: "ВЕРНУТЬСЯ · РАЗДЕЛ 01 / 05",
+        nextTitleHtml: "На главную <em>СК «Династия»</em>",
+        nextSub: "Вернуться к первому экрану и ключевым показателям компании",
+        next: "home",
+      },
+    };
+
+    const HASH_TO_CHAPTER = {
+      "": "home",
+      top: "home",
+      home: "home",
+      hero: "home",
+      vision: "home",
+      studio3d: "studio3d",
+      "live-tour": "studio3d",
+      evolution: "studio3d",
+      cases: "cases",
+      collection: "cases",
+      location: "location",
+      contact: "contact",
+      standards: "contact",
+      purchase: "contact",
+      faq: "contact",
+      request: "contact",
+    };
+
+    const curtain = document.getElementById("pageCurtain");
+    const curtainNum = document.getElementById("pageCurtainNum");
+    const curtainTitle = document.getElementById("pageCurtainTitle");
+    const nextBtn = document.getElementById("chapterNextBtn");
+    const nextStep = document.getElementById("chapterNextStep");
+    const nextTitle = document.getElementById("chapterNextTitle");
+    const nextSub = document.getElementById("chapterNextSub");
+
+    let currentChapter = "home";
+    let transitioning = false;
+
+    function syncChapterUI(chapter) {
+      currentChapter = chapter;
+      document.body.dataset.activeChapter = chapter;
+
+      document.querySelectorAll(".hud-nav [data-chapter-link]").forEach((a) => {
+        a.classList.toggle("is-active", a.dataset.chapterLink === chapter);
+      });
+
+      document.querySelectorAll("[data-hud-chapter]").forEach((dot) => {
+        dot.classList.toggle("is-active", dot.dataset.hudChapter === chapter);
+      });
+
+      const meta = CHAPTER_META[chapter];
+      if (meta) {
+        if (nextStep) nextStep.textContent = meta.nextStep;
+        if (nextTitle) nextTitle.innerHTML = meta.nextTitleHtml;
+        if (nextSub) nextSub.textContent = meta.nextSub;
+        if (nextBtn) nextBtn.dataset.targetChapter = meta.next;
+      }
+
+      // Immediately reveal elements inside the newly visible chapter so nothing stays hidden
+      document.querySelectorAll(`[data-chapter="${chapter}"] .reveal`).forEach((el) => {
+        el.classList.add("is-visible");
+      });
+
+      window.dispatchEvent(new CustomEvent("chapterchange", { detail: { chapter } }));
+      window.dispatchEvent(new Event("resize"));
+      window.dispatchEvent(new Event("scroll"));
+    }
+
+    window.__goToChapter = goToChapter;
+
+    function goToChapter(chapter, subAnchorId, animate = true) {
+      if (!CHAPTER_META[chapter]) chapter = "home";
+
+      const sameChapter = chapter === currentChapter;
+      if (sameChapter && !animate) {
+        syncChapterUI(chapter);
+        return;
+      }
+
+      function finishSwitch() {
+        syncChapterUI(chapter);
+        const hashVal = subAnchorId && subAnchorId !== chapter ? subAnchorId : chapter;
+        try {
+          window.history.replaceState(null, "", "#" + hashVal);
+        } catch {}
+
+        if (subAnchorId && subAnchorId !== chapter && subAnchorId !== "top" && subAnchorId !== "home") {
+          const el = document.getElementById(subAnchorId);
+          if (el) {
+            const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
+            window.scrollTo(0, top);
+          } else {
+            window.scrollTo(0, 0);
+          }
+        } else {
+          window.scrollTo(0, 0);
+        }
+        window.dispatchEvent(new Event("scroll"));
+      }
+
+      if (!animate || !curtain || prefersReducedMotion.matches || sameChapter) {
+        finishSwitch();
+        return;
+      }
+
+      if (transitioning) return;
+      transitioning = true;
+      const meta = CHAPTER_META[chapter];
+      if (curtainNum) curtainNum.textContent = meta.num;
+      if (curtainTitle) curtainTitle.textContent = meta.label;
+
+      curtain.classList.remove("is-out");
+      curtain.classList.add("is-in");
+
+      window.setTimeout(() => {
+        finishSwitch();
+        curtain.classList.remove("is-in");
+        curtain.classList.add("is-out");
+        window.setTimeout(() => {
+          curtain.classList.remove("is-out");
+          transitioning = false;
+        }, 430);
+      }, 360);
+    }
+
+    // Intercept chapter links & cross-chapter anchor links globally
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"], [data-chapter-link]');
+      if (!link) return;
+      const explicitChapter = link.dataset.chapterLink;
+      const href = link.getAttribute("href") || "";
+      const hashKey = href.startsWith("#") ? href.slice(1) : "";
+      const resolvedChapter = explicitChapter || HASH_TO_CHAPTER[hashKey];
+      if (!resolvedChapter) return;
+      if (resolvedChapter === currentChapter && !explicitChapter && hashKey && document.getElementById(hashKey)) {
+        return; // same-chapter anchor -> let smooth scroll handle it
+      }
+      e.preventDefault();
+      goToChapter(resolvedChapter, hashKey, resolvedChapter !== currentChapter);
+    });
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const tgt = nextBtn.dataset.targetChapter || CHAPTER_ORDER[0];
+        goToChapter(tgt, tgt, true);
+      });
+    }
+
+    // Initial chapter from URL hash (defaults to "home")
+    const initHash = (window.location.hash || "").replace(/^#/, "");
+    const initChapter = HASH_TO_CHAPTER[initHash] || "home";
+    goToChapter(initChapter, initHash || "home", false);
+  }
+
   hydrateConfig();
   initMaskedHeadlines();
+  initChipsaChapters();
   initReveals();
   initSmartChrome();
   initSmoothScroll();

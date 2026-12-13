@@ -4560,8 +4560,217 @@ details[open] > summary .faq-item__icon::after {
   }
 }
 
+/* ==========================================================================
+   Chipsa Multi-Chapter Architecture, High-Contrast Editorial Polish,
+   Page Curtain Transition & Bottom Next-Chapter Transitioner
+   ========================================================================== */
+:root {
+  --bg-paper: #F8F6F3;
+  --bg-linen: #F2EFEA;
+  --bg-travertine: #EAE4DC;
+  --ink: #0B0B0A;
+  --ink-muted: #3A3631;
+}
+
+/* Crisp high-contrast Hero veil so headline & copy never blend with house photo */
+.scroll-backdrop__veil {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 246, 243, 0.92) 0%,
+    rgba(248, 246, 243, 0.80) 48%,
+    rgba(248, 246, 243, 0.56) 100%
+  );
+}
+
+.hero__pillar-desc,
+.hero-pillar__desc {
+  color: #2B2723;
+  font-weight: 400;
+}
+
+.hero-pillar__title {
+  color: #0B0B0A;
+}
+
+.vision-item__idx {
+  color: var(--signal);
+}
+
+.vision-item__title {
+  color: #FFFFFF;
+}
+
+.vision-item__text {
+  color: #DDD8D0;
+}
+
+.hud-nav a:focus:not(:focus-visible),
+.chipsa-menu__link:focus:not(:focus-visible),
+.hud-dot:focus:not(:focus-visible),
+.chapter-next__btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.hud-nav a.is-active {
+  color: var(--signal);
+}
+
+.hud-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 5-Chapter Chipsa Visibility (Zero Endless Scroll!) */
+body[data-active-chapter] [data-chapter] {
+  display: none;
+}
+
+body[data-active-chapter="home"] [data-chapter="home"],
+body[data-active-chapter="studio3d"] [data-chapter="studio3d"],
+body[data-active-chapter="cases"] [data-chapter="cases"],
+body[data-active-chapter="location"] [data-chapter="location"],
+body[data-active-chapter="contact"] [data-chapter="contact"] {
+  display: block;
+}
+
+body[data-active-chapter="home"] .hero[data-chapter="home"] {
+  display: flex;
+}
+
+/* Clean breathing room below floating top HUD on chapter start sections */
+.chapter-lead-section {
+  padding-top: clamp(128px, 14vh, 166px);
+}
+
+/* Chipsa-Style Full-Width Next-Chapter Transitioner */
+.chapter-next {
+  position: relative;
+  z-index: 2;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.chapter-next__btn {
+  width: 100%;
+  min-height: clamp(320px, 44vh, 460px);
+  padding: clamp(56px, 8vh, 96px) clamp(24px, 8vw, 140px);
+  border: 0;
+  background:
+    radial-gradient(circle at 78% 35%, rgba(234, 78, 27, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 22% 75%, rgba(184, 146, 106, 0.16) 0%, transparent 50%),
+    #080808;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  cursor: pointer;
+  transition: background-color 0.35s ease;
+}
+
+.chapter-next__title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.4vw, 82px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  transition: transform 0.45s var(--ease-out-emil);
+}
+
+.chapter-next__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: #E2C39C;
+}
+
+.chapter-next__sub {
+  max-width: 54ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.chapter-next__cta {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #080808;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.32s var(--ease-out-emil), background-color 0.25s ease, color 0.25s ease;
+}
+
+.chapter-next__btn:hover .chapter-next__title {
+  transform: translateY(-4px);
+}
+
+.chapter-next__btn:hover .chapter-next__cta {
+  background: var(--signal);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Chipsa Full-Screen Obsidian Chapter Transition Curtain */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #080808;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: translate3d(0, 102%, 0);
+  transition: transform 0.42s var(--ease-drawer-emil);
+  will-change: transform;
+}
+
+.page-curtain.is-in {
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.page-curtain.is-out {
+  transform: translate3d(0, -102%, 0);
+}
+
+.page-curtain__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+}
+
+.page-curtain__num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--signal);
+  text-transform: uppercase;
+}
+
+.page-curtain__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 60px);
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
 @media (max-width: 720px) {
   .scroll-rail { display: none; }
+  .chapter-lead-section { padding-top: 96px; }
   .house3d-toolbar { bottom: 32px; gap: 5px; }
   .house3d-walk-nav { bottom: 72px; }
   .house3d-pill { padding: 6px 9px; font-size: 9.5px; }
