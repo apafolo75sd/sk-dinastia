@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="./assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="stylesheet" href="./styles.css?v=23">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,10 +105,10 @@
     <div class="scroll-backdrop__veil" id="bgVeil"></div>
   </div>
 
-  <!-- Header with Instagram Avatar next to Династия -->
-  <header class="site-header" id="siteHeader">
-    <div class="container site-header__inner">
-      <a class="brand" href="#top" aria-label="СК Династия, на главную">
+  <!-- Chipsa-Inspired 4-Corner Floating Architectural HUD -->
+  <header class="site-header hud-top" id="siteHeader">
+    <div class="hud-top__inner">
+      <a class="brand hud-brand" href="#top" aria-label="СК Династия, на главную">
         <span class="brand__avatar-wrap">
           <img
             class="brand__avatar"
@@ -121,61 +121,136 @@
         </span>
         <span class="brand__text">
           <span class="brand__name">Династия</span>
-          <span class="brand__sub">Строительная компания · Краснодар</span>
+          <span class="brand__sub">Краснодар · 3D &amp; Дома</span>
         </span>
       </a>
 
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#evolution">Этапы</a>
-        <a href="#live-tour">Живой обзор</a>
+      <nav class="nav hud-nav" aria-label="Основная навигация">
+        <a href="#live-tour">3D-проекты</a>
         <a href="#collection">Объекты</a>
-        <a href="#location">Локация</a>
+        <a href="#location">Карта</a>
         <a href="#standards">Стандарты</a>
-        <a href="#purchase">Покупка</a>
         <a href="#request">Контакты</a>
       </nav>
 
-      <div class="header-actions">
-        <a class="header-phone" data-contact="phone-link" href="tel:+79187777784">+7 (918) 777-77-84</a>
-        <button type="button" class="btn btn--outline btn--sm" data-open-quick="Запись на личный показ в Краснодаре">Записаться на показ</button>
+      <!-- Chipsa-Exact Top-Right Floating CTA Card (200x88px, live online green dot) -->
+      <div class="hud-cta-wrap">
+        <button
+          type="button"
+          class="hud-discuss-card"
+          data-open-quick="Обсудить покупку или строительство дома в Краснодаре"
+        >
+          <span class="hud-discuss-card__avatar">
+            <img src="./assets/img/tilda-logo-mark.png" width="34" height="34" alt="" aria-hidden="true">
+            <i class="hud-online-dot" aria-hidden="true"></i>
+          </span>
+          <span class="hud-discuss-card__meta">На связи</span>
+          <span class="hud-discuss-card__label">Обсудить<br>дом</span>
+        </button>
+
         <button
           type="button"
           class="menu-toggle"
           id="menuToggle"
           aria-label="Открыть меню навигации"
           aria-expanded="false"
-          aria-controls="mobileDrawer"
+          aria-controls="chipsaMenuDrawer"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M2.5 5.5H17.5M2.5 10H17.5M2.5 14.5H17.5" stroke="currentColor" stroke-width="1.5"/>
+          <svg width="18" height="16" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+            <path d="M1 1.5L5.5 5.5M17 1.5L12.5 5.5M17 14.5L12.5 10.5M1 14.5L5.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <nav class="mobile-drawer__nav" aria-label="Мобильное меню">
-      <a href="#vision">Представьте свой дом</a>
-      <a href="#evolution">От эскиза до ключей</a>
-      <a href="#live-tour">Живой обзор объектов</a>
-      <a href="#collection">Коллекция домов</a>
-      <a href="#location">Карта локации</a>
-      <a href="#standards">Стандарты качества</a>
-      <a href="#purchase">Способы покупки</a>
-      <a href="#request">Заявка и контакты</a>
-    </nav>
-    <div>
-      <p class="eyebrow">Прямая связь</p>
-      <p><a class="header-phone" data-contact="phone-link" href="tel:+79187777784">+7 (918) 777-77-84</a></p>
-      <p style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="https://t.me/sk_dinastia" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="https://wa.me/79187777784" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://www.instagram.com/sk_dinastia/" target="_blank" rel="noopener noreferrer">Instagram @sk_dinastia</a>
-      </p>
-    </div>
+  <!-- Chipsa-Exact Mid-Left Morphing Menu Trigger (22px left, 50% vertical, 96x40px) -->
+  <button
+    type="button"
+    class="hud-menu-btn"
+    id="chipsaMenuBtn"
+    aria-label="Открыть архитектурное меню"
+    aria-expanded="false"
+    aria-controls="chipsaMenuDrawer"
+  >
+    <span class="hud-menu-btn__icon" aria-hidden="true">
+      <svg width="18" height="16" viewBox="0 0 18 16" fill="none">
+        <path class="hud-reticle-a" d="M1 1.8L5.8 5.6M17 1.8L12.2 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        <path class="hud-reticle-b" d="M17 14.2L12.2 10.4M1 14.2L5.8 10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+      </svg>
+    </span>
+    <span class="hud-menu-btn__text" id="chipsaMenuBtnText">Меню</span>
+  </button>
+
+  <!-- Chipsa-Exact Morphing Jet-Black Architectural Menu Monolith (660x94vh from left edge) -->
+  <div class="chipsa-menu" id="chipsaMenuDrawer" aria-hidden="true">
+    <div class="chipsa-menu__scrim" data-close-chipsa-menu></div>
+    <aside class="chipsa-menu__panel" role="dialog" aria-modal="true" aria-label="Навигация по сайту СК Династия">
+      <div class="chipsa-menu__scroll">
+        <div class="chipsa-menu__group">
+          <a class="chipsa-menu__link" href="#top" style="--mi: 0"><span>Главная</span></a>
+          <a class="chipsa-menu__link" href="#live-tour" data-jump-tour="house-3d" style="--mi: 1">
+            <span>3D-планировки</span>
+            <em class="chipsa-menu__badge">360° · WALK</em>
+          </a>
+          <a class="chipsa-menu__link" href="#live-tour" data-jump-tour="promo-build" style="--mi: 2"><span>Живой обзор</span></a>
+          <a class="chipsa-menu__link" href="#collection" style="--mi: 3"><span>Кейсы и дома</span></a>
+        </div>
+
+        <div class="chipsa-menu__group">
+          <span class="chipsa-menu__eyebrow">( разделы )</span>
+          <a class="chipsa-menu__link" href="#location" style="--mi: 4"><span>Карта Краснодара</span></a>
+          <a class="chipsa-menu__link" href="#standards" style="--mi: 5"><span>Стандарты качества</span></a>
+          <a class="chipsa-menu__link" href="#purchase" style="--mi: 6"><span>Ипотека и покупка</span></a>
+          <a class="chipsa-menu__link" href="#faq" style="--mi: 7"><span>Частые вопросы</span></a>
+        </div>
+
+        <div class="chipsa-menu__group">
+          <span class="chipsa-menu__eyebrow">( прямая связь )</span>
+          <a class="chipsa-menu__link chipsa-menu__link--phone" data-contact="phone-link" href="tel:+79187777784" style="--mi: 8"><span>+7 (918) 777-77-84</span></a>
+          <button type="button" class="chipsa-menu__link chipsa-menu__link--cta" data-open-quick="Личный показ дома с застройщиком" style="--mi: 9">
+            <span><i class="chipsa-menu__live-dot"></i>Назначить показ</span>
+          </button>
+          <div class="chipsa-menu__socials">
+            <a href="https://t.me/sk_dinastia" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://wa.me/79187777784" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://www.instagram.com/sk_dinastia/" target="_blank" rel="noopener noreferrer">Instagram @sk_dinastia</a>
+          </div>
+        </div>
+
+        <div class="chipsa-menu__legal">
+          <a href="./privacy.html">Политика обработки персональных данных</a>
+          <a href="./terms.html">Условия использования</a>
+          <button type="button" data-open-modal="licensesModal">Лицензии и 3D-модули</button>
+        </div>
+      </div>
+    </aside>
   </div>
+
+  <!-- Chipsa-Exact Bottom-Left Section Dots Indicator (22px left, 24px bottom, 40x40px) -->
+  <nav class="hud-dots" id="hudDots" aria-label="Быстрый переход по разделам">
+    <a class="hud-dot is-active" href="#hero" data-hud-sec="hero" aria-label="Главный экран"><span class="hud-dot__tip">Старт</span></a>
+    <a class="hud-dot" href="#vision" data-hud-sec="vision" aria-label="О компании"><span class="hud-dot__tip">Философия</span></a>
+    <a class="hud-dot" href="#live-tour" data-hud-sec="live-tour" aria-label="3D-планировки и обзоры"><span class="hud-dot__tip">3D и Обзоры</span></a>
+    <a class="hud-dot" href="#collection" data-hud-sec="collection" aria-label="Кейсы и дома"><span class="hud-dot__tip">Объекты</span></a>
+    <a class="hud-dot" href="#location" data-hud-sec="location" aria-label="Карта Краснодара"><span class="hud-dot__tip">Карта</span></a>
+    <a class="hud-dot" href="#request" data-hud-sec="request" aria-label="Заявка"><span class="hud-dot__tip">Заявка</span></a>
+  </nav>
+
+  <!-- Chipsa-Exact Bottom-Right Sculptural Quick-Chat Orb (22px right, 24px bottom, 58x58px) -->
+  <button
+    type="button"
+    class="hud-chat-orb"
+    id="hudChatOrb"
+    data-open-quick="Быстрая консультация и цены СК «Династия»"
+    aria-label="Связаться с застройщиком"
+  >
+    <span class="hud-chat-orb__pulse" aria-hidden="true"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <div class="site-shell" id="top">
     <main id="main">
@@ -226,7 +301,10 @@
         </div>
 
         <div class="container hero__main">
-          <p class="eyebrow hero-intro-rise" style="--d: 0.18s;">Строительство и продажа домов в Краснодаре</p>
+          <div class="hero__eyebrow-row hero-intro-rise" style="--d: 0.18s;">
+            <span class="vivid-pill vivid-pill--signal"><i class="vivid-pill__dot"></i>3D-прогулка по домам</span>
+            <p class="eyebrow" style="margin: 0;">Строительство и продажа домов в Краснодаре</p>
+          </div>
           <h1 class="display-title">
             <span class="hero-line-clip"><span class="hero-line-inner" style="--d: 0.26s;">Дом, в котором</span></span>
             <span class="hero-line-clip"><span class="hero-line-inner" style="--d: 0.40s;"><em>начинается ваша династия</em></span></span>
@@ -235,8 +313,8 @@
             Представьте тихое утро на собственной крытой террасе, солнечную кухню-гостиную без тесных стен и закрытый двор, где всё уже готово для жизни семьи. Строим и продаём капитальные кирпичные дома в Краснодаре с открытым показом вживую.
           </p>
           <div class="hero__actions hero-intro-rise" style="--d: 0.72s;">
-            <a class="btn btn--primary" href="#collection">Подобрать дом</a>
-            <a class="btn btn--outline" href="#live-tour">Живой обзор</a>
+            <a class="btn btn--primary" href="#live-tour" data-jump-tour="house-3d">3D-обзор и прогулка</a>
+            <a class="btn btn--outline" href="#collection">Подобрать дом</a>
           </div>
           <p class="hero__trust hero-intro-rise" style="--d: 0.80s;">
             Напрямую от застройщика · Без агентской комиссии · Личный показ в удобный день
@@ -267,7 +345,10 @@
         <div class="container">
           <div class="vision-head reveal">
             <div>
-              <p class="eyebrow">Ощущение своего пространства</p>
+              <div class="vision-badges">
+                <span class="vivid-pill vivid-pill--signal"><i class="vivid-pill__dot"></i>СК «Династия» · Краснодар</span>
+                <span class="vivid-pill vivid-pill--emerald">70+ построенных домов</span>
+              </div>
               <h2 class="section-title" id="visionTitle">
                 Закройте глаза и <em>представьте свой дом</em>
               </h2>
@@ -275,6 +356,26 @@
             <p class="lead-text">
               Мы проектируем дома вокруг реальной жизни семьи в Краснодаре: с южным солнцем, просторной террасой, тишиной в спальнях и готовым двором.
             </p>
+          </div>
+
+          <!-- Chipsa-Inspired Frosted Obsidian Stats Monolith -->
+          <div class="vision-monolith reveal" aria-label="Ключевые показатели СК Династия">
+            <div class="vision-monolith__item">
+              <span class="vision-monolith__num">5<em>+</em></span>
+              <span class="vision-monolith__lbl">( лет в Краснодаре )</span>
+            </div>
+            <div class="vision-monolith__item">
+              <span class="vision-monolith__num">70<em>+</em></span>
+              <span class="vision-monolith__lbl">( построенных домов )</span>
+            </div>
+            <div class="vision-monolith__item">
+              <span class="vision-monolith__num">60<em>+</em></span>
+              <span class="vision-monolith__lbl">( счастливых семей )</span>
+            </div>
+            <div class="vision-monolith__item">
+              <span class="vision-monolith__num">100<em>%</em></span>
+              <span class="vision-monolith__lbl">( кирпич и монолит )</span>
+            </div>
           </div>
 
           <div class="vision-grid">
@@ -358,19 +459,22 @@
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <p class="eyebrow">Живой обзор</p>
+              <div class="hero__eyebrow-row" style="margin-bottom: 14px;">
+                <span class="vivid-pill vivid-pill--signal"><i class="vivid-pill__dot"></i>Интерактив 3D · 3 планировки</span>
+                <p class="eyebrow" style="margin: 0;">Живой обзор</p>
+              </div>
               <h2 class="section-title" id="tourTitle">
-                Посмотрите, как строятся и <em>выглядят наши дома вживую</em>
+                Покрутите дом в 3D, зайдите внутрь <em>и посмотрите видео с объектов</em>
               </h2>
             </div>
             <p class="lead-text">
-              Видео запускается автоматически, как только вы долистали до этого блока. Выберите справа строительство с нуля или живой видеообход нужного объекта.
+              Выбирайте любую из 3 реальных планировок, снимайте крышу, прогуляйтесь по меблированным комнатам от первого лица или переключитесь на реальные видеообходы домов.
             </p>
           </div>
 
           <div class="tour-layout">
             <div>
-              <div class="theater-frame" id="theaterFrame" data-cursor="video">
+              <div class="theater-frame is-3d" id="theaterFrame" data-cursor="orbit">
                 <img
                   id="theaterAmbientBg"
                   class="theater-ambient"
@@ -387,29 +491,45 @@
                   preload="metadata"
                   poster="./assets/video/promo-build-poster.webp?v=3"
                   aria-describedby="tourCaption"
+                  hidden
                 >
                   <source id="tourVideoSrc" src="./assets/video/promo-build.mp4?v=3" type="video/mp4">
                   Ваш браузер не поддерживает воспроизведение MP4.
                 </video>
 
-                <!-- Interactive 3D House Tour built from blueprint plan-900 & facade photos -->
-                <div class="house3d-stage" id="house3dStage" data-cursor="orbit" hidden>
-                  <canvas id="house3dCanvas" aria-label="Интерактивная 3D-модель кирпичного дома 10,8 на 10 метров СК Династия"></canvas>
+                <!-- Interactive 3-Plan 3D House Studio + First-Person Walkthrough -->
+                <div class="house3d-stage" id="house3dStage" data-cursor="orbit">
+                  <canvas id="house3dCanvas" aria-label="Интерактивная 3D-модель домов СК Династия с прогулкой по комнатам"></canvas>
                   <div class="house3d-labels" id="house3dLabels" aria-hidden="true"></div>
-                  <div class="house3d-badge">
-                    <span>3D-МАКЕТ ПО ЧЕРТЕЖУ · 10,8 × 10 М · 91,3 М²</span>
+
+                  <div class="house3d-top-bar">
+                    <div class="house3d-badge">
+                      <i class="vivid-pill__dot" aria-hidden="true"></i>
+                      <span id="house3dBadgeText">3D-МАКЕТ · УЛ. ЛАЗУРНАЯ, 64 · 10,8 × 10 М · 91,3 М²</span>
+                    </div>
+                    <div class="house3d-plans" role="group" aria-label="Выбор 3D-планировки дома">
+                      <button type="button" class="house3d-plan-btn" data-3d-plan="lazurnaya91" aria-pressed="true">91,3 м² · Лазурная</button>
+                      <button type="button" class="house3d-plan-btn" data-3d-plan="ryabinovaya87" aria-pressed="false">87 м² · Рябиновая</button>
+                      <button type="button" class="house3d-plan-btn" data-3d-plan="izhs77" aria-pressed="false">77 м² · ИЖС</button>
+                    </div>
                   </div>
+
                   <div class="house3d-zoom" aria-label="Масштаб 3D-модели">
                     <button type="button" class="house3d-zoom__btn" data-3d-zoom="in" aria-label="Приблизить 3D-модель">+</button>
                     <button type="button" class="house3d-zoom__btn" data-3d-zoom="out" aria-label="Отдалить 3D-модель">&minus;</button>
                   </div>
+
+                  <!-- Walkthrough Room Teleport Bar (appears in First-Person Walk mode) -->
+                  <div class="house3d-walk-nav" id="house3dWalkNav" role="group" aria-label="Переход между комнатами" hidden></div>
+
                   <div class="house3d-toolbar" role="group" aria-label="Ракурсы 3D-обзора дома">
                     <button type="button" class="house3d-pill" data-3d-preset="exterior" aria-pressed="true">Фасад 360°</button>
                     <button type="button" class="house3d-pill" data-3d-preset="cutaway" aria-pressed="false">Снять крышу · План</button>
-                    <button type="button" class="house3d-pill" data-3d-preset="porch" aria-pressed="false">Крыльцо и вход</button>
-                    <button type="button" class="house3d-pill" data-3d-preset="evening" aria-pressed="false">Вечерний свет</button>
+                    <button type="button" class="house3d-pill house3d-pill--signal" data-3d-preset="walk" aria-pressed="false">Пройтись внутри</button>
+                    <button type="button" class="house3d-pill" data-3d-preset="porch" aria-pressed="false">Крыльцо</button>
+                    <button type="button" class="house3d-pill" data-3d-preset="evening" aria-pressed="false">Вечер</button>
                   </div>
-                  <div class="house3d-hint">Тяните мышкой или пальцем, чтобы крутить дом на 360°</div>
+                  <div class="house3d-hint" id="house3dHint">Тяните мышкой или пальцем для вращения 360° · выберите ракурс или прогулку внутри</div>
                 </div>
 
                 <div class="theater-placeholder" id="theaterPlaceholder" hidden>
@@ -424,9 +544,9 @@
 
               <div class="theater-bar">
                 <span class="theater-meta" id="tourCaption">
-                  Промо СК «Династия» · Строительство кирпичного дома с нуля до тёплого вечера (0:17 · автозапуск без звука)
+                  Интерактивная 3D-студия СК «Династия» · 3 реальные планировки, снятие кровли и прогулка внутри комнат от первого лица
                 </span>
-                <div class="theater-btns" id="tourControls">
+                <div class="theater-btns" id="tourControls" hidden>
                   <button type="button" class="btn btn--outline btn--sm" id="tourMuteBtn">Включить звук</button>
                   <button type="button" class="btn btn--outline btn--sm" id="tourPlayBtn">Пауза</button>
                 </div>
@@ -434,24 +554,24 @@
             </div>
 
             <div class="tour-selector" role="tablist" aria-label="Выбор объекта для живого обзора">
-              <div class="tour-selector__head">Выберите видео или 3D-обзор</div>
+              <div class="tour-selector__head">Выберите 3D-макет или видео</div>
 
-              <button type="button" class="tour-option" role="tab" data-tour-id="promo-build" aria-selected="true">
+              <button type="button" class="tour-option tour-option--3d" role="tab" data-tour-id="house-3d" aria-selected="true">
                 <span class="tour-option__num">00</span>
+                <span>
+                  <span class="tour-option__title">3D-планировки и прогулка внутри</span>
+                  <span class="tour-option__sub">3 реальных дома (91,3 / 87 / 77 м²) · 360°, снятие крыши и обход комнат от 1-го лица</span>
+                </span>
+                <span class="tour-option__tag tour-option__tag--signal">3D · WALK</span>
+              </button>
+
+              <button type="button" class="tour-option" role="tab" data-tour-id="promo-build" aria-selected="false">
+                <span class="tour-option__num">01</span>
                 <span>
                   <span class="tour-option__title">Строительство с нуля</span>
                   <span class="tour-option__sub">Фундамент, баварская кладка, кровля, готовый дом</span>
                 </span>
                 <span class="tour-option__tag">Промо 0:17</span>
-              </button>
-
-              <button type="button" class="tour-option tour-option--3d" role="tab" data-tour-id="house-3d" aria-selected="false">
-                <span class="tour-option__num">01</span>
-                <span>
-                  <span class="tour-option__title">3D-обзор дома 91,3 м² по чертежу</span>
-                  <span class="tour-option__sub">Вращайте на 360°, снимайте крышу для просмотра всех 8 комнат и включайте вечерний свет</span>
-                </span>
-                <span class="tour-option__tag">3D · 360°</span>
               </button>
 
               <button type="button" class="tour-option" role="tab" data-tour-id="lazurnaya-64" aria-selected="false">
@@ -1827,16 +1947,6 @@
     </footer>
   </div>
 
-  <!-- Discreet Floating Concierge Pill (Appears gently after Hero, hides on #request, dismissible) -->
-  <aside class="floating-concierge" id="floatingConcierge" aria-label="Быстрая связь с застройщиком">
-    <div class="floating-concierge__info">
-      <span class="floating-concierge__label">Напрямую от застройщика</span>
-      <a class="floating-concierge__phone" data-contact="phone-link" href="tel:+79187777784">+7 (918) 777-77-84</a>
-    </div>
-    <button type="button" class="btn btn--pine btn--sm" data-open-quick="Подробная информация о домах СК «Династия»">Узнать подробнее</button>
-    <button type="button" class="floating-concierge__close" id="closeFloatingConcierge" aria-label="Скрыть панель быстрой связи">&times;</button>
-  </aside>
-
   <!-- Quick Concierge Callback / Brochure Modal -->
   <div class="modal-backdrop" id="quickContactModal" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle" hidden>
     <div class="modal-dialog modal-dialog--pine">
@@ -1942,7 +2052,7 @@
   </div>
 
   <script src="./assets/js/three.min.js" defer></script>
-  <script src="./assets/js/house3d.js?v=22" defer></script>
-  <script src="./app.js?v=22" defer></script>
+  <script src="./assets/js/house3d.js?v=23" defer></script>
+  <script src="./app.js?v=23" defer></script>
 </body>
 </html>

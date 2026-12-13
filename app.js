@@ -104,7 +104,7 @@ const TOUR_ITEMS = {
   },
   "house-3d": {
     type: "3d",
-    caption: "Интерактивный 3D-макет дома 91,3 м² (10,8 × 10 м, ул. Лазурная, 64) · тяните для вращения 360°, нажмите «Снять крышу» для просмотра всех 8 комнат",
+    caption: "Интерактивная 3D-студия СК «Династия» · 3 реальные планировки, снятие кровли и прогулка внутри комнат от первого лица",
   },
   "lazurnaya-64": {
     type: "video",
@@ -512,7 +512,7 @@ const TOUR_ITEMS = {
 
     if (!section || !video || !source) return;
 
-    let activeId = "promo-build";
+    let activeId = "house-3d";
     let userPausedManually = false;
     let isVisible = false;
     let house3dCtrl = null;
@@ -670,9 +670,11 @@ const TOUR_ITEMS = {
             const item = TOUR_ITEMS[activeId];
             if (!item) return;
             if (item.type === "3d") {
-              if (house3dCtrl) {
-                if (isVisible) house3dCtrl.start();
-                else house3dCtrl.stop();
+              if (isVisible) {
+                const ctrl = ensureHouse3D();
+                if (ctrl) ctrl.start();
+              } else if (house3dCtrl) {
+                house3dCtrl.stop();
               }
               return;
             }
@@ -684,11 +686,13 @@ const TOUR_ITEMS = {
             }
           });
         },
-        { threshold: 0.42 }
+        { threshold: 0.2 }
       );
       observer.observe(frame);
     }
 
+    // Pre-initialize 3D scene immediately so first frame is crisp on arrival
+    selectTour("house-3d", false);
     syncControlLabels();
   }
 
@@ -967,25 +971,108 @@ const TOUR_ITEMS = {
   }
 
   function initMobileMenu() {
-    const toggle = document.getElementById("menuToggle");
-    const drawer = document.getElementById("mobileDrawer");
-    if (!toggle || !drawer) return;
+    const chipsaBtn = document.getElementById("chipsaMenuBtn");
+    const chipsaBtnText = document.getElementById("chipsaMenuBtnText");
+    const mobileToggle = document.getElementById("menuToggle");
+    const drawer = document.getElementById("chipsaMenuDrawer");
+    const hudDots = document.getElementById("hudDots");
+    const hudDotLinks = Array.from(document.querySelectorAll("[data-hud-sec]"));
+    const hudChatOrb = document.getElementById("hudChatOrb");
+    const cookieBanner = document.getElementById("cookieBanner");
+    const requestSec = document.getElementById("request");
+    const footerEl = document.querySelector("footer");
+    const darkSections = [document.getElementById("vision"), requestSec, footerEl].filter(Boolean);
+
+    let isOpen = false;
 
     function setOpen(open) {
-      toggle.setAttribute("aria-expanded", String(open));
+      if (!drawer) return;
+      isOpen = open;
       drawer.classList.toggle("is-open", open);
       drawer.setAttribute("aria-hidden", String(!open));
-      document.body.style.overflow = open ? "hidden" : "";
+      if (chipsaBtn) {
+        chipsaBtn.classList.toggle("is-opened", open);
+        chipsaBtn.setAttribute("aria-expanded", String(open));
+      }
+      if (chipsaBtnText) {
+        chipsaBtnText.textContent = open ? "Закрыть" : "Меню";
+      }
+      if (mobileToggle) {
+        mobileToggle.setAttribute("aria-expanded", String(open));
+      }
+      if (open) {
+        document.body.style.overflow = "hidden";
+      } else if (!document.querySelector(".modal-backdrop:not([hidden])")) {
+        document.body.style.overflow = "";
+      }
     }
 
-    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    if (chipsaBtn) {
+      chipsaBtn.addEventListener("click", () => setOpen(!isOpen));
+    }
+    if (mobileToggle) {
+      mobileToggle.addEventListener("click", () => setOpen(!isOpen));
+    }
+    if (drawer) {
+      drawer.querySelectorAll("[data-close-chipsa-menu], a, button").forEach((el) => {
+        el.addEventListener("click", () => setOpen(false));
+      });
+    }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      if (e.key === "Escape" && isOpen) {
         setOpen(false);
-        toggle.focus();
+        if (chipsaBtn && window.innerWidth > 1120) chipsaBtn.focus();
+        else if (mobileToggle) mobileToggle.focus();
       }
     });
+
+    // Adaptive Light/Dark HUD contrast + Active Section Dots + Polite Chat Orb Hiding
+    const trackedSections = hudDotLinks
+      .map((a) => ({ link: a, el: document.getElementById(a.dataset.hudSec) }))
+      .filter((x) => x.el);
+
+    let rafPending = false;
+    function syncHUD() {
+      rafPending = false;
+      const vh = window.innerHeight || 800;
+
+      // Check dark section overlap at mid-left (50% vh) and bottom-left (92% vh)
+      let midDark = false;
+      let botDark = false;
+      for (let i = 0; i < darkSections.length; i++) {
+        const r = darkSections[i].getBoundingClientRect();
+        if (r.top <= vh * 0.5 && r.bottom >= vh * 0.5) midDark = true;
+        if (r.top <= vh * 0.92 && r.bottom >= vh * 0.92) botDark = true;
+      }
+      if (chipsaBtn) chipsaBtn.classList.toggle("is-on-dark", midDark);
+      if (hudDots) hudDots.classList.toggle("is-on-dark", botDark);
+
+      // Update active section dot
+      let activeId = trackedSections[0] ? trackedSections[0].link.dataset.hudSec : "";
+      for (let i = 0; i < trackedSections.length; i++) {
+        const r = trackedSections[i].el.getBoundingClientRect();
+        if (r.top <= vh * 0.45) activeId = trackedSections[i].link.dataset.hudSec;
+      }
+      hudDotLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.hudSec === activeId));
+
+      // Hide bottom-right chat orb politely over #request, footer, or open cookie banner
+      if (hudChatOrb) {
+        const cookieVisible = cookieBanner && !cookieBanner.hidden;
+        const reqNear = requestSec && requestSec.getBoundingClientRect().top < vh * 0.85;
+        hudChatOrb.classList.toggle("is-hidden", Boolean(cookieVisible || reqNear));
+      }
+    }
+
+    function scheduleHUD() {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(syncHUD);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleHUD, { passive: true });
+    window.addEventListener("resize", scheduleHUD, { passive: true });
+    syncHUD();
   }
 
   function initLightbox() {

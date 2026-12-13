@@ -3655,12 +3655,861 @@ details[open] > summary .faq-item__icon::after {
   transform: none;
 }
 
+/* ==========================================================================
+   Chipsa-Exact 4-Corner Fixed Architectural HUD, Morphing Jet-Black Menu,
+   Vivid-Accent Minimalism & 3-Plan Walkable 3D Stage
+   ========================================================================== */
+:root {
+  --signal: #EA4E1B;
+  --emerald: #22C55E;
+  --obsidian: #080808;
+  --ease-out-emil: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer-emil: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Tactile Emil Kowalski button press feedback globally */
+.btn:active,
+.pill-btn:active,
+.house3d-pill:active,
+.house3d-plan-btn:active,
+.house3d-room-btn:active,
+.hud-discuss-card:active,
+.hud-menu-btn:active,
+.hud-chat-orb:active {
+  transform: scale(0.97);
+}
+
+/* Top Floating Architectural HUD (Chipsa 22px gutter, transparent floating chrome) */
+.site-header.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out-emil);
+}
+
+.site-header.hud-top.is-scrolled {
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.hud-top.is-hidden {
+  transform: translate3d(0, 0, 0);
+}
+
+.site-header.hud-top.is-hidden .hud-nav {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  pointer-events: none;
+}
+
+.hud-top__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px 22px 0;
+  gap: 20px;
+}
+
+.hud-brand {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: rgba(244, 239, 232, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 25, 22, 0.08);
+  transition: transform 0.3s var(--ease-out-emil), background-color 0.3s ease;
+}
+
+.hud-brand:hover {
+  transform: translateY(-1px);
+  background: rgba(250, 247, 242, 0.96);
+}
+
+.hud-nav {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(24px, 3.6vw, 56px);
+  margin-top: 16px;
+  padding: 9px 24px;
+  border-radius: 999px;
+  background: rgba(244, 239, 232, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(28, 25, 22, 0.08);
+  transition: opacity 0.35s var(--ease-out-emil), transform 0.35s var(--ease-out-emil), background-color 0.3s ease;
+}
+
+.hud-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #141210;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.hud-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out-emil);
+}
+
+.hud-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.hud-cta-wrap {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Chipsa-Exact Top-Right Floating CTA Card (200x88px = 15.6% W x 11% H at 1280x800) */
+.hud-discuss-card {
+  position: relative;
+  width: 200px;
+  height: 88px;
+  padding: 11px 14px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(20, 18, 16, 0.09);
+  background: #FFFFFF;
+  color: #111111;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 12px 32px rgba(18, 15, 12, 0.09);
+  transition: transform 0.28s var(--ease-out-emil), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.hud-discuss-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(18, 15, 12, 0.14);
+  border-color: rgba(234, 78, 27, 0.35);
+}
+
+.hud-discuss-card__avatar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #141210;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hud-discuss-card__avatar img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.hud-online-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  animation: onlinePulse 2.4s ease-out infinite;
+}
+
+@keyframes onlinePulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.hud-discuss-card__meta {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6B645C;
+}
+
+.hud-discuss-card__label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+/* Chipsa-Exact Mid-Left Morphing Menu Trigger (22px left, 50% vertical, 96x40px) */
+.hud-menu-btn {
+  position: fixed;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1030;
+  min-width: 98px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  background: rgba(232, 227, 220, 0.92);
+  color: #111111;
+  backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s var(--ease-out-emil);
+}
+
+.hud-menu-btn:hover {
+  background: #111111;
+  color: #FAF7F2;
+  border-color: #111111;
+}
+
+.hud-menu-btn__icon {
+  display: inline-flex;
+  opacity: 0.65;
+  transition: transform 0.35s var(--ease-out-emil), opacity 0.25s ease;
+}
+
+.hud-menu-btn:hover .hud-menu-btn__icon {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.hud-menu-btn.is-on-dark,
+.hud-menu-btn.is-opened {
+  background: rgba(24, 24, 24, 0.88);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.hud-menu-btn.is-opened {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.22);
+  left: 38px;
+}
+
+.hud-menu-btn.is-opened .hud-menu-btn__icon {
+  transform: rotate(45deg);
+  opacity: 1;
+  color: var(--signal);
+}
+
+/* Chipsa-Exact Morphing Jet-Black Architectural Menu Monolith (660x94vh) */
+.chipsa-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1020;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0.58s linear;
+}
+
+.chipsa-menu.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0s linear;
+}
+
+.chipsa-menu__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.14);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.chipsa-menu.is-open .chipsa-menu__scrim {
+  opacity: 1;
+}
+
+.chipsa-menu__panel {
+  position: fixed;
+  left: 22px;
+  top: 20px;
+  width: min(660px, calc(100vw - 44px));
+  height: calc(100vh - 40px);
+  max-height: 780px;
+  border-radius: 12px;
+  background: var(--obsidian);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  clip-path: inset(calc(50% - 20px) calc(100% - 98px) calc(50% - 20px) 0px round 7px);
+  opacity: 0;
+  transition:
+    clip-path 0.58s var(--ease-drawer-emil),
+    opacity 0.26s ease;
+}
+
+.chipsa-menu.is-open .chipsa-menu__panel {
+  clip-path: inset(0px 0px 0px 0px round 12px);
+  opacity: 1;
+}
+
+.chipsa-menu__scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 54px 48px 34px 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.chipsa-menu__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.chipsa-menu__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.36);
+  margin-bottom: 6px;
+}
+
+.chipsa-menu__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  overflow: clip;
+  padding: 2px 4px;
+  background: transparent;
+  border: 0;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+.chipsa-menu__link > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 0.62s var(--ease-out-emil) calc(120ms + var(--mi, 0) * 32ms);
+}
+
+.chipsa-menu.is-open .chipsa-menu__link > span {
+  transform: translate3d(0, 0, 0);
+}
+
+.chipsa-menu__link:hover {
+  color: var(--signal);
+}
+
+.chipsa-menu__badge {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #FFFFFF;
+}
+
+.chipsa-menu__link--phone {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 500;
+  color: #E2C39C;
+}
+
+.chipsa-menu__live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  display: inline-block;
+  box-shadow: 0 0 12px rgba(234, 78, 27, 0.85);
+}
+
+.chipsa-menu__socials {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.chipsa-menu__socials a,
+.chipsa-menu__legal a,
+.hud-nav a,
+.hud-brand {
+  text-decoration: none;
+}
+
+.chipsa-menu__socials a:hover {
+  color: #FFFFFF;
+}
+
+.chipsa-menu__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.chipsa-menu__legal a:hover,
+.chipsa-menu__legal button:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chipsa-menu__legal button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* Chipsa-Exact Bottom-Left Section Dots Indicator (22px left, 24px bottom, 40x40px) */
+.hud-dots {
+  position: fixed;
+  left: 22px;
+  bottom: 24px;
+  z-index: 98;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(244, 239, 232, 0.88);
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  backdrop-filter: blur(12px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  gap: 4px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hud-dots.is-on-dark {
+  background: rgba(20, 20, 20, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.hud-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(20, 18, 16, 0.34);
+  transition: transform 0.25s var(--ease-out-emil), background-color 0.25s ease;
+}
+
+.hud-dots.is-on-dark .hud-dot {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.hud-dot.is-active,
+.hud-dot:hover {
+  background: var(--signal);
+  transform: scale(1.38);
+}
+
+.hud-dot__tip {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s var(--ease-out-emil);
+}
+
+.hud-dot:hover .hud-dot__tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Chipsa-Exact Bottom-Right Sculptural Quick-Chat Orb (22px right, 24px bottom, 58x58px) */
+.hud-chat-orb {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 98;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 1px solid rgba(184, 146, 106, 0.45);
+  background: linear-gradient(145deg, #1E1C1A 0%, #0C0B0A 100%);
+  color: #FAF7F2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 16px 36px rgba(10, 9, 8, 0.26);
+  transition: transform 0.3s var(--ease-out-emil), box-shadow 0.3s ease, border-color 0.25s ease, opacity 0.3s ease;
+}
+
+.hud-chat-orb:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--signal);
+  box-shadow: 0 22px 44px rgba(234, 78, 27, 0.24);
+}
+
+.hud-chat-orb.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.92);
+}
+
+.hud-chat-orb__pulse {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(234, 78, 27, 0.9);
+}
+
+/* Vivid Chipsa Micro-Accent Pills (Controlled Restraint inside Minimalism) */
+.hero__eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.vivid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vivid-pill--signal {
+  background: rgba(234, 78, 27, 0.12);
+  border: 1px solid rgba(234, 78, 27, 0.42);
+  color: var(--signal);
+}
+
+.vivid-pill--emerald {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  color: #34D399;
+}
+
+.vivid-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Dramatic Chipsa Obsidian Monolith Upgrade for #vision */
+.surface-espresso {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(234, 78, 27, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(184, 146, 106, 0.14) 0%, transparent 46%),
+    #080808;
+}
+
+.vision-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.vision-monolith {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 42px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.vision-monolith__item {
+  padding: 28px 22px;
+  background: rgba(14, 14, 14, 0.86);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.vision-monolith__num {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 4.4vw, 62px);
+  font-weight: 500;
+  line-height: 0.95;
+  color: #FFFFFF;
+}
+
+.vision-monolith__num em {
+  font-style: normal;
+  color: var(--signal);
+}
+
+.vision-monolith__lbl {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+/* 3-Plan Walkable 3D Stage Controls */
+.house3d-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 58px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.house3d-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.house3d-plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.house3d-plan-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 18, 16, 0.18);
+  background: rgba(250, 247, 242, 0.88);
+  color: #141210;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out-emil);
+}
+
+.house3d-plan-btn:hover {
+  border-color: var(--signal);
+}
+
+.house3d-plan-btn[aria-pressed="true"] {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #111111;
+}
+
+.house3d-pill--signal {
+  border-color: rgba(234, 78, 27, 0.55);
+  color: var(--signal);
+}
+
+.house3d-pill--signal[aria-pressed="true"] {
+  background: var(--signal);
+  color: #FFFFFF;
+  border-color: var(--signal);
+}
+
+.house3d-walk-nav {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 84px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  animation: paneFadeIn 0.35s var(--ease-out-emil) both;
+}
+
+.house3d-walk-nav[hidden] {
+  display: none;
+}
+
+.house3d-room-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 12, 12, 0.78);
+  color: #FAF7F2;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out-emil);
+}
+
+.house3d-room-btn:hover,
+.house3d-room-btn[aria-pressed="true"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #FFFFFF;
+}
+
+.tour-option__tag--signal {
+  background: var(--signal) !important;
+  border-color: var(--signal) !important;
+  color: #FFFFFF !important;
+}
+
+/* Give hero comfortable top padding under floating HUD + Chipsa symmetric HUD clearance on desktop */
+.hero {
+  padding-top: clamp(104px, 12vh, 138px);
+}
+
+@media (min-width: 1121px) and (max-width: 1460px) {
+  .container {
+    padding-inline: 128px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .hud-nav,
+  .hud-discuss-card,
+  .hud-menu-btn,
+  .hud-dots {
+    display: none;
+  }
+
+  .hud-top__inner {
+    align-items: center;
+    padding: 10px 16px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(244, 239, 232, 0.92);
+    border: 1px solid rgba(20, 18, 16, 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  .chipsa-menu__panel {
+    left: 12px;
+    top: 12px;
+    width: calc(100vw - 24px);
+    height: calc(100vh - 24px);
+    max-height: none;
+  }
+
+  .chipsa-menu__scroll {
+    padding: 64px 24px 32px;
+  }
+
+  .vision-monolith {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud-chat-orb {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
 @media (max-width: 720px) {
   .scroll-rail { display: none; }
   .house3d-toolbar { bottom: 32px; gap: 5px; }
-  .house3d-pill { padding: 6px 10px; font-size: 10px; }
-  .house3d-badge { font-size: 9px; padding: 4px 8px; }
-  .house3d-hint { font-size: 10px; }
+  .house3d-walk-nav { bottom: 72px; }
+  .house3d-pill { padding: 6px 9px; font-size: 9.5px; }
+  .house3d-plan-btn { padding: 5px 9px; font-size: 9.5px; }
+  .house3d-badge { font-size: 8.5px; padding: 4px 8px; }
+  .house3d-hint { font-size: 9.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3668,6 +4517,7 @@ details[open] > summary .faq-item__icon::after {
   .reveal { opacity: 1; transform: none; transition: none; }
   .split-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
   .living-cursor, .scroll-rail { display: none !important; }
+  .hud-online-dot { animation: none; }
   .scroll-backdrop__layer--sketch,
   .scroll-backdrop__layer--walls,
   .scroll-backdrop__layer--evening { opacity: 0 !important; }
