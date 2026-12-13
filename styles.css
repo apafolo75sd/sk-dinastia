@@ -4442,14 +4442,70 @@ details[open] > summary .faq-item__icon::after {
   color: #FFFFFF !important;
 }
 
-/* Give hero comfortable top padding under floating HUD + Chipsa symmetric HUD clearance on desktop */
+/* Give hero comfortable top padding under floating HUD + Chipsa symmetric editorial Hero proportions */
 .hero {
-  padding-top: clamp(104px, 12vh, 138px);
+  padding-top: clamp(104px, 11.5vh, 134px);
 }
 
-@media (min-width: 1121px) and (max-width: 1460px) {
+.hero__main {
+  max-width: none;
+  padding-block: clamp(28px, 4.5vh, 56px);
+}
+
+.hero__main .display-title {
+  font-size: clamp(46px, 6.8vw, 124px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  max-width: 100%;
+}
+
+.hero__split {
+  margin-top: clamp(28px, 4.2vh, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr);
+  gap: 24px clamp(32px, 5vw, 84px);
+  align-items: end;
+}
+
+.hero__split-left .hero__actions {
+  margin-top: 0;
+}
+
+.hero__split-right {
+  padding-top: 18px;
+  border-top: 1px solid rgba(28, 25, 22, 0.22);
+}
+
+.hero__split-right .hero__lead {
+  margin-top: 0;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.58;
+  max-width: 48ch;
+  color: #1F1A15;
+}
+
+@media (min-width: 1121px) and (max-width: 1560px) {
   .container {
+    width: min(1400px, 100%);
     padding-inline: 128px;
+  }
+}
+
+@media (min-width: 1561px) {
+  .container {
+    width: min(1420px, calc(100% - 260px));
+  }
+}
+
+@media (max-width: 960px) {
+  .hero__split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero__split-right {
+    order: -1;
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
