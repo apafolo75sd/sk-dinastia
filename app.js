@@ -102,6 +102,10 @@ const TOUR_ITEMS = {
     caption: "Промо СК «Династия» · Строительство кирпичного дома с нуля до тёплого вечера (0:17 · автозапуск при прокрутке)",
     hasAudio: false,
   },
+  "house-3d": {
+    type: "3d",
+    caption: "Интерактивный 3D-макет дома 91,3 м² (10,8 × 10 м, ул. Лазурная, 64) · тяните для вращения 360°, нажмите «Снять крышу» для просмотра всех 8 комнат",
+  },
   "lazurnaya-64": {
     type: "video",
     portrait: true,
@@ -492,8 +496,10 @@ const TOUR_ITEMS = {
   function initLiveTour() {
     const section = document.getElementById("live-tour");
     const frame = document.getElementById("theaterFrame");
+    const ambientBg = document.getElementById("theaterAmbientBg");
     const video = document.getElementById("tourVideo");
     const source = document.getElementById("tourVideoSrc");
+    const stage3d = document.getElementById("house3dStage");
     const placeholder = document.getElementById("theaterPlaceholder");
     const placeholderTitle = document.getElementById("placeholderTitle");
     const placeholderDesc = document.getElementById("placeholderDesc");
@@ -509,6 +515,15 @@ const TOUR_ITEMS = {
     let activeId = "promo-build";
     let userPausedManually = false;
     let isVisible = false;
+    let house3dCtrl = null;
+    let switchTimer = 0;
+
+    function ensureHouse3D() {
+      if (!house3dCtrl && stage3d && window.SKDinastiaHouse3D) {
+        house3dCtrl = window.SKDinastiaHouse3D.create(stage3d);
+      }
+      return house3dCtrl;
+    }
 
     function syncControlLabels() {
       if (playBtn) playBtn.textContent = video.paused ? "Воспроизвести" : "Пауза";
@@ -517,13 +532,17 @@ const TOUR_ITEMS = {
         muteBtn.hidden = !(item && item.hasAudio);
         muteBtn.textContent = video.muted ? "Включить звук" : "Выключить звук";
       }
+      if (frame) {
+        frame.dataset.videoState = video.paused ? "paused" : "playing";
+      }
     }
 
     function tryPlay() {
       if (prefersReducedMotion.matches || userPausedManually) return;
       const item = TOUR_ITEMS[activeId];
       if (!item || item.type !== "video") return;
-      video.play().catch(() => {});
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     }
 
     function selectTour(id, shouldAutoPlay = true) {
@@ -538,23 +557,55 @@ const TOUR_ITEMS = {
 
       if (caption) caption.textContent = item.caption || "";
 
+      if (item.type === "3d") {
+        video.pause();
+        video.hidden = true;
+        if (placeholder) placeholder.hidden = true;
+        if (controlsWrap) controlsWrap.hidden = true;
+        frame.classList.remove("is-portrait", "is-switching");
+        frame.classList.add("is-3d");
+        frame.setAttribute("data-cursor", "orbit");
+        if (stage3d) stage3d.hidden = false;
+        const ctrl = ensureHouse3D();
+        if (ctrl) {
+          ctrl.start();
+          ctrl.resize();
+        }
+        return;
+      }
+
+      // Leaving 3D mode -> pause 3D loop immediately to save GPU
+      frame.classList.remove("is-3d");
+      frame.setAttribute("data-cursor", "video");
+      if (stage3d) stage3d.hidden = true;
+      if (house3dCtrl) house3dCtrl.stop();
+
       if (item.type === "video") {
         if (placeholder) placeholder.hidden = true;
         if (controlsWrap) controlsWrap.hidden = false;
         video.hidden = false;
         frame.classList.toggle("is-portrait", Boolean(item.portrait));
+        if (ambientBg && item.poster) {
+          ambientBg.setAttribute("src", item.poster);
+        }
 
         const currentSrc = source.getAttribute("src");
         if (currentSrc !== item.src) {
+          window.clearTimeout(switchTimer);
+          frame.classList.add("is-switching");
           video.pause();
           source.setAttribute("src", item.src);
           video.setAttribute("poster", item.poster || "");
           video.muted = true; // Guarantee autoplay compliance
           video.load();
+          const revealVideo = () => frame.classList.remove("is-switching");
+          video.addEventListener("loadeddata", revealVideo, { once: true });
+          switchTimer = window.setTimeout(revealVideo, 360);
         }
         syncControlLabels();
         if (shouldAutoPlay) {
-          video.play().catch(() => {});
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
         }
       } else {
         video.pause();
@@ -617,7 +668,15 @@ const TOUR_ITEMS = {
           entries.forEach((entry) => {
             isVisible = entry.isIntersecting;
             const item = TOUR_ITEMS[activeId];
-            if (!item || item.type !== "video") return;
+            if (!item) return;
+            if (item.type === "3d") {
+              if (house3dCtrl) {
+                if (isVisible) house3dCtrl.start();
+                else house3dCtrl.stop();
+              }
+              return;
+            }
+            if (item.type !== "video") return;
             if (isVisible) {
               tryPlay();
             } else {
@@ -1248,9 +1307,278 @@ const TOUR_ITEMS = {
     });
   }
 
+  /* ------------------------------------------------------------------------
+     12. Chipsa-Inspired Living Motion Engine (Inertial Scroll, Rail, Split
+         Headlines, rAF Contextual Cursor & Subtle Photo Parallax)
+     ------------------------------------------------------------------------ */
+  function initSmoothScroll() {
+    if (prefersReducedMotion.matches) return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!finePointer) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let running = false;
+    let lastTs = 0;
+
+    function maxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function step(ts) {
+      const dt = lastTs ? Math.min(ts - lastTs, 48) : 16.667;
+      lastTs = ts;
+      const k = 1 - Math.pow(1 - 0.095, dt / 16.667);
+      currentY += (targetY - currentY) * k;
+
+      if (Math.abs(targetY - currentY) < 0.45) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        running = false;
+        lastTs = 0;
+        return;
+      }
+
+      window.scrollTo(0, currentY);
+      requestAnimationFrame(step);
+    }
+
+    function kick() {
+      if (!running) {
+        running = true;
+        lastTs = 0;
+        requestAnimationFrame(step);
+      }
+    }
+
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.metaKey) return;
+        // Let modals, textareas, and Yandex map iframes scroll natively
+        if (document.body.style.overflow === "hidden") return;
+        if (e.target && e.target.closest(".modal-backdrop:not([hidden]), .yandex-map-frame, textarea, select")) return;
+
+        // Normalize line/page wheel deltas for consistent silky glide
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 28;
+        else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
+
+        e.preventDefault();
+        if (!running) currentY = window.scrollY;
+        targetY = Math.max(0, Math.min(maxScroll(), (running ? targetY : window.scrollY) + dy * 0.92));
+        kick();
+      },
+      { passive: false }
+    );
+
+    // Sync smoothly when user drags native scrollbar, presses PageDown, or clicks anchors
+    window.addEventListener("scroll", () => {
+      if (!running) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    }, { passive: true });
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (!hash || hash.length < 2) return;
+      const dest = document.querySelector(hash);
+      if (!dest) return;
+      e.preventDefault();
+      currentY = window.scrollY;
+      targetY = Math.max(0, Math.min(maxScroll(), dest.getBoundingClientRect().top + window.scrollY - 68));
+      kick();
+    });
+  }
+
+  function initScrollRail() {
+    const fill = document.getElementById("scrollRailFill");
+    if (!fill || prefersReducedMotion.matches) return;
+    let rafPending = false;
+    function update() {
+      rafPending = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.max(0, Math.min(1, window.scrollY / max));
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
+    }
+    window.addEventListener("scroll", () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  function initMaskedHeadlines() {
+    if (prefersReducedMotion.matches) return;
+    const titles = document.querySelectorAll(".section-head .section-title, .vision-head .section-title");
+    titles.forEach((title) => {
+      if (title.dataset.masked) return;
+      title.dataset.masked = "1";
+      let idx = 0;
+      const frag = document.createDocumentFragment();
+      Array.from(title.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (!text.trim()) {
+            frag.appendChild(document.createTextNode(text));
+            return;
+          }
+          const mask = document.createElement("span");
+          mask.className = "split-mask";
+          const inner = document.createElement("span");
+          inner.className = "split-inner";
+          inner.style.setProperty("--split-delay", `${idx * 110}ms`);
+          inner.textContent = text;
+          mask.appendChild(inner);
+          frag.appendChild(mask);
+          idx++;
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const mask = document.createElement("span");
+          mask.className = "split-mask";
+          const inner = document.createElement("span");
+          inner.className = "split-inner";
+          inner.style.setProperty("--split-delay", `${idx * 110}ms`);
+          inner.appendChild(node.cloneNode(true));
+          mask.appendChild(inner);
+          frag.appendChild(mask);
+          idx++;
+        }
+      });
+      title.textContent = "";
+      title.appendChild(frag);
+    });
+  }
+
+  function initLivingCursor() {
+    if (prefersReducedMotion.matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const cursor = document.getElementById("livingCursor");
+    const label = document.getElementById("livingCursorLabel");
+    if (!cursor || !label) return;
+
+    let mx = window.innerWidth * 0.5;
+    let my = window.innerHeight * 0.5;
+    let cx = mx;
+    let cy = my;
+    let active = false;
+    let rafId = 0;
+
+    function loop() {
+      cx += (mx - cx) * 0.18;
+      cy += (my - cy) * 0.18;
+      cursor.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+      if (Math.abs(mx - cx) > 0.1 || Math.abs(my - cy) > 0.1) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function ensureLoop() {
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX;
+      my = e.clientY;
+      if (!active) {
+        active = true;
+        cx = mx;
+        cy = my;
+        cursor.classList.add("is-active");
+      }
+      ensureLoop();
+
+      // Contextual pill mode (Chipsa-style video / 3D / photo awareness)
+      const target = e.target;
+      const orbitEl = target && target.closest("#house3dStage:not([hidden])");
+      const videoEl = !orbitEl && target && target.closest("#theaterFrame[data-cursor='video']");
+      const photoEl = !orbitEl && !videoEl && target && target.closest(".photo-essay__btn, .case-card__media, .finish-thumb");
+      const linkEl = !orbitEl && !videoEl && !photoEl && target && target.closest("a, button, [role='button'], [role='tab']");
+
+      if (orbitEl && !target.closest("button")) {
+        label.textContent = "360° ВРАЩАТЬ";
+        cursor.classList.add("is-pill");
+        cursor.classList.remove("is-hover-link");
+      } else if (videoEl) {
+        const playing = videoEl.dataset.videoState === "playing";
+        label.textContent = playing ? "PAUSE" : "PLAY";
+        cursor.classList.add("is-pill");
+        cursor.classList.remove("is-hover-link");
+      } else if (photoEl) {
+        label.textContent = "СМОТРЕТЬ";
+        cursor.classList.add("is-pill");
+        cursor.classList.remove("is-hover-link");
+      } else {
+        cursor.classList.remove("is-pill");
+        cursor.classList.toggle("is-hover-link", Boolean(linkEl));
+      }
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      active = false;
+      cursor.classList.remove("is-active", "is-pill", "is-hover-link");
+    });
+
+    // Subtle magnetic micro-pull on primary CTA pills
+    document.querySelectorAll(".btn--primary, .btn--brass, .floating-concierge__btn").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4;
+        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  function initLivingParallax() {
+    if (prefersReducedMotion.matches) return;
+    const frames = Array.from(document.querySelectorAll(".photo-essay__btn, .case-card__media, .finish-thumb"));
+    if (!frames.length) return;
+    let rafPending = false;
+
+    function update() {
+      rafPending = false;
+      const vh = window.innerHeight || 800;
+      for (let i = 0; i < frames.length; i++) {
+        const box = frames[i];
+        const img = box.querySelector("img");
+        if (!img) continue;
+        const rect = box.getBoundingClientRect();
+        if (rect.bottom < -60 || rect.top > vh + 60) continue;
+        const norm = ((rect.top + rect.height * 0.5) / vh - 0.5) * 2; // -1 .. +1
+        const offset = Math.max(-14, Math.min(14, norm * 11));
+        img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.045)`;
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
   hydrateConfig();
+  initMaskedHeadlines();
   initReveals();
   initSmartChrome();
+  initSmoothScroll();
+  initScrollRail();
+  initLivingCursor();
+  initLivingParallax();
   initScrollBackdrop();
   initLiveTour();
   initCatalog();

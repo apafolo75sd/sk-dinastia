@@ -1161,16 +1161,215 @@ a {
   justify-content: center;
 }
 
+.theater-ambient {
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.12) brightness(0.56);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theater-frame.is-portrait .theater-ambient {
+  opacity: 1;
+}
+
 .theater-frame video {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: var(--bg-espresso);
+  background: transparent;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theater-frame.is-switching video {
+  opacity: 0.15;
+  transform: scale(1.022);
 }
 
 .theater-frame.is-portrait video {
   object-fit: contain;
-  background: #141210;
+  background: transparent;
+  box-shadow: 0 22px 54px rgba(10, 8, 6, 0.52);
+}
+
+.theater-frame.is-3d {
+  background: #EAE3D7;
+}
+
+/* Interactive 3D House Stage (Three.js blueprint diorama) */
+.house3d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #EAE3D7;
+  animation: paneFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.house3d-stage[hidden] {
+  display: none;
+}
+
+#house3dCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#house3dCanvas:active {
+  cursor: grabbing;
+}
+
+.house3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 3;
+}
+
+.house3d-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px 10px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FAF7F2;
+  background: rgba(25, 36, 23, 0.88);
+  border: 1px solid rgba(184, 146, 106, 0.65);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.house3d-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  background: rgba(244, 239, 232, 0.86);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.house3d-zoom {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.house3d-zoom__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(244, 239, 232, 0.88);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.house3d-zoom__btn:hover {
+  background: var(--bg-pine);
+  color: #FAF7F2;
+  border-color: var(--bg-pine);
+  transform: scale(1.06);
+}
+
+.house3d-toolbar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 38px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.house3d-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 25, 22, 0.22);
+  background: rgba(244, 239, 232, 0.9);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.house3d-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.house3d-pill[aria-pressed="true"] {
+  background: var(--bg-pine);
+  color: #FAF7F2;
+  border-color: var(--brass);
+}
+
+.house3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(28, 25, 22, 0.72);
+  background: rgba(244, 239, 232, 0.76);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tour-option--3d .tour-option__tag {
+  background: rgba(29, 44, 27, 0.08);
+  border-color: rgba(29, 44, 27, 0.36);
+  color: var(--bg-pine);
+  font-weight: 600;
+}
+
+.tour-option--3d[aria-selected="true"] .tour-option__tag {
+  background: rgba(184, 146, 106, 0.22);
+  border-color: var(--brass);
+  color: var(--brass-light);
 }
 
 .theater-placeholder {
@@ -1216,6 +1415,10 @@ a {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.theater-btns[hidden] {
+  display: none;
 }
 
 .tour-selector {
@@ -3310,9 +3513,161 @@ details[open] > summary .faq-item__icon::after {
   }
 }
 
+/* ==========================================================================
+   Chipsa-Inspired Living Motion Layer (Scroll Rail, Masked Headlines, Cursor)
+   ========================================================================== */
+.scroll-rail {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 2.5px;
+  height: 116px;
+  background: rgba(28, 25, 22, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.scroll-rail__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--brass) 0%, var(--accent) 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: bottom;
+  padding-top: 0.08em;
+  margin-top: -0.08em;
+}
+
+.split-inner {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--split-delay, 0ms),
+              opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--split-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.is-visible .split-inner,
+.is-revealed .split-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.living-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .living-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.35s ease;
+  }
+
+  .living-cursor.is-active {
+    opacity: 1;
+  }
+
+  .living-cursor__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    border: 1.4px solid rgba(140, 79, 54, 0.72);
+    background: rgba(244, 239, 232, 0.08);
+    transition: width 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                margin 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.25s ease,
+                border-color 0.25s ease,
+                background-color 0.25s ease;
+  }
+
+  .living-cursor.is-hover-link .living-cursor__ring {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-color: var(--brass);
+    background: rgba(184, 146, 106, 0.14);
+  }
+
+  .living-cursor__pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(25, 36, 23, 0.92);
+    border: 1px solid rgba(184, 146, 106, 0.65);
+    color: #FAF7F2;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    backdrop-filter: blur(8px);
+    transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+  }
+
+  .living-cursor.is-pill .living-cursor__ring {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .living-cursor.is-pill .living-cursor__pill {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.tour-option {
+  transition: background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tour-option:hover {
+  transform: translate3d(4px, 0, 0);
+}
+
+.tour-option[aria-selected="true"]:hover {
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .scroll-rail { display: none; }
+  .house3d-toolbar { bottom: 32px; gap: 5px; }
+  .house3d-pill { padding: 6px 10px; font-size: 10px; }
+  .house3d-badge { font-size: 9px; padding: 4px 8px; }
+  .house3d-hint { font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .split-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .living-cursor, .scroll-rail { display: none !important; }
   .scroll-backdrop__layer--sketch,
   .scroll-backdrop__layer--walls,
   .scroll-backdrop__layer--evening { opacity: 0 !important; }
