@@ -1465,7 +1465,7 @@ const TOUR_ITEMS = {
         if (e.ctrlKey || e.metaKey) return;
         // Let modals, textareas, and Yandex map iframes scroll natively
         if (document.body.style.overflow === "hidden") return;
-        if (e.target && e.target.closest(".modal-backdrop:not([hidden]), .yandex-map-frame, textarea, select")) return;
+        if (e.target && e.target.closest(".modal-backdrop:not([hidden]), .yandex-map-frame, .dyn-ai__panel, textarea, select")) return;
 
         // Normalize line/page wheel deltas for consistent silky glide
         let dy = e.deltaY;

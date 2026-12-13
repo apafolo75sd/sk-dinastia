@@ -1,0 +1,609 @@
+/* ==========================================================================
+   СК «Династия» — AI Operator Drop-In Module (Architectural Luxury Edition)
+   Self-contained styles inheriting site CSS custom properties with safe fallbacks.
+   Zero external dependencies, WCAG AA contrast, prefers-reduced-motion compliant.
+   ========================================================================== */
+
+.dyn-ai {
+  --ai-linen: var(--bg-linen, #F4EFE8);
+  --ai-paper: var(--bg-paper, #FAF7F2);
+  --ai-travertine: var(--bg-travertine, #EAE1D5);
+  --ai-pine: var(--bg-pine, #1D2C1B);
+  --ai-pine-deep: var(--bg-pine-deep, #152014);
+  --ai-espresso: var(--bg-espresso, #1C1916);
+  --ai-ink: var(--ink, #1C1916);
+  --ai-ink-muted: var(--ink-muted, #585047);
+  --ai-ink-dark: var(--ink-on-dark, #F4EFE8);
+  --ai-ink-dark-muted: var(--ink-on-dark-muted, #C9BFB3);
+  --ai-brass: var(--brass, #B8926A);
+  --ai-brass-light: var(--brass-light, #D5B38D);
+  --ai-accent: var(--accent, #8C4F36);
+  --ai-line: var(--line, rgba(28, 25, 22, 0.14));
+  --ai-line-strong: var(--line-strong, rgba(28, 25, 22, 0.28));
+  --ai-line-dark: var(--line-dark, rgba(244, 239, 232, 0.16));
+  --ai-display: var(--font-display, "Cormorant Garamond", Georgia, serif);
+  --ai-sans: var(--font-sans, "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --ai-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --ai-offset-y: 0px;
+
+  font-family: var(--ai-sans);
+  color: var(--ai-ink);
+  line-height: 1.55;
+}
+
+.dyn-ai *,
+.dyn-ai *::before,
+.dyn-ai *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Launcher Pill (discreet, lifts cleanly above floating-concierge) ---------- */
+.dyn-ai__launcher {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: calc(22px + var(--ai-offset-y));
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 20px 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 146, 106, 0.45);
+  background: var(--ai-pine);
+  color: var(--ai-ink-dark);
+  font-family: var(--ai-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(21, 32, 20, 0.22);
+  transition:
+    bottom 0.35s var(--ai-ease),
+    transform 0.25s var(--ai-ease),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.25s ease;
+}
+
+.dyn-ai__launcher:hover {
+  background: var(--ai-pine-deep);
+  border-color: var(--ai-brass-light);
+}
+
+.dyn-ai__launcher:focus-visible {
+  outline: 2px solid var(--ai-brass);
+  outline-offset: 3px;
+}
+
+.dyn-ai__launcher[aria-expanded="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0);
+}
+
+.dyn-ai__launcher-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(213, 179, 141, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ai-brass-light);
+  flex-shrink: 0;
+}
+
+.dyn-ai__launcher-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.dyn-ai__launcher-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ai-brass-light);
+}
+
+.dyn-ai__launcher-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ai-ink-dark);
+  white-space: nowrap;
+}
+
+/* ---------- Drawer Panel (Architectural 2px Frame) ---------- */
+.dyn-ai__panel {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: 22px;
+  z-index: 130;
+  width: min(410px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 44px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--ai-paper);
+  border: 1px solid var(--ai-line-strong);
+  border-radius: 2px;
+  box-shadow: 0 24px 60px rgba(28, 25, 22, 0.22);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--ai-ease),
+    transform 0.28s var(--ai-ease);
+}
+
+.dyn-ai__panel.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.dyn-ai__panel[hidden] {
+  display: none;
+}
+
+/* ---------- Header (Deep Botanical Pine) ---------- */
+.dyn-ai__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--ai-pine);
+  color: var(--ai-ink-dark);
+  border-bottom: 1px solid var(--ai-line-dark);
+  flex-shrink: 0;
+}
+
+.dyn-ai__head-meta {
+  min-width: 0;
+}
+
+.dyn-ai__head-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ai-brass-light);
+}
+
+.dyn-ai__head-title {
+  margin: 2px 0 0;
+  font-family: var(--ai-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ai-ink-dark);
+}
+
+.dyn-ai__head-title em {
+  font-style: italic;
+  color: var(--ai-brass-light);
+}
+
+.dyn-ai__head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dyn-ai__icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ai-line-dark);
+  background: transparent;
+  color: var(--ai-ink-dark);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dyn-ai__icon-btn:hover {
+  border-color: var(--ai-brass-light);
+  background: rgba(244, 239, 232, 0.08);
+}
+
+.dyn-ai__icon-btn:focus-visible {
+  outline: 2px solid var(--ai-brass);
+  outline-offset: 2px;
+}
+
+/* ---------- Message Stream ---------- */
+.dyn-ai__messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--ai-linen);
+}
+
+.dyn-ai__msg {
+  max-width: 88%;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.52;
+  border-radius: 2px;
+  word-wrap: break-word;
+}
+
+.dyn-ai__msg--bot {
+  align-self: flex-start;
+  background: var(--ai-paper);
+  color: var(--ai-ink);
+  border: 1px solid var(--ai-line);
+}
+
+.dyn-ai__msg--user {
+  align-self: flex-end;
+  background: var(--ai-pine);
+  color: var(--ai-ink-dark);
+  border: 1px solid var(--ai-pine-deep);
+}
+
+.dyn-ai__msg p {
+  margin: 0;
+}
+
+.dyn-ai__msg p + p {
+  margin-top: 8px;
+}
+
+.dyn-ai__msg ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.dyn-ai__msg li + li {
+  margin-top: 4px;
+}
+
+.dyn-ai__msg a {
+  color: var(--ai-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dyn-ai__msg--user a {
+  color: var(--ai-brass-light);
+}
+
+.dyn-ai__msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ai-line);
+}
+
+.dyn-ai__action-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ai-line-strong);
+  background: var(--ai-linen);
+  color: var(--ai-ink);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dyn-ai__action-btn:hover {
+  background: var(--ai-pine);
+  border-color: var(--ai-pine);
+  color: var(--ai-ink-dark);
+}
+
+.dyn-ai__action-btn--primary,
+.dyn-ai__msg a.dyn-ai__action-btn--primary {
+  background: var(--ai-pine);
+  border-color: var(--ai-pine);
+  color: #FAF7F2;
+}
+
+.dyn-ai__action-btn--primary:hover,
+.dyn-ai__msg a.dyn-ai__action-btn--primary:hover {
+  background: var(--ai-accent);
+  border-color: var(--ai-accent);
+  color: #FAF7F2;
+}
+
+/* ---------- Typing Indicator ---------- */
+.dyn-ai__typing {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--ai-paper);
+  border: 1px solid var(--ai-line);
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--ai-ink-muted);
+}
+
+.dyn-ai__dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dyn-ai__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ai-brass);
+  opacity: 0.35;
+  animation: dynAiPulse 1.2s infinite ease-in-out;
+}
+
+.dyn-ai__dots span:nth-child(2) { animation-delay: 0.2s; }
+.dyn-ai__dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dynAiPulse {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+/* ---------- Quick Starter Chips ---------- */
+.dyn-ai__quick[hidden] {
+  display: none;
+}
+
+.dyn-ai__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--ai-paper);
+  border-top: 1px solid var(--ai-line);
+  flex-shrink: 0;
+}
+
+.dyn-ai__chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ai-line-strong);
+  background: var(--ai-linen);
+  color: var(--ai-ink);
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.dyn-ai__chip:hover {
+  background: var(--ai-pine);
+  border-color: var(--ai-pine);
+  color: var(--ai-ink-dark);
+}
+
+.dyn-ai__chip:focus-visible {
+  outline: 2px solid var(--ai-brass);
+  outline-offset: 2px;
+}
+
+/* ---------- Inline Lead Mini-Form (152-FZ Compliant) ---------- */
+.dyn-ai__lead-card {
+  background: var(--ai-pine);
+  color: var(--ai-ink-dark);
+  padding: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(184, 146, 106, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dyn-ai__lead-title {
+  margin: 0;
+  font-family: var(--ai-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ai-ink-dark);
+}
+
+.dyn-ai__lead-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 2px;
+  border: 1px solid var(--ai-line-dark);
+  background: rgba(244, 239, 232, 0.08);
+  color: var(--ai-ink-dark);
+  font-size: 13px;
+}
+
+.dyn-ai__lead-input::placeholder {
+  color: var(--ai-ink-dark-muted);
+}
+
+.dyn-ai__lead-input:focus {
+  outline: none;
+  border-color: var(--ai-brass-light);
+}
+
+.dyn-ai__lead-consent {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 8px;
+  align-items: start;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ai-ink-dark-muted);
+  cursor: pointer;
+}
+
+.dyn-ai__lead-consent input {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: var(--ai-brass);
+}
+
+.dyn-ai__lead-consent a {
+  color: var(--ai-brass-light);
+}
+
+.dyn-ai__lead-submit {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ai-brass);
+  background: var(--ai-brass);
+  color: var(--ai-espresso);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dyn-ai__lead-submit:hover {
+  background: var(--ai-brass-light);
+}
+
+.dyn-ai__lead-err {
+  font-size: 11px;
+  color: #F4B4A4;
+}
+
+/* ---------- Composer Form ---------- */
+.dyn-ai__composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--ai-paper);
+  border-top: 1px solid var(--ai-line);
+  flex-shrink: 0;
+}
+
+.dyn-ai__input {
+  flex: 1 1 auto;
+  min-height: 40px;
+  max-height: 104px;
+  padding: 9px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--ai-line-strong);
+  background: var(--ai-linen);
+  color: var(--ai-ink);
+  font-family: var(--ai-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.dyn-ai__input::placeholder {
+  color: var(--ai-ink-muted);
+}
+
+.dyn-ai__input:focus {
+  outline: none;
+  border-color: var(--ai-pine);
+  background: var(--ai-paper);
+}
+
+.dyn-ai__send {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--ai-pine);
+  background: var(--ai-pine);
+  color: var(--ai-ink-dark);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.dyn-ai__send:hover:not(:disabled) {
+  background: var(--ai-accent);
+  border-color: var(--ai-accent);
+}
+
+.dyn-ai__send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dyn-ai__send:focus-visible {
+  outline: 2px solid var(--ai-brass);
+  outline-offset: 2px;
+}
+
+/* ---------- Legal Footnote ---------- */
+.dyn-ai__foot {
+  padding: 7px 14px;
+  background: var(--ai-travertine);
+  border-top: 1px solid var(--ai-line);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--ai-ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dyn-ai__foot a {
+  color: var(--ai-ink);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 600px) {
+  .dyn-ai__launcher {
+    right: 14px;
+    bottom: calc(16px + var(--ai-offset-y));
+    padding: 10px 15px 10px 12px;
+  }
+
+  .dyn-ai__panel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: min(82dvh, 640px);
+    max-height: 88dvh;
+    border-radius: 2px 2px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .dyn-ai__launcher,
+  .dyn-ai__panel,
+  .dyn-ai__chip,
+  .dyn-ai__action-btn,
+  .dyn-ai__send {
+    transition: none;
+  }
+
+  .dyn-ai__dots span {
+    animation: none;
+    opacity: 0.8;
+  }
+}
