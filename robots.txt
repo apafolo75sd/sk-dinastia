@@ -1,0 +1,22 @@
+# robots.txt — СК «Династия» (Краснодар)
+
+User-agent: *
+Allow: /
+
+# Разрешаем индексацию для ИИ-поисковиков (GEO: ChatGPT, Gemini, Perplexity, Claude)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://apafolo75sd.github.io/sk-dinastia/sitemap.xml

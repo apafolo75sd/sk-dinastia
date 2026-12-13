@@ -1,0 +1,1266 @@
+/**
+ * СК «Династия» — Flagship Multi-Object Controller (v2)
+ *
+ * 1. Замените SITE_CONFIG на реальные контакты, реквизиты и файл аватарки из Instagram.
+ * 2. Новые объекты завтра добавляются прямо в массив TOUR_ITEMS ниже.
+ */
+const SITE_CONFIG = {
+  isPlaceholder: false,
+  avatarUrl: "./assets/img/tilda-logo-mark.png",
+  phoneDisplay: "+7 (918) 777-77-84",
+  phoneHref: "tel:+79187777784",
+  email: "",
+  city: "Краснодар, п. Индустриальный, ул. Лазурная, 62–64",
+  requisites:
+    "ИП Колентеев Денис Васильевич · ИНН 236500327916 · ОГРНИП 316237500010651 · г. Краснодар, п. Индустриальный, ул. Лазурная, 62.",
+  leadEndpoint: "",
+};
+
+const CASE_GALLERIES = {
+  "ryab-26": [
+    { src: "./assets/img/cases/ryab-facade.webp", cap: "Объект №02 · СНТ «Аэропорт», ул. Рябиновая, 26 — фасад из тёмного кирпича" },
+    { src: "./assets/img/cases/ryab-gate.webp", cap: "Ул. Рябиновая, 26 — фасадный забор на кирпичных столбах и откатные ворота" },
+    { src: "./assets/img/cases/ryab-terrace.webp", cap: "Ул. Рябиновая, 26 — крытая терраса во двор с витражным выходом" },
+    { src: "./assets/img/cases/ryab-living.webp", cap: "Ул. Рябиновая, 26 — кухня-гостиная 22,4 м² с 3D-стеной, котлом и коллектором тёплого пола" },
+    { src: "./assets/img/cases/ryab-hall.webp", cap: "Ул. Рябиновая, 26 — холл с деревянной акцентной стеной и керамогранитом" },
+    { src: "./assets/img/cases/ryab-bath-1.webp", cap: "Ул. Рябиновая, 26 — готовый санузел в графитовом керамограните с ванной и окном" },
+    { src: "./assets/img/cases/ryab-bath-2.webp", cap: "Ул. Рябиновая, 26 — современная межкомнатная дверь с чёрной фурнитурой" },
+    { src: "./assets/img/cases/ryab-bed-1.webp", cap: "Ул. Рябиновая, 26 — готовая спальня №1 с ламинатом и светлой отделкой" },
+    { src: "./assets/img/cases/ryab-bed-2.webp", cap: "Ул. Рябиновая, 26 — готовая спальня №2 с акцентными обоями" },
+    { src: "./assets/img/cases/ryab-bed-3.webp", cap: "Ул. Рябиновая, 26 — готовая спальня №3 с ботаническими обоями и радиатором" },
+    { src: "./assets/img/cases/ryab-neighbor.webp", cap: "Ул. Рябиновая, 26 — соседний кирпичный дом в комплексе (тёплый терракотовый кирпич)" },
+    { src: "./assets/img/cases/ryab-plan.webp", cap: "Ул. Рябиновая, 26 — поэтажная планировка 11,75 × 7,41 м (~87 м²)" },
+  ],
+  "izhs-77": [
+    { src: "./assets/img/cases/izhs77-facade.webp", cap: "Объект №03 · Дом 77 м² (Краснодар, ИЖС) — визуализация фасада" },
+    { src: "./assets/img/cases/izhs77-plan.webp", cap: "Объект №03 · Дом 77 м² — 3D-планировка (кухня 18,8 м², 3 спальни, с/у 6,5 м², холл 10,7 м²)" },
+  ],
+  "proj-1": [
+    { src: "./assets/img/cases/proj-1-a.webp", cap: "КК «Лазурный» · Проект 01 (90 м², 3,5 сотки ИЖС · г. Краснодар, ул. Лазурная, 62)" },
+    { src: "./assets/img/cases/proj-1-b.webp", cap: "Проект 01 — планировка: 2 спальни по 12 м², кухня 23,3 м², холл 10,8 м², с/у 4,5 м²" },
+  ],
+  "proj-2": [
+    { src: "./assets/img/cases/proj-2-a.webp", cap: "КК «Лазурный» · Проект 02 (90 м², 3,5 сотки ИЖС · г. Краснодар, ул. Лазурная, 62)" },
+    { src: "./assets/img/cases/proj-2-b.webp", cap: "Проект 02 — планировка: 3 спальни (17,1 / 14,3 / 11,0 м²), кладовая 5 м², кухня 20,4 м², с/у 5,8 м²" },
+  ],
+  "proj-3": [
+    { src: "./assets/img/cases/proj-3-a.webp", cap: "КК «Лазурный» · Проект 03 (90 м², 3,5 сотки ИЖС · г. Краснодар, ул. Лазурная, 62)" },
+    { src: "./assets/img/cases/proj-3-b.webp", cap: "Проект 03 — планировка: 3 спальни (14,3 / 13,8 / 11,0 м²), кладовая 5 м², кухня 20,4 м², с/у 5,8 м²" },
+  ],
+  "dom-1": [
+    { src: "./assets/img/cases/dom-1-a.webp", cap: "Дом №1 · 97 м² — г. Краснодар, п. Российский, ул. Еловая, 8 (кадастр 23:43:0124007:501 · сдан 05.07.2023)" },
+    { src: "./assets/img/cases/dom-1-b.webp", cap: "Дом №1 · 97 м² (ул. Еловая, 8) — фасад и участок" },
+    { src: "./assets/img/cases/dom-1-c.webp", cap: "Дом №1 · 97 м² (ул. Еловая, 8) — ракурс дома" },
+    { src: "./assets/img/cases/dom-1-plan.webp", cap: "Дом №1 · 97 м² — планировка: 3 спальни (15,4 / 12,6 / 10,2 м²), кухня-гостиная 22,9 м², с/у 4,7 м²" },
+  ],
+  "dom-2": [
+    { src: "./assets/img/cases/dom-2-a.webp", cap: "Дом №2 · 90 м² — г. Краснодар, п. Российский, ул. Рязанская, 70/1 (кадастр 23:43:0124007:67 · сдан 12.07.2023)" },
+    { src: "./assets/img/cases/dom-2-b.webp", cap: "Дом №2 · 90 м² (ул. Рязанская, 70/1) — фасад и отмостка" },
+    { src: "./assets/img/cases/dom-2-c.webp", cap: "Дом №2 · 90 м² (ул. Рязанская, 70/1) — ракурс дома" },
+    { src: "./assets/img/cases/dom-2-d.webp", cap: "Дом №2 · 90 м² (ул. Рязанская, 70/1) — двор и подъезд" },
+    { src: "./assets/img/cases/dom-2-e.webp", cap: "Дом №2 · 90 м² — планировка 1-го этажа + опциональная мансарда (2-й этаж)" },
+  ],
+  "dom-3": [
+    { src: "./assets/img/cases/dom-3-a.webp", cap: "Дом №3 · 85 м² — г. Краснодар, п. Российский, ул. Рязанская, 70 (кадастр 23:43:0124007:492 · сдан 09.07.2023)" },
+    { src: "./assets/img/cases/dom-3-b.webp", cap: "Дом №3 · 85 м² (ул. Рязанская, 70) — фасад и крыльцо" },
+    { src: "./assets/img/cases/dom-3-c.webp", cap: "Дом №3 · 85 м² (ул. Рязанская, 70) — вид со двора" },
+    { src: "./assets/img/cases/dom-3-d.webp", cap: "Дом №3 · 85 м² (ул. Рязанская, 70) — участок и периметр" },
+    { src: "./assets/img/cases/dom-3-plan.webp", cap: "Дом №3 · 85 м² — планировка: 3 спальни (14,3 / 13,8 / 11,0 м²), кладовая 5 м², кухня 20,4 м²" },
+  ],
+  "dom-4": [
+    { src: "./assets/img/cases/dom-4-a.webp", cap: "Дом №4 · 97 м² — г. Краснодар, п. Российский, ул. Еловая, 8 (кадастр 23:43:0124007:493 · сдан 16.07.2023)" },
+    { src: "./assets/img/cases/dom-4-b.webp", cap: "Дом №4 · 97 м² (ул. Еловая, 8) — ракурс фасада и участка" },
+    { src: "./assets/img/cases/dom-4-c.webp", cap: "Дом №4 · 97 м² — планировка: 3 спальни (17,1 / 14,3 / 11,0 м²), кладовая 5 м², кухня 20,4 м²" },
+  ],
+  "dom-5": [
+    { src: "./assets/img/cases/dom-5-a.webp", cap: "Дом №5 · 77 м² — г. Краснодар, п. Российский, ул. Рязанская, в районе 76, уч. 2 (кадастр 23:43:0124007:492 · сдан 21.07.2023)" },
+    { src: "./assets/img/cases/dom-5-b.webp", cap: "Дом №5 · 77 м² (ул. Рязанская, р-н 76, уч. 2) — фасад и участок" },
+    { src: "./assets/img/cases/dom-5-c.webp", cap: "Дом №5 · 77 м² (ул. Рязанская, р-н 76, уч. 2) — ракурс дома" },
+    { src: "./assets/img/cases/dom-5-plan.webp", cap: "Дом №5 · 77 м² — планировка: 2 спальни по 12 м², кухня 23,3 м², холл 10,8 м², с/у 4,5 м²" },
+  ],
+  "dom-6": [
+    { src: "./assets/img/cases/dom-6-b.webp", cap: "Дом №6 · 78 м² — г. Краснодар, Калининский с/о, п. Победитель, ул. Весенняя, 2/А (кадастр 23:43:0121027:430 · сдан 23.06.2023)" },
+    { src: "./assets/img/cases/dom-6-a.webp", cap: "Дом №6 · 78 м² (п. Победитель, ул. Весенняя, 2/А) — выход во двор и фасад" },
+    { src: "./assets/img/cases/dom-6-c.webp", cap: "Дом №6 · 78 м² — план дома (11,4 × 8 м: 3 комнаты, кухня 17 м²) и посадка на участке с парковкой на 2 авто" },
+  ],
+  finish: [
+    { src: "./assets/img/cases/warm-floor.webp", cap: "Укладка контуров водяного тёплого пола по армирующей сетке" },
+    { src: "./assets/img/cases/finish-1.webp", cap: "Готовый санузел: плитка, инсталляция и зеркало с подсветкой" },
+    { src: "./assets/img/cases/finish-2.webp", cap: "Холл после отделки: керамогранит, точечный свет и входная дверь" },
+    { src: "./assets/img/cases/finish-3.webp", cap: "Готовая комната с чистовой отделкой, радиатором и розетками" },
+    { src: "./assets/img/cases/ryab-living.webp", cap: "Кухня-гостиная под ключ: 3D-акцентная стена, котёл и коллектор тёплого пола (ул. Рябиновая, 26)" },
+    { src: "./assets/img/cases/ryab-hall.webp", cap: "Прихожая с рельефной деревянной отделкой, керамогранитом и точечным светом" },
+  ],
+};
+
+const TOUR_ITEMS = {
+  "promo-build": {
+    type: "video",
+    portrait: false,
+    src: "./assets/video/promo-build.mp4?v=3",
+    poster: "./assets/video/promo-build-poster.webp?v=3",
+    caption: "Промо СК «Династия» · Строительство кирпичного дома с нуля до тёплого вечера (0:17 · автозапуск при прокрутке)",
+    hasAudio: false,
+  },
+  "lazurnaya-64": {
+    type: "video",
+    portrait: true,
+    src: "./assets/video/tour-lazurnaya64.mp4",
+    poster: "./assets/video/tour-lazurnaya64-poster.webp",
+    caption: "Живой обзор · Объект №01: п. Индустриальный, ул. Лазурная, 64 (0:58 · нажмите «Включить звук» для комментариев)",
+    hasAudio: true,
+  },
+  "ryabinovaya-26": {
+    type: "video",
+    portrait: true,
+    src: "./assets/video/tour-ryabinovaya26.mp4",
+    poster: "./assets/video/tour-ryabinovaya26-poster.webp",
+    caption: "Живой обзор · Объект №02: СНТ «Аэропорт», ул. Рябиновая, 26 — готовый дом с ремонтом (0:52 · нажмите «Включить звук»)",
+    hasAudio: true,
+  },
+  "ryabinovaya-26-stage": {
+    type: "video",
+    portrait: true,
+    src: "./assets/video/tour-ryabinovaya26-stage.mp4",
+    poster: "./assets/video/tour-ryabinovaya26-stage-poster.webp",
+    caption: "Этап предчистовой и ремонта · СНТ «Аэропорт», ул. Рябиновая, 26: перекрытия, разводка электрики, стяжка и штукатурка до чистовой отделки (0:33)",
+    hasAudio: true,
+  },
+};
+
+(() => {
+  "use strict";
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------------
+     1. Hydrate Configurable Contacts, Requisites & Instagram Avatar
+     ------------------------------------------------------------------------ */
+  function hydrateConfig() {
+    document.querySelectorAll('[data-contact="avatar"]').forEach((img) => {
+      if (SITE_CONFIG.avatarUrl) img.src = SITE_CONFIG.avatarUrl;
+    });
+
+    document.querySelectorAll('[data-contact="phone-link"]').forEach((el) => {
+      el.textContent = SITE_CONFIG.phoneDisplay;
+      if (SITE_CONFIG.phoneHref) el.setAttribute("href", SITE_CONFIG.phoneHref);
+    });
+
+    document.querySelectorAll('[data-contact="email-link"]').forEach((el) => {
+      el.textContent = SITE_CONFIG.email;
+      if (!SITE_CONFIG.isPlaceholder) el.setAttribute("href", "mailto:" + SITE_CONFIG.email);
+    });
+
+    document.querySelectorAll('[data-contact="city"]').forEach((el) => {
+      el.textContent = SITE_CONFIG.city;
+    });
+
+    document.querySelectorAll('[data-contact="requisites"]').forEach((el) => {
+      el.textContent = SITE_CONFIG.requisites;
+    });
+
+    const banner = document.getElementById("placeholderBanner");
+    if (banner && !SITE_CONFIG.isPlaceholder) banner.hidden = true;
+
+    const yearEl = document.getElementById("yearNow");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Silky Nordgate-Grade Scroll-Reveal Observer (top 85% + gentle stagger)
+     ------------------------------------------------------------------------ */
+  function initReveals() {
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
+    if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    // Apply clear staggered cascade for vision 01->04 cards and subtle stagger for other lists
+    document.querySelectorAll(".vision-grid").forEach((group) => {
+      Array.from(group.querySelectorAll(":scope > .reveal")).forEach((child, idx) => {
+        child.style.setProperty("--reveal-delay", `${idx * 140}ms`);
+      });
+    });
+    document.querySelectorAll(".poi-ledger, .standards-list, .upcoming-list").forEach((group) => {
+      Array.from(group.querySelectorAll(":scope > .reveal")).forEach((child, idx) => {
+        child.style.setProperty("--reveal-delay", `${Math.min(idx * 75, 240)}ms`);
+      });
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -14% 0px" }
+    );
+    items.forEach((el) => io.observe(el));
+
+    // Settle gallery photos smoothly from scale 1.06 -> 1.0 when they enter view
+    const photoItems = document.querySelectorAll(".photo-essay__item");
+    if (photoItems.length) {
+      const pIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-settled");
+              pIo.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      photoItems.forEach((el) => pIo.observe(el));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2.5. Nordgate Auto-Hide Header (4px hysteresis) & Discreet Floating Concierge
+     ------------------------------------------------------------------------ */
+  function initSmartChrome() {
+    const header = document.getElementById("siteHeader");
+    const concierge = document.getElementById("floatingConcierge");
+    const closeBtn = document.getElementById("closeFloatingConcierge");
+    const requestSec = document.getElementById("request");
+    const drawer = document.getElementById("mobileDrawer");
+
+    let prevY = window.scrollY;
+    let dismissed = false;
+
+    if (closeBtn && concierge) {
+      closeBtn.addEventListener("click", () => {
+        dismissed = true;
+        concierge.hidden = true;
+      });
+    }
+
+    function updateChrome() {
+      const y = window.scrollY;
+      const vh = window.innerHeight || 800;
+      const delta = y - prevY;
+      prevY = y;
+
+      // Auto-hide header cleanly on downward scroll (>4px), show immediately on upward scroll
+      if (header && !(drawer && drawer.classList.contains("is-open"))) {
+        if (y <= 120) {
+          header.classList.remove("is-hidden");
+        } else if (delta > 5) {
+          header.classList.add("is-hidden");
+        } else if (delta < -5) {
+          header.classList.remove("is-hidden");
+        }
+      }
+
+      // Show discreet floating concierge only after Hero and hide completely on #request & footer
+      if (concierge && !dismissed) {
+        const pastHero = y > vh * 0.72;
+        const nearRequest = requestSec
+          ? requestSec.getBoundingClientRect().top < vh * 0.96
+          : false;
+        const nearBottom = y + vh >= document.documentElement.scrollHeight - 480;
+        const cookieOpen = (() => {
+          const cb = document.getElementById("cookieBanner");
+          return cb ? !cb.hidden : false;
+        })();
+        concierge.classList.toggle("is-shown", pastHero && !nearRequest && !nearBottom && !cookieOpen);
+      }
+    }
+
+    window.addEventListener("scroll", updateChrome, { passive: true });
+    window.addEventListener("resize", updateChrome, { passive: true });
+    updateChrome();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. 4-Stage Silky Continuous Scroll-Driven Backdrop (Zero Hard Switches)
+     ------------------------------------------------------------------------ */
+  const STAGES = [
+    {
+      title: "01. Чистый участок и фундамент",
+      desc: "Выносим оси на участке, заливаем монолитный фундамент и задаём точную геометрию будущего дома и двора.",
+    },
+    {
+      title: "02. Возведение стен и баварская кладка",
+      desc: "Формируется капитальный кирпичный контур, угловое остекление и перекрытия без скрытой экономии.",
+    },
+    {
+      title: "03. Готовый дом при дневном свете",
+      desc: "Графитовая металлочерепица, подшивка свесов, фасадный забор, бетонированный двор и чистый участок.",
+    },
+    {
+      title: "04. Тёплый вечер в своём доме",
+      desc: "Свет в угловом окне кухни-гостиной и подсветка крыльца: атмосфера дома, куда хочется возвращаться.",
+    },
+  ];
+
+  function initScrollBackdrop() {
+    const bgDay = document.getElementById("bgDay");
+    const bgFoundation = document.getElementById("bgFoundation");
+    const bgWalls = document.getElementById("bgWalls");
+    const bgEvening = document.getElementById("bgEvening");
+    const bgVeil = document.getElementById("bgVeil");
+    const heroBlueprint = document.getElementById("heroBlueprint");
+    const evolution = document.getElementById("evolution");
+    const requestSec = document.getElementById("request");
+    const header = document.getElementById("siteHeader");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageDesc = document.getElementById("stageDesc");
+    const stageBar = document.getElementById("stageBar");
+    const stageBtns = Array.from(document.querySelectorAll(".stage-btn"));
+
+    if (!bgDay || !bgFoundation || !bgWalls || !bgEvening) return;
+
+    let currentStageIdx = -1;
+    let manualOverride = null;
+    let bpScrolledOnce = false;
+    let lastTs = performance.now();
+
+    // Start with a refined 1.072 architectural lens settle on initial page load
+    const smooth = {
+      foundation: 0,
+      walls: 0,
+      evening: 0,
+      veil: 0.94,
+      scale: prefersReducedMotion.matches ? 1.012 : 1.072,
+      ty: 0,
+    };
+    const target = { foundation: 0, walls: 0, evening: 0, veil: 0.94, scale: 1.012, ty: 0 };
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * (3 - 2 * t);
+    };
+
+    function updateStageUI(idx, progressPct) {
+      if (stageBar) stageBar.style.width = `${Math.round(clamp01(progressPct) * 100)}%`;
+      if (idx === currentStageIdx) return;
+      currentStageIdx = idx;
+      const meta = STAGES[idx] || STAGES[0];
+      if (stageTitle) stageTitle.textContent = meta.title;
+      if (stageDesc) stageDesc.textContent = meta.desc;
+      stageBtns.forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle("is-current", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function computeTargets() {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight || 800;
+
+      if (manualOverride && Math.abs(scrollY - manualOverride.scrollY) > 48) {
+        manualOverride = null;
+      }
+
+      // Keep header consistently light pastel linen across all sections (zero jarring contrast flips)
+      if (header) {
+        header.classList.remove("is-dark");
+      }
+
+      if (manualOverride) {
+        target.foundation = manualOverride.foundation;
+        target.walls = manualOverride.walls;
+        target.evening = manualOverride.evening;
+        target.veil = manualOverride.veil;
+        target.scale = 1.018 + manualOverride.stageIdx * 0.01;
+        target.ty = 0;
+        updateStageUI(manualOverride.stageIdx, manualOverride.stageIdx / 3);
+        return;
+      }
+
+      // Continuous, branch-free scroll blend weights
+      let evoProgress = 0;
+      let evoPresence = 0;
+      if (evolution) {
+        const rect = evolution.getBoundingClientRect();
+        const span = Math.max(1, evolution.offsetHeight - vh * 0.72);
+        evoProgress = clamp01((-rect.top + vh * 0.22) / span);
+        const enterW = smoothstep(vh * 1.15, vh * 0.68, rect.top);
+        const exitW = smoothstep(vh * 0.05, vh * 0.82, rect.bottom);
+        evoPresence = enterW * exitW;
+      }
+
+      let reqEvening = 0;
+      if (requestSec) {
+        const rRect = requestSec.getBoundingClientRect();
+        reqEvening = smoothstep(vh * 1.25, vh * 0.15, rRect.top);
+      }
+
+      // Base layer (#bgDay) stays solid at opacity 1 underneath (zero blank flashes!)
+      // Evolution morphs smoothly: Foundation -> Walls -> Clean Day (#bgDay) -> Warm Evening
+      const fWeight = evoPresence * (1 - smoothstep(0.18, 0.44, evoProgress));
+      const wWeight = evoPresence * smoothstep(0.16, 0.40, evoProgress) * (1 - smoothstep(0.50, 0.74, evoProgress));
+      const evoEve = evoPresence * smoothstep(0.70, 0.94, evoProgress);
+      const evening = Math.max(evoEve, reqEvening);
+
+      // Gentle veil open during #evolution and #request, soft warm integration on Hero
+      const openFactor = Math.max(evoPresence, reqEvening);
+      const veil = 0.94 - openFactor * 0.76;
+
+      const docSpan = Math.max(1, document.body.scrollHeight - vh);
+      const docP = clamp01(scrollY / docSpan);
+
+      target.foundation = fWeight;
+      target.walls = wWeight;
+      target.evening = evening;
+      target.veil = veil;
+      target.scale = 1.012 + docP * 0.036;
+      target.ty = -docP * 16;
+
+      const idx = evoProgress < 0.28 ? 0 : evoProgress < 0.56 ? 1 : evoProgress < 0.82 ? 2 : 3;
+      updateStageUI(idx, evoProgress);
+    }
+
+    function tick(now) {
+      const dt = Math.min(48, Math.max(4, now - lastTs));
+      lastTs = now;
+      // Frame-rate independent silky damping (snappier when clicking stage buttons, silky on wheel scroll)
+      const baseK = manualOverride ? 0.24 : 0.072;
+      const k = prefersReducedMotion.matches ? 1 : 1 - Math.pow(1 - baseK, dt / 16.667);
+
+      smooth.foundation += (target.foundation - smooth.foundation) * k;
+      smooth.walls += (target.walls - smooth.walls) * k;
+      smooth.evening += (target.evening - smooth.evening) * k;
+      smooth.veil += (target.veil - smooth.veil) * k;
+      smooth.scale += (target.scale - smooth.scale) * k;
+      smooth.ty += (target.ty - smooth.ty) * k;
+
+      const tf = prefersReducedMotion.matches
+        ? "none"
+        : `translate3d(0, ${smooth.ty.toFixed(2)}px, 0) scale(${smooth.scale.toFixed(4)})`;
+
+      // Fade bgDay smoothly away when foundation or walls are active so zero roof ghosting shows in sky
+      const coverAlpha = Math.max(smooth.foundation, smooth.walls, smooth.evening);
+      bgDay.style.opacity = clamp01(1 - coverAlpha * 0.98).toFixed(4);
+      bgFoundation.style.opacity = smooth.foundation.toFixed(4);
+      bgWalls.style.opacity = smooth.walls.toFixed(4);
+      bgEvening.style.opacity = smooth.evening.toFixed(4);
+
+      bgDay.style.transform = tf;
+      bgFoundation.style.transform = tf;
+      bgWalls.style.transform = tf;
+      bgEvening.style.transform = tf;
+
+      if (bgVeil) bgVeil.style.opacity = smooth.veil.toFixed(4);
+      if (heroBlueprint && !prefersReducedMotion.matches) {
+        const bpFade = clamp01(1 - window.scrollY / ((window.innerHeight || 800) * 0.45));
+        heroBlueprint.style.transform = `translate3d(0, ${(window.scrollY * 0.14).toFixed(1)}px, 0)`;
+        if (window.scrollY > 8) {
+          bpScrolledOnce = true;
+          heroBlueprint.style.animation = "none";
+        }
+        if (bpScrolledOnce) {
+          const restAlpha = window.innerWidth <= 960 ? 0.28 : 0.56;
+          heroBlueprint.style.opacity = (restAlpha * bpFade).toFixed(3);
+        }
+      }
+      window.requestAnimationFrame(tick);
+    }
+
+    stageBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.stage || 0);
+        manualOverride = {
+          scrollY: window.scrollY,
+          stageIdx: idx,
+          foundation: idx === 0 ? 1 : 0,
+          walls: idx === 1 ? 1 : 0,
+          evening: idx === 3 ? 1 : 0,
+          veil: 0.18,
+        };
+        computeTargets();
+      });
+    });
+
+    window.addEventListener("scroll", computeTargets, { passive: true });
+    window.addEventListener("resize", computeTargets, { passive: true });
+    computeTargets();
+    window.requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Живой обзор: Scroll-Autoplay Theater + Multi-Object Switcher
+     ------------------------------------------------------------------------ */
+  function initLiveTour() {
+    const section = document.getElementById("live-tour");
+    const frame = document.getElementById("theaterFrame");
+    const video = document.getElementById("tourVideo");
+    const source = document.getElementById("tourVideoSrc");
+    const placeholder = document.getElementById("theaterPlaceholder");
+    const placeholderTitle = document.getElementById("placeholderTitle");
+    const placeholderDesc = document.getElementById("placeholderDesc");
+    const placeholderCta = document.getElementById("placeholderCta");
+    const caption = document.getElementById("tourCaption");
+    const controlsWrap = document.getElementById("tourControls");
+    const muteBtn = document.getElementById("tourMuteBtn");
+    const playBtn = document.getElementById("tourPlayBtn");
+    const optionBtns = Array.from(document.querySelectorAll(".tour-option"));
+
+    if (!section || !video || !source) return;
+
+    let activeId = "promo-build";
+    let userPausedManually = false;
+    let isVisible = false;
+
+    function syncControlLabels() {
+      if (playBtn) playBtn.textContent = video.paused ? "Воспроизвести" : "Пауза";
+      const item = TOUR_ITEMS[activeId];
+      if (muteBtn) {
+        muteBtn.hidden = !(item && item.hasAudio);
+        muteBtn.textContent = video.muted ? "Включить звук" : "Выключить звук";
+      }
+    }
+
+    function tryPlay() {
+      if (prefersReducedMotion.matches || userPausedManually) return;
+      const item = TOUR_ITEMS[activeId];
+      if (!item || item.type !== "video") return;
+      video.play().catch(() => {});
+    }
+
+    function selectTour(id, shouldAutoPlay = true) {
+      const item = TOUR_ITEMS[id];
+      if (!item) return;
+      activeId = id;
+      userPausedManually = false;
+
+      optionBtns.forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.tourId === id));
+      });
+
+      if (caption) caption.textContent = item.caption || "";
+
+      if (item.type === "video") {
+        if (placeholder) placeholder.hidden = true;
+        if (controlsWrap) controlsWrap.hidden = false;
+        video.hidden = false;
+        frame.classList.toggle("is-portrait", Boolean(item.portrait));
+
+        const currentSrc = source.getAttribute("src");
+        if (currentSrc !== item.src) {
+          video.pause();
+          source.setAttribute("src", item.src);
+          video.setAttribute("poster", item.poster || "");
+          video.muted = true; // Guarantee autoplay compliance
+          video.load();
+        }
+        syncControlLabels();
+        if (shouldAutoPlay) {
+          video.play().catch(() => {});
+        }
+      } else {
+        video.pause();
+        video.hidden = true;
+        frame.classList.remove("is-portrait");
+        if (controlsWrap) controlsWrap.hidden = true;
+        if (placeholder) {
+          placeholder.hidden = false;
+          if (placeholderTitle) placeholderTitle.textContent = item.title;
+          if (placeholderDesc) placeholderDesc.textContent = item.desc;
+          if (placeholderCta && item.ctaPrefill) {
+            placeholderCta.setAttribute("data-prefill", item.ctaPrefill);
+          }
+        }
+      }
+    }
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener("click", () => selectTour(btn.dataset.tourId, true));
+    });
+
+    // Buttons elsewhere on page that jump straight to a specific object's live tour
+    document.querySelectorAll("[data-jump-tour]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.jumpTour;
+        selectTour(id, true);
+        section.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (video.paused) {
+          userPausedManually = false;
+          video.play().catch(() => {});
+        } else {
+          userPausedManually = true;
+          video.pause();
+        }
+        syncControlLabels();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        if (video.paused) video.play().catch(() => {});
+        syncControlLabels();
+      });
+    }
+
+    video.addEventListener("play", syncControlLabels);
+    video.addEventListener("pause", syncControlLabels);
+    video.addEventListener("volumechange", syncControlLabels);
+
+    // Autoplay automatically when scrolled into view; pause when scrolled away
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            const item = TOUR_ITEMS[activeId];
+            if (!item || item.type !== "video") return;
+            if (isVisible) {
+              tryPlay();
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.42 }
+      );
+      observer.observe(frame);
+    }
+
+    syncControlLabels();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Catalog Filters, Object Inner Tabs & Interactive Floor Plan
+     ------------------------------------------------------------------------ */
+  function initCatalog() {
+    const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
+    const cards = Array.from(document.querySelectorAll("[data-category]"));
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.filter;
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        cards.forEach((card) => {
+          const cats = (card.dataset.category || "").split(/\s+/).filter(Boolean);
+          card.hidden = cat !== "all" && !cats.includes(cat);
+        });
+      });
+    });
+
+    const objTabs = Array.from(document.querySelectorAll("[data-obj-tab]"));
+    const objPanes = Array.from(document.querySelectorAll("[data-obj-pane]"));
+    objTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.objTab;
+        objTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        objPanes.forEach((p) => {
+          p.hidden = p.dataset.objPane !== target;
+        });
+      });
+    });
+  }
+
+  const ROOM_DATA = {
+    "7": {
+      title: "07. Кухня-гостиная · 21,1 м²",
+      text: "Просторное сердце дома с витражным выходом прямо на крытую террасу и видом на свой двор.",
+    },
+    "8": {
+      title: "08. Мастер-спальня · 16,5 м²",
+      text: "Тихая главная спальня в глубине дома с широким окном и местом под вместительный гардероб.",
+    },
+    "5": {
+      title: "05. Спальня / детская · 13,5 м²",
+      text: "Комната правильной геометрии (3,53 × 3,81 м) под кровать, письменный стол и систему хранения.",
+    },
+    "4": {
+      title: "04. Спальня с угловым окном · 13,5 м²",
+      text: "Светлая комната (3,33 × 3,81 м) с эффектным угловым остеклением под спальню или кабинет.",
+    },
+    "3": {
+      title: "03. Центральный холл · 10,7 м²",
+      text: "Удобная связка без узких проходов: независимый вход в каждую жилую комнату и санузел.",
+    },
+    "2": {
+      title: "02. Тамбур / техническая зона · 6,2 м²",
+      text: "Отсекает уличный воздух, вмещает гардеробную группу при входе и инженерный узел с окном.",
+    },
+    "6": {
+      title: "06. Санузел с окном · 5,5 м²",
+      text: "Естественный свет и вентиляция, место под душевую или ванну и стиральную машину.",
+    },
+    "1": {
+      title: "01. Крытое крыльцо · 4,3 м²",
+      text: "Входная группа под единой кровлей дома защищает дверь и ступени от дождя и солнца.",
+    },
+  };
+
+  function initFloorPlan() {
+    const list = document.getElementById("roomList");
+    const detail = document.getElementById("roomDetail");
+    if (!list || !detail) return;
+
+    const btns = Array.from(list.querySelectorAll(".room-item__btn"));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = ROOM_DATA[btn.dataset.room];
+        if (!info) return;
+        btns.forEach((b) => b.setAttribute("aria-expanded", String(b === btn)));
+        detail.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = info.title;
+        detail.appendChild(strong);
+        detail.appendChild(document.createTextNode(info.text));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5.5. Architectural Location Map & Interactive POI Ledger
+     ------------------------------------------------------------------------ */
+  const MAP_POIS = {
+    "school-62": {
+      x: 562,
+      y: 184,
+      title: "01 · СОШ №62, Детсад №43 и Поликлиника №13",
+      summary: "~5–7 мин внутри посёлка · школа, детсад и поликлиника рядом с домом без поездок через весь город.",
+    },
+    "m4-exit": {
+      x: 880,
+      y: 174,
+      title: "02 · Выезд на Восточный обход (М-4 «Дон»)",
+      summary: "~5–10 мин · быстрый выход на магистраль в сторону аэропорта, OZ Mall, Ростова или моря.",
+    },
+    "station-loris": {
+      x: 826,
+      y: 312,
+      title: "03 · Ж/д станция «Лорис» (городская электричка)",
+      summary: "~18–20 мин электричкой до Краснодар-1 · надёжный путь в центр без утренних пробок.",
+    },
+    "park-krasnodar": {
+      x: 350,
+      y: 408,
+      title: "04 · Парк «Краснодар» (парк Галицкого)",
+      summary: "~20–30 мин на авто · главный ландшафтный парк юга России, Японский сад и стадион для семейных выходных.",
+    },
+    chistyakovskaya: {
+      x: 152,
+      y: 488,
+      title: "05 · Чистяковская роща",
+      summary: "~25–30 мин на авто · вековые деревья, тенистые аллеи и детские площадки для прохладных летних прогулок.",
+    },
+    "tc-lyubimovo": {
+      x: 328,
+      y: 230,
+      title: "06 · ТЦ «Любимово»",
+      summary: "~15–20 мин на авто · ближайший современный ТЦ, супермаркеты, кафе и бытовые сервисы по дороге домой.",
+    },
+    "oz-mall": {
+      x: 774,
+      y: 508,
+      title: "07 · ТРЦ «OZ Mall»",
+      summary: "~15–25 мин по Восточному обходу · крупный молл с магазинами, кинотеатром, катком и фуд-кортом.",
+    },
+    hypermarkets: {
+      x: 561,
+      y: 418,
+      title: "08 · «Лента», «Бауцентр» / «Лемана ПРО» и «Metro»",
+      summary: "~15–20 мин на авто · строительные и продовольственные гипермаркеты в одном направлении для дома и семьи.",
+    },
+  };
+
+  function initLocationMap() {
+    const svg = document.getElementById("locationMapSvg");
+    const routeLine = document.getElementById("mapRouteLine");
+    const readout = document.getElementById("mapActiveReadout");
+    const filterBtns = Array.from(document.querySelectorAll("[data-map-filter]"));
+    const features = Array.from(document.querySelectorAll("[data-poi]"));
+    const cards = Array.from(document.querySelectorAll("[data-poi-card]"));
+    if (!svg || !features.length) return;
+
+    const HOME_X = 665;
+    const HOME_Y = 198;
+
+    function selectPoi(id) {
+      const poi = MAP_POIS[id];
+      if (!poi) return;
+
+      features.forEach((f) => f.classList.toggle("is-active", f.dataset.poi === id));
+      cards.forEach((c) => {
+        const active = c.dataset.poiCard === id;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
+
+      if (routeLine) {
+        const midX = (HOME_X + poi.x) / 2;
+        const midY = (HOME_Y + poi.y) / 2 - 22;
+        routeLine.setAttribute("d", `M ${HOME_X} ${HOME_Y} Q ${midX.toFixed(0)} ${midY.toFixed(0)} ${poi.x} ${poi.y}`);
+        routeLine.style.opacity = "0.88";
+      }
+
+      if (readout) {
+        readout.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = poi.title;
+        readout.appendChild(strong);
+        readout.appendChild(document.createTextNode(" — " + poi.summary));
+      }
+    }
+
+    features.forEach((f) => {
+      f.addEventListener("click", () => selectPoi(f.dataset.poi));
+      f.addEventListener("mouseenter", () => selectPoi(f.dataset.poi));
+      f.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectPoi(f.dataset.poi);
+        }
+      });
+    });
+
+    cards.forEach((c) => {
+      c.addEventListener("click", () => selectPoi(c.dataset.poiCard));
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.mapFilter;
+        filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+
+        let firstVisibleId = null;
+        features.forEach((f) => {
+          const match = cat === "all" || f.dataset.poiCat === cat;
+          f.classList.toggle("is-dimmed", !match);
+          if (match && !firstVisibleId) firstVisibleId = f.dataset.poi;
+        });
+
+        cards.forEach((c) => {
+          const match = cat === "all" || c.dataset.poiCat === cat;
+          c.hidden = !match;
+        });
+
+        if (firstVisibleId) selectPoi(firstVisibleId);
+      });
+    });
+
+    selectPoi("park-krasnodar");
+
+    // Dual Map Switcher: Architectural Hatched SVG Map <-> Interactive Yandex Maps (lazy-loaded on click)
+    const modeBtns = Array.from(document.querySelectorAll("[data-map-mode]"));
+    const schemePane = document.getElementById("mapSchemePane");
+    const yandexPane = document.getElementById("mapYandexPane");
+    const yandexIframe = document.getElementById("yandexMapIframe");
+    const catFilters = document.getElementById("mapCategoryFilters");
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.mapMode;
+        const isYandex = mode === "yandex";
+        modeBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        if (schemePane) schemePane.hidden = isYandex;
+        if (yandexPane) yandexPane.hidden = !isYandex;
+        if (catFilters) catFilters.style.opacity = isYandex ? "0.45" : "1";
+        if (isYandex && yandexIframe && !yandexIframe.getAttribute("src")) {
+          yandexIframe.setAttribute("src", yandexIframe.dataset.src || "");
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Purchase Tabs, Mobile Menu, Lightbox, Modals, Cookie Banner & Lead Form
+     ------------------------------------------------------------------------ */
+  function initPurchaseTabs() {
+    const tabs = Array.from(document.querySelectorAll('#purchase [role="tab"]'));
+    if (!tabs.length) return;
+
+    function activate(tab) {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (e.key === "Home") next = tabs[0];
+        if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activate(next);
+          next.focus();
+        }
+      });
+    });
+  }
+
+  function initMobileMenu() {
+    const toggle = document.getElementById("menuToggle");
+    const drawer = document.getElementById("mobileDrawer");
+    if (!toggle || !drawer) return;
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  function initLightbox() {
+    const modal = document.getElementById("lightboxModal");
+    const img = document.getElementById("lightboxImg");
+    const cap = document.getElementById("lightboxCap");
+    const closeBtn = document.getElementById("lightboxClose");
+    const prevBtn = document.getElementById("lightboxPrev");
+    const nextBtn = document.getElementById("lightboxNext");
+    const singleTriggers = Array.from(document.querySelectorAll("[data-lightbox-src]"));
+    if (!modal) return;
+
+    const defaultAlbum = singleTriggers.map((t) => ({
+      src: t.dataset.lightboxSrc || "",
+      cap: t.dataset.lightboxCap || "",
+      alt: (t.querySelector("img") && t.querySelector("img").alt) || "",
+    }));
+
+    let currentAlbum = defaultAlbum;
+    let activeIdx = 0;
+    let lastTrigger = null;
+
+    function show(idx) {
+      if (!currentAlbum.length) return;
+      activeIdx = (idx + currentAlbum.length) % currentAlbum.length;
+      const item = currentAlbum[activeIdx];
+      img.src = item.src;
+      img.alt = item.alt || item.cap;
+      cap.textContent = `${item.cap} (${activeIdx + 1} / ${currentAlbum.length})`;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function hide() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    singleTriggers.forEach((t, idx) =>
+      t.addEventListener("click", () => {
+        lastTrigger = t;
+        currentAlbum = defaultAlbum;
+        show(idx);
+      })
+    );
+
+    document.querySelectorAll("[data-case-gallery]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const album = CASE_GALLERIES[btn.dataset.caseGallery];
+        if (!album || !album.length) return;
+        lastTrigger = btn;
+        currentAlbum = album;
+        show(Number(btn.dataset.startIdx || 0));
+      });
+    });
+
+    closeBtn.addEventListener("click", hide);
+    prevBtn.addEventListener("click", () => show(activeIdx - 1));
+    nextBtn.addEventListener("click", () => show(activeIdx + 1));
+    modal.addEventListener("click", (e) => { if (e.target === modal) hide(); });
+    document.addEventListener("keydown", (e) => {
+      if (modal.hidden) return;
+      if (e.key === "Escape") hide();
+      if (e.key === "ArrowLeft") show(activeIdx - 1);
+      if (e.key === "ArrowRight") show(activeIdx + 1);
+    });
+  }
+
+  function initModals() {
+    let opener = null;
+    document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const modal = document.getElementById(btn.dataset.openModal);
+        if (!modal) return;
+        opener = btn;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        const close = modal.querySelector("[data-close-modal]");
+        if (close) close.focus();
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((modal) => {
+      if (modal.id === "lightboxModal" || modal.id === "quickContactModal") return;
+      const close = modal.querySelector("[data-close-modal]");
+      function dismiss() {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        if (opener) opener.focus();
+      }
+      if (close) close.addEventListener("click", dismiss);
+      modal.addEventListener("click", (e) => { if (e.target === modal) dismiss(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) dismiss(); });
+    });
+  }
+
+  function initCookieBanner() {
+    const STORAGE_KEY = "sk_dinastia_cookie_pref_v1";
+    const banner = document.getElementById("cookieBanner");
+    const acceptBtn = document.getElementById("cookieAccept");
+    const necessaryBtn = document.getElementById("cookieNecessary");
+    const reopenBtn = document.getElementById("openCookieSettings");
+    if (!banner) return;
+
+    function readPref() { try { return window.localStorage.getItem(STORAGE_KEY); } catch { return null; } }
+    function savePref(v) { try { window.localStorage.setItem(STORAGE_KEY, v); } catch {} banner.hidden = true; }
+
+    if (!readPref()) banner.hidden = false;
+    if (acceptBtn) acceptBtn.addEventListener("click", () => savePref("all"));
+    if (necessaryBtn) necessaryBtn.addEventListener("click", () => savePref("necessary"));
+    if (reopenBtn) reopenBtn.addEventListener("click", () => { banner.hidden = false; if (necessaryBtn) necessaryBtn.focus(); });
+  }
+
+  function initLeadForm() {
+    const form = document.getElementById("leadForm");
+    if (!form) return;
+
+    const nameInput = document.getElementById("leadName");
+    const phoneInput = document.getElementById("leadPhone");
+    const topicSelect = document.getElementById("leadTopic");
+    const noteInput = document.getElementById("leadNote");
+    const consentPd = document.getElementById("consentPd");
+    const consentNews = document.getElementById("consentNews");
+    const hpInput = document.getElementById("companySite");
+
+    // Channel pill selectors for main form
+    const channelHidden = document.getElementById("leadChannel");
+    document.querySelectorAll("[data-channel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-channel]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (channelHidden) channelHidden.value = btn.dataset.channel || "Позвонить";
+      });
+    });
+
+    const errName = document.getElementById("errName");
+    const errPhone = document.getElementById("errPhone");
+    const errConsent = document.getElementById("errConsent");
+    const statusBox = document.getElementById("formStatus");
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-prefill]");
+      if (!trigger || !topicSelect) return;
+      const val = trigger.getAttribute("data-prefill");
+      Array.from(topicSelect.options).forEach((opt) => {
+        if (opt.value === val) topicSelect.value = val;
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errName.textContent = "";
+      errPhone.textContent = "";
+      errConsent.textContent = "";
+      statusBox.hidden = true;
+
+      if (hpInput && hpInput.value.trim() !== "") return;
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const digits = phone.replace(/\D/g, "");
+      let valid = true;
+
+      if (name.length < 2) {
+        errName.textContent = "Укажите ваше имя (минимум 2 символа).";
+        valid = false;
+      }
+      if (digits.length < 10 || digits.length > 15) {
+        errPhone.textContent = "Укажите корректный номер телефона для связи.";
+        valid = false;
+      }
+      if (!consentPd.checked) {
+        errConsent.textContent = "Нужно согласие на обработку персональных данных.";
+        valid = false;
+      }
+
+      if (!valid) {
+        const firstErr = form.querySelector(".field__error:not(:empty)");
+        if (firstErr && firstErr.previousElementSibling) firstErr.previousElementSibling.focus();
+        return;
+      }
+
+      const payload = {
+        name,
+        phone,
+        channel: channelHidden ? channelHidden.value : "Позвонить",
+        topic: topicSelect.value,
+        note: noteInput.value.trim(),
+        consent_pd: true,
+        consent_marketing: Boolean(consentNews.checked),
+        submitted_at: new Date().toISOString(),
+      };
+
+      if (SITE_CONFIG.leadEndpoint) {
+        try {
+          const resp = await fetch(SITE_CONFIG.leadEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          statusBox.textContent = "Заявка отправлена. Свяжемся по номеру " + phone + " в рабочее время.";
+        } catch {
+          statusBox.textContent = "Не удалось отправить автоматически. Позвоните нам или напишите в @sk_dinastia.";
+        }
+      } else {
+        statusBox.textContent =
+          "Заявка проверена (локальный предпросмотр). После указания SITE_CONFIG.leadEndpoint заявки будут уходить напрямую менеджеру СК «Династия».";
+      }
+
+      statusBox.hidden = false;
+      form.reset();
+    });
+  }
+
+  function initQuickContactModal() {
+    const modal = document.getElementById("quickContactModal");
+    const topicEl = document.getElementById("quickModalTopic");
+    const form = document.getElementById("quickContactForm");
+    if (!modal || !form) return;
+
+    const nameIn = document.getElementById("quickName");
+    const phoneIn = document.getElementById("quickPhone");
+    const channelIn = document.getElementById("quickChannel");
+    const consentIn = document.getElementById("quickConsentPd");
+    const hpIn = document.getElementById("quickHp");
+    const errN = document.getElementById("errQuickName");
+    const errP = document.getElementById("errQuickPhone");
+    const errC = document.getElementById("errQuickConsent");
+    const statusBox = document.getElementById("quickFormStatus");
+    const closeBtn = modal.querySelector("[data-close-modal]");
+
+    let activeTopic = "Запись на личный показ в Краснодаре";
+    let opener = null;
+
+    function open(topic, btn) {
+      activeTopic = topic || activeTopic;
+      opener = btn || null;
+      if (topicEl) topicEl.textContent = activeTopic;
+      statusBox.hidden = true;
+      errN.textContent = "";
+      errP.textContent = "";
+      errC.textContent = "";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (nameIn) nameIn.focus();
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (opener) opener.focus();
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-quick]");
+      if (!trigger) return;
+      e.preventDefault();
+      open(trigger.getAttribute("data-open-quick"), trigger);
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+
+    document.querySelectorAll("[data-qchannel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-qchannel]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (channelIn) channelIn.value = btn.dataset.qchannel || "Позвонить";
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errN.textContent = "";
+      errP.textContent = "";
+      errC.textContent = "";
+      statusBox.hidden = true;
+
+      if (hpIn && hpIn.value.trim() !== "") return;
+      const name = nameIn.value.trim();
+      const phone = phoneIn.value.trim();
+      const digits = phone.replace(/\D/g, "");
+      let ok = true;
+
+      if (name.length < 2) { errN.textContent = "Укажите ваше имя."; ok = false; }
+      if (digits.length < 10 || digits.length > 15) { errP.textContent = "Укажите корректный номер телефона."; ok = false; }
+      if (!consentIn.checked) { errC.textContent = "Нужно согласие на обработку персональных данных."; ok = false; }
+      if (!ok) return;
+
+      const channel = channelIn ? channelIn.value : "Позвонить";
+      const payload = {
+        name,
+        phone,
+        channel,
+        topic: activeTopic,
+        consent_pd: true,
+        submitted_at: new Date().toISOString(),
+      };
+
+      if (SITE_CONFIG.leadEndpoint) {
+        try {
+          const resp = await fetch(SITE_CONFIG.leadEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          statusBox.textContent = `Запрос отправлен (${channel}). Свяжемся по номеру ${phone} в рабочее время.`;
+        } catch {
+          statusBox.textContent = "Не удалось отправить автоматически. Напишите нам в @sk_dinastia.";
+        }
+      } else {
+        statusBox.textContent = `Запрос проверен (${channel} · локальный предпросмотр). После настройки SITE_CONFIG.leadEndpoint заявка уйдёт напрямую застройщику.`;
+      }
+      statusBox.hidden = false;
+      form.reset();
+    });
+  }
+
+  hydrateConfig();
+  initReveals();
+  initSmartChrome();
+  initScrollBackdrop();
+  initLiveTour();
+  initCatalog();
+  initLocationMap();
+  initFloorPlan();
+  initPurchaseTabs();
+  initMobileMenu();
+  initLightbox();
+  initModals();
+  initQuickContactModal();
+  initCookieBanner();
+  initLeadForm();
+})();

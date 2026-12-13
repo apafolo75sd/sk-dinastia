@@ -1,0 +1,7 @@
+.DS_Store
+.netlify
+.env
+*.pem
+assets/video/promo.mp4
+assets/video/promo-poster.webp
+assets/img/bg-sketch-*.webp

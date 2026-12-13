@@ -1,0 +1,17 @@
+{
+  "name": "СК «Династия» — Дома в Краснодаре",
+  "short_name": "СК «Династия»",
+  "description": "Строительство и продажа кирпичных домов в Краснодаре.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EFE8",
+  "theme_color": "#F4EFE8",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./assets/img/instagram-avatar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
