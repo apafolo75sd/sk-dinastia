@@ -466,7 +466,25 @@ const TOUR_ITEMS = {
           heroBlueprint.style.opacity = (restAlpha * bpFade).toFixed(3);
         }
       }
-      window.requestAnimationFrame(tick);
+      const settled =
+        Math.abs(target.foundation - smooth.foundation) < 0.001 &&
+        Math.abs(target.walls - smooth.walls) < 0.001 &&
+        Math.abs(target.evening - smooth.evening) < 0.001 &&
+        Math.abs(target.veil - smooth.veil) < 0.001 &&
+        Math.abs(target.scale - smooth.scale) < 0.0005 &&
+        Math.abs(target.ty - smooth.ty) < 0.05;
+      if (!settled) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+        lastTickTs = 0;
+      }
+    }
+
+    let rafId = 0;
+    function wakeBackdrop() {
+      computeTargets();
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
     }
 
     stageBtns.forEach((btn) => {
@@ -480,14 +498,14 @@ const TOUR_ITEMS = {
           evening: idx === 3 ? 1 : 0,
           veil: 0.18,
         };
-        computeTargets();
+        wakeBackdrop();
       });
     });
 
-    window.addEventListener("scroll", computeTargets, { passive: true });
-    window.addEventListener("resize", computeTargets, { passive: true });
-    computeTargets();
-    window.requestAnimationFrame(tick);
+    window.addEventListener("scroll", wakeBackdrop, { passive: true });
+    window.addEventListener("resize", wakeBackdrop, { passive: true });
+    window.addEventListener("chapterchange", wakeBackdrop);
+    wakeBackdrop();
   }
 
   /* ------------------------------------------------------------------------
@@ -1420,81 +1438,7 @@ const TOUR_ITEMS = {
          Headlines, rAF Contextual Cursor & Subtle Photo Parallax)
      ------------------------------------------------------------------------ */
   function initSmoothScroll() {
-    if (prefersReducedMotion.matches) return;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!finePointer) return;
-
-    let currentY = window.scrollY;
-    let targetY = window.scrollY;
-    let running = false;
-    let lastTs = 0;
-
-    function maxScroll() {
-      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    }
-
-    function step(ts) {
-      const dt = lastTs ? Math.min(ts - lastTs, 48) : 16.667;
-      lastTs = ts;
-      const k = 1 - Math.pow(1 - 0.095, dt / 16.667);
-      currentY += (targetY - currentY) * k;
-
-      if (Math.abs(targetY - currentY) < 0.45) {
-        currentY = targetY;
-        window.scrollTo(0, currentY);
-        running = false;
-        lastTs = 0;
-        return;
-      }
-
-      window.scrollTo(0, currentY);
-      requestAnimationFrame(step);
-    }
-
-    function kick() {
-      if (!running) {
-        running = true;
-        lastTs = 0;
-        requestAnimationFrame(step);
-      }
-    }
-
-    window.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.ctrlKey || e.metaKey) return;
-        // Let modals, textareas, and Yandex map iframes scroll natively
-        if (document.body.style.overflow === "hidden") return;
-        if (e.target && e.target.closest(".modal-backdrop:not([hidden]), .yandex-map-frame, .dyn-ai__panel, textarea, select")) return;
-
-        // Normalize line/page wheel deltas for consistent silky glide
-        let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 28;
-        else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
-
-        e.preventDefault();
-        if (!running) currentY = window.scrollY;
-        targetY = Math.max(0, Math.min(maxScroll(), (running ? targetY : window.scrollY) + dy * 0.92));
-        kick();
-      },
-      { passive: false }
-    );
-
-    // Sync smoothly when user drags native scrollbar, presses PageDown, or clicks anchors
-    window.addEventListener("scroll", () => {
-      if (!running) {
-        currentY = window.scrollY;
-        targetY = window.scrollY;
-      }
-    }, { passive: true });
-
-    window.addEventListener("chapterchange", () => {
-      running = false;
-      lastTs = 0;
-      currentY = window.scrollY;
-      targetY = window.scrollY;
-    });
-
+    // 100% native OS/trackpad scrolling (zero wheel hijacking -> crisp 120fps butter!)
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -1503,13 +1447,11 @@ const TOUR_ITEMS = {
       if (!hash || hash.length < 2) return;
       const dest = document.querySelector(hash);
       if (!dest) return;
-      // If destination belongs to another chapter, let chapter router handle it
       const sec = dest.closest("[data-chapter]");
       if (sec && sec.dataset.chapter !== document.body.dataset.activeChapter) return;
       e.preventDefault();
-      currentY = window.scrollY;
-      targetY = Math.max(0, Math.min(maxScroll(), dest.getBoundingClientRect().top + window.scrollY - 68));
-      kick();
+      const top = Math.max(0, dest.getBoundingClientRect().top + window.scrollY - 68);
+      window.scrollTo({ top, behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
     });
   }
 
@@ -1820,12 +1762,12 @@ const TOUR_ITEMS = {
           const el = document.getElementById(subAnchorId);
           if (el) {
             const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
-            window.scrollTo(0, top);
+            window.scrollTo({ top, behavior: "instant" });
           } else {
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: "instant" });
           }
         } else {
-          window.scrollTo(0, 0);
+          window.scrollTo({ top: 0, behavior: "instant" });
         }
         window.dispatchEvent(new Event("scroll"));
       }
@@ -1884,7 +1826,6 @@ const TOUR_ITEMS = {
   initSmartChrome();
   initSmoothScroll();
   initScrollRail();
-  initLivingParallax();
   initScrollBackdrop();
   initLiveTour();
   initCatalog();
