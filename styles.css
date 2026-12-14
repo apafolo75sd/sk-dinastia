@@ -3985,6 +3985,36 @@ details[open] > summary .faq-item__icon::after {
   opacity: 1;
 }
 
+.chipsa-menu__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out-emil);
+}
+
+.chipsa-menu__close:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  transform: rotate(90deg);
+}
+
+.chipsa-menu__close:active {
+  transform: scale(0.94);
+}
+
 .chipsa-menu__scroll {
   height: 100%;
   overflow-y: auto;
