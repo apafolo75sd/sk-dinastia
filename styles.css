@@ -4559,12 +4559,43 @@ details[open] > summary .faq-item__icon::after {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    gap: 10px;
+    width: auto;
+    min-width: 122px;
+    height: 46px;
+    padding: 0 18px;
     border-radius: 10px;
-    background: rgba(244, 239, 232, 0.92);
-    border: 1px solid rgba(20, 18, 16, 0.14);
+    background: rgba(220, 218, 214, 0.94);
+    border: 1px solid rgba(20, 18, 16, 0.12);
+    color: #0A0A0A;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     backdrop-filter: blur(12px);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--ease-out-emil);
+  }
+
+  .menu-toggle__icon {
+    display: inline-flex;
+    opacity: 0.56;
+  }
+
+  .menu-toggle:hover {
+    background: #111111;
+    color: #FAF7F2;
+    border-color: #111111;
+  }
+
+  .menu-toggle:hover .menu-toggle__icon {
+    opacity: 1;
+  }
+
+  .site-header.is-dark .menu-toggle {
+    background: rgba(24, 24, 24, 0.88);
+    color: #FAF7F2;
+    border-color: rgba(255, 255, 255, 0.18);
   }
 
   .chipsa-menu__panel {
