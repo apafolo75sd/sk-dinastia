@@ -3570,81 +3570,67 @@ details[open] > summary .faq-item__icon::after {
 }
 
 .living-cursor {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10050;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.28s ease;
+}
+
+.living-cursor.is-active {
+  opacity: 1;
+}
+
+.living-cursor__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 1.5px solid #0B0B0A;
+  background: transparent;
+  transition: width 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+              height 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+              margin 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 0.22s ease,
+              background-color 0.22s ease;
+}
+
+.living-cursor.is-on-dark .living-cursor__ring {
+  border-color: rgba(247, 244, 238, 0.9);
+}
+
+.living-cursor.is-hover-link .living-cursor__ring {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: #0B0B0A;
+  background: rgba(11, 11, 10, 0.04);
+}
+
+.living-cursor.is-on-dark.is-hover-link .living-cursor__ring {
+  border-color: #F7F4EE;
+  background: rgba(247, 244, 238, 0.08);
+}
+
+.living-cursor.is-pressed .living-cursor__ring {
+  transform: scale(0.82);
+}
+
+.living-cursor__pill {
   display: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: none) and (pointer: coarse) {
   .living-cursor {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0;
-    will-change: transform, opacity;
-    transition: opacity 0.35s ease;
-  }
-
-  .living-cursor.is-active {
-    opacity: 1;
-  }
-
-  .living-cursor__ring {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 26px;
-    height: 26px;
-    margin: -13px 0 0 -13px;
-    border-radius: 50%;
-    border: 1.4px solid rgba(140, 79, 54, 0.72);
-    background: rgba(244, 239, 232, 0.08);
-    transition: width 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-                margin 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.25s ease,
-                border-color 0.25s ease,
-                background-color 0.25s ease;
-  }
-
-  .living-cursor.is-hover-link .living-cursor__ring {
-    width: 44px;
-    height: 44px;
-    margin: -22px 0 0 -22px;
-    border-color: var(--brass);
-    background: rgba(184, 146, 106, 0.14);
-  }
-
-  .living-cursor__pill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%) scale(0.45);
-    padding: 8px 15px;
-    border-radius: 999px;
-    background: rgba(25, 36, 23, 0.92);
-    border: 1px solid rgba(184, 146, 106, 0.65);
-    color: #FAF7F2;
-    font-family: var(--font-sans);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    opacity: 0;
-    backdrop-filter: blur(8px);
-    transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
-  }
-
-  .living-cursor.is-pill .living-cursor__ring {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-
-  .living-cursor.is-pill .living-cursor__pill {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    display: none;
   }
 }
 
@@ -3673,10 +3659,7 @@ details[open] > summary .faq-item__icon::after {
   --ease-drawer-emil: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Keep native OS cursor crisp & distraction-free for mature 25+ homebuyers */
-.living-cursor {
-  display: none !important;
-}
+/* Chipsa-style crisp trailing circular ring cursor enabled on desktop hover */
 
 /* Tactile Emil Kowalski button press feedback globally */
 .btn:active,

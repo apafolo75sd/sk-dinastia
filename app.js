@@ -1519,10 +1519,8 @@ const TOUR_ITEMS = {
 
   function initLivingCursor() {
     if (prefersReducedMotion.matches) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const cursor = document.getElementById("livingCursor");
-    const label = document.getElementById("livingCursorLabel");
-    if (!cursor || !label) return;
+    if (!cursor) return;
 
     let mx = window.innerWidth * 0.5;
     let my = window.innerHeight * 0.5;
@@ -1532,8 +1530,8 @@ const TOUR_ITEMS = {
     let rafId = 0;
 
     function loop() {
-      cx += (mx - cx) * 0.18;
-      cy += (my - cy) * 0.18;
+      cx += (mx - cx) * 0.15;
+      cy += (my - cy) * 0.15;
       cursor.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
       if (Math.abs(mx - cx) > 0.1 || Math.abs(my - cy) > 0.1) {
         rafId = requestAnimationFrame(loop);
@@ -1558,35 +1556,26 @@ const TOUR_ITEMS = {
       }
       ensureLoop();
 
-      // Contextual pill mode (Chipsa-style video / 3D / photo awareness)
-      const target = e.target;
-      const orbitEl = target && target.closest("#house3dStage:not([hidden])");
-      const videoEl = !orbitEl && target && target.closest("#theaterFrame[data-cursor='video']");
-      const photoEl = !orbitEl && !videoEl && target && target.closest(".photo-essay__btn, .case-card__media, .finish-thumb");
-      const linkEl = !orbitEl && !videoEl && !photoEl && target && target.closest("a, button, [role='button'], [role='tab']");
+      const target = e.target && e.target.nodeType === 1 ? e.target : null;
+      const linkEl = target && target.closest("a, button, [role='button'], [role='tab'], .case-card__media, .finish-thumb, input, select, textarea");
+      const darkEl = target && target.closest(".vision, .chapter-next, .request, .hud-drawer, .footer, .lightbox, .tour-option[aria-selected='true'], .dyn-ai__head, .dyn-ai__fab, .btn--pine, .btn--primary");
 
-      if (orbitEl && !target.closest("button")) {
-        label.textContent = "360° ВРАЩАТЬ";
-        cursor.classList.add("is-pill");
-        cursor.classList.remove("is-hover-link");
-      } else if (videoEl) {
-        const playing = videoEl.dataset.videoState === "playing";
-        label.textContent = playing ? "PAUSE" : "PLAY";
-        cursor.classList.add("is-pill");
-        cursor.classList.remove("is-hover-link");
-      } else if (photoEl) {
-        label.textContent = "СМОТРЕТЬ";
-        cursor.classList.add("is-pill");
-        cursor.classList.remove("is-hover-link");
-      } else {
-        cursor.classList.remove("is-pill");
-        cursor.classList.toggle("is-hover-link", Boolean(linkEl));
-      }
+      cursor.classList.toggle("is-hover-link", Boolean(linkEl));
+      cursor.classList.toggle("is-on-dark", Boolean(darkEl));
+    }, { passive: true });
+
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      cursor.classList.add("is-pressed");
+    }, { passive: true });
+
+    document.addEventListener("pointerup", () => {
+      cursor.classList.remove("is-pressed");
     }, { passive: true });
 
     document.addEventListener("mouseleave", () => {
       active = false;
-      cursor.classList.remove("is-active", "is-pill", "is-hover-link");
+      cursor.classList.remove("is-active", "is-hover-link", "is-on-dark", "is-pressed");
     });
 
     // Subtle magnetic micro-pull on primary CTA pills
@@ -1826,6 +1815,7 @@ const TOUR_ITEMS = {
   initChipsaChapters();
   initReveals();
   initSmartChrome();
+  initLivingCursor();
   initSmoothScroll();
   initScrollRail();
   initScrollBackdrop();
