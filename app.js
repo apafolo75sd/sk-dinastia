@@ -477,14 +477,16 @@ const TOUR_ITEMS = {
         rafId = window.requestAnimationFrame(tick);
       } else {
         rafId = 0;
-        lastTickTs = 0;
       }
     }
 
     let rafId = 0;
     function wakeBackdrop() {
       computeTargets();
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
+      if (!rafId) {
+        lastTs = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
     }
 
     stageBtns.forEach((btn) => {
