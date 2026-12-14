@@ -30,12 +30,13 @@
     c.width = 512;
     c.height = 512;
     const ctx = c.getContext("2d");
-    ctx.fillStyle = "#56823F";
+    // Rich, deep, natural Krasnodar meadow green (no neon/lime yellow!)
+    ctx.fillStyle = "#245220";
     ctx.fillRect(0, 0, 512, 512);
 
-    // Subtle mowed-lawn stripes
+    // Subtle natural mowed-lawn stripes
     for (let i = 0; i < 8; i++) {
-      ctx.fillStyle = i % 2 === 0 ? "rgba(120,165,85,0.14)" : "rgba(42,74,28,0.10)";
+      ctx.fillStyle = i % 2 === 0 ? "rgba(52,110,44,0.22)" : "rgba(18,44,16,0.24)";
       ctx.fillRect(0, i * 64, 512, 64);
     }
 
@@ -44,8 +45,8 @@
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     }
-    const tones = ["#4A7634", "#639149", "#3E662C", "#729E56", "#507B39"];
-    for (let i = 0; i < 7500; i++) {
+    const tones = ["#1C4319", "#275822", "#306629", "#204A1C", "#183B15", "#2B5E25"];
+    for (let i = 0; i < 8500; i++) {
       ctx.fillStyle = tones[Math.floor(rand() * tones.length)];
       const x = rand() * 512;
       const y = rand() * 512;
@@ -57,6 +58,84 @@
     tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(7, 7);
     tex.anisotropy = 4;
+    if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function makePlasterTexture(baseHex, shadeHex) {
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext("2d");
+    // Soft vertical architectural AO gradient (subtle shadow near ceiling & floor)
+    const g = ctx.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0.0, shadeHex);
+    g.addColorStop(0.14, baseHex);
+    g.addColorStop(0.84, baseHex);
+    g.addColorStop(1.0, shadeHex);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+
+    // Subtle mineral plaster micro-texture
+    let seed = 73;
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+    for (let i = 0; i < 2200; i++) {
+      ctx.fillStyle = rand() > 0.5 ? "rgba(255,250,242,0.08)" : "rgba(68,54,40,0.07)";
+      ctx.fillRect(rand() * 256, rand() * 256, 2 + rand() * 3, 2 + rand() * 3);
+    }
+    // Subtle corner-edge darkening at left/right edges so room corners read naturally
+    const hGrad = ctx.createLinearGradient(0, 0, 256, 0);
+    hGrad.addColorStop(0.0, "rgba(45,35,25,0.12)");
+    hGrad.addColorStop(0.08, "rgba(45,35,25,0.0)");
+    hGrad.addColorStop(0.92, "rgba(45,35,25,0.0)");
+    hGrad.addColorStop(1.0, "rgba(45,35,25,0.12)");
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, 256, 256);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function makeArtTexture(variant) {
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 192;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#EFE9DF";
+    ctx.fillRect(0, 0, 256, 192);
+    if (variant === 0) {
+      // Warm architectural terracotta arch & sun
+      ctx.fillStyle = "#B85C38";
+      ctx.beginPath(); ctx.arc(105, 130, 62, Math.PI, 0); ctx.lineTo(167, 175); ctx.lineTo(43, 175); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#D4A36A";
+      ctx.beginPath(); ctx.arc(178, 62, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#2A2520"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(28, 152); ctx.lineTo(228, 152); ctx.stroke();
+    } else if (variant === 1) {
+      // Modern botanical eucalyptus / olive branch
+      ctx.fillStyle = "#DDD4C6";
+      ctx.fillRect(22, 20, 212, 152);
+      ctx.strokeStyle = "#3E543C"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(68, 165); ctx.quadraticCurveTo(125, 100, 178, 34); ctx.stroke();
+      ctx.fillStyle = "#526E4D";
+      [[95,126,18,9,-0.6],[122,102,20,10,0.4],[118,86,18,9,-0.8],[148,74,19,9,0.3],[155,54,16,8,-0.5]].forEach(([x,y,rx,ry,r])=>{
+        ctx.beginPath(); ctx.ellipse(x,y,rx,ry,r,0,Math.PI*2); ctx.fill();
+      });
+    } else {
+      // Minimalist geometric walnut & sand blocks
+      ctx.fillStyle = "#7D5B3E";
+      ctx.fillRect(30, 32, 92, 128);
+      ctx.fillStyle = "#C5A075";
+      ctx.fillRect(132, 32, 94, 72);
+      ctx.fillStyle = "#2A3229";
+      ctx.beginPath(); ctx.arc(178, 136, 30, 0, Math.PI * 2); ctx.fill();
+    }
+    const tex = new THREE.CanvasTexture(c);
     if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
@@ -298,7 +377,7 @@
     fillLight.position.set(-12, 9, -10);
     scene.add(fillLight);
 
-    // Warm interior lights + BBQ ember glow
+    // Warm interior lights (localized radius so rooms never blow out into flat white!) + BBQ ember glow
     const interiorLights = [];
     [
       [-2.4, 2.55, -2.8],
@@ -308,7 +387,7 @@
       [0.0, 2.55, 0.0],
       [3.6, 2.45, 2.2],
     ].forEach(([lx, ly, lz]) => {
-      const pl = new THREE.PointLight("#FFBD6E", 0.0, 10.5, 1.7);
+      const pl = new THREE.PointLight("#FFCB8C", 0.0, 6.2, 2.0);
       pl.position.set(lx, ly, lz);
       scene.add(pl);
       interiorLights.push(pl);
@@ -343,13 +422,23 @@
       }),
     };
 
-    const matGrass = new THREE.MeshStandardMaterial({ map: makeGrassTexture(), roughness: 0.94, metalness: 0.0 });
+    const matGrass = new THREE.MeshStandardMaterial({ map: makeGrassTexture(), roughness: 0.96, metalness: 0.0 });
     const matPaving = new THREE.MeshStandardMaterial({ map: makePavingTexture(), roughness: 0.88, metalness: 0.02 });
     const matPlinth = new THREE.MeshStandardMaterial({ color: "#BEB5A8", roughness: 0.9, metalness: 0.02 });
     const matConcrete = new THREE.MeshStandardMaterial({ color: "#D6CEC2", roughness: 0.88, metalness: 0.02 });
-    const matInteriorWall = new THREE.MeshStandardMaterial({ color: "#F5F0E8", roughness: 0.86, metalness: 0.0 });
-    const matBaseboard = new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.55 });
-    const matCeiling = new THREE.MeshStandardMaterial({ color: "#FAF7F2", roughness: 0.92, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+    const matInteriorWall = new THREE.MeshStandardMaterial({ map: makePlasterTexture("#D7CEC2", "#BFB3A4"), roughness: 0.90, metalness: 0.0 });
+    const matWallSage = new THREE.MeshStandardMaterial({ map: makePlasterTexture("#AAB3A3", "#919B8A"), roughness: 0.90, metalness: 0.0 });
+    const matWallClay = new THREE.MeshStandardMaterial({ map: makePlasterTexture("#CBB8A6", "#B19C88"), roughness: 0.90, metalness: 0.0 });
+    const matWallSlate = new THREE.MeshStandardMaterial({ map: makePlasterTexture("#7E868B", "#666E73"), roughness: 0.52, metalness: 0.06 });
+    const matCornerTrim = new THREE.MeshStandardMaterial({ color: "#8C7B6B", roughness: 0.72 });
+    const matBaseboard = new THREE.MeshStandardMaterial({ color: "#584231", roughness: 0.62 });
+    const matCornice = new THREE.MeshStandardMaterial({ color: "#6E5D4E", roughness: 0.72 });
+    const matCeiling = new THREE.MeshStandardMaterial({ color: "#DFD8CD", roughness: 0.94, transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+    const matArt0 = new THREE.MeshStandardMaterial({ map: makeArtTexture(0), roughness: 0.72 });
+    const matArt1 = new THREE.MeshStandardMaterial({ map: makeArtTexture(1), roughness: 0.72 });
+    const matArt2 = new THREE.MeshStandardMaterial({ map: makeArtTexture(2), roughness: 0.72 });
+    const matVaseGlaze = new THREE.MeshStandardMaterial({ color: "#3C5247", roughness: 0.32, metalness: 0.12 });
+    const matVaseSand = new THREE.MeshStandardMaterial({ color: "#C6A888", roughness: 0.58 });
     const matFrameDark = new THREE.MeshStandardMaterial({ color: "#25292F", roughness: 0.42, metalness: 0.38 });
     const matFrameWhite = new THREE.MeshStandardMaterial({ color: "#F2EFEA", roughness: 0.36, metalness: 0.08 });
     const matChrome = new THREE.MeshStandardMaterial({ color: "#D8DEE3", roughness: 0.18, metalness: 0.88 });
@@ -385,7 +474,7 @@
     const matBathTile = new THREE.MeshStandardMaterial({ map: makeTileTexture("#8F969A", "#737A7E"), roughness: 0.38 });
     const matWoodDark = new THREE.MeshStandardMaterial({ color: "#684C36", roughness: 0.62 });
     const matWoodOak = new THREE.MeshStandardMaterial({ color: "#B89368", roughness: 0.58 });
-    const matDoor = new THREE.MeshStandardMaterial({ color: "#EDE8DF", roughness: 0.52 });
+    const matDoor = new THREE.MeshStandardMaterial({ color: "#A98A68", roughness: 0.55 });
     const matFabricCream = new THREE.MeshStandardMaterial({ color: "#EAE3D7", roughness: 0.92 });
     const matFabricWarm = new THREE.MeshStandardMaterial({ color: "#C5A17E", roughness: 0.9 });
     const matFabricSage = new THREE.MeshStandardMaterial({ color: "#5E7458", roughness: 0.9 });
@@ -713,9 +802,118 @@
       const g = new THREE.Group();
       g.position.set(x, y, z);
       g.rotation.y = rotY;
-      // Slightly open architectural cream interior door with brass handle
-      addBox(g, 0.78, 2.06, 0.05, 0.39, 1.03, 0, matDoor);
-      addBox(g, 0.10, 0.03, 0.09, 0.68, 0.98, 0, matBrass, false, false);
+      // Walnut architectural door casing/frame (наличники)
+      addBox(g, 0.08, 2.12, 0.19, 0.0, 1.06, 0, matWoodDark, false, true);
+      addBox(g, 0.08, 2.12, 0.19, 0.84, 1.06, 0, matWoodDark, false, true);
+      addBox(g, 0.92, 0.08, 0.20, 0.42, 2.12, 0, matWoodDark, false, true);
+      // Warm oak paneled door leaf slightly ajar with brass handle
+      const leaf = new THREE.Group();
+      leaf.position.set(0.04, 0, 0);
+      leaf.rotation.y = 0.35;
+      addBox(leaf, 0.78, 2.06, 0.045, 0.39, 1.03, 0, matDoor);
+      addBox(leaf, 0.56, 0.72, 0.055, 0.39, 1.48, 0, matWoodDark, false, false);
+      addBox(leaf, 0.56, 0.72, 0.055, 0.39, 0.58, 0, matWoodDark, false, false);
+      addBox(leaf, 0.11, 0.03, 0.09, 0.67, 0.98, 0, matBrass, false, false);
+      g.add(leaf);
+      parent.add(g);
+    }
+
+    function addTrimmedWall(parent, w, h, d, x, y, z, mat = matInteriorWall) {
+      // Main textured plaster partition wall
+      addBox(parent, w, h, d, x, y, z, mat, true, true);
+      const yBot = y - h * 0.5;
+      const yTop = y + h * 0.5;
+      // Contrast walnut floor baseboard (плинтус) & subtle top shadow-line cornice
+      addBox(parent, w + 0.02, 0.11, d + 0.035, x, yBot + 0.055, z, matBaseboard, false, true);
+      addBox(parent, w + 0.015, 0.055, d + 0.025, x, yTop - 0.03, z, matCornice, false, false);
+      // Crisp vertical corner accents at wall ends so corners & doorways pop cleanly in 3D!
+      if (w >= d) {
+        addBox(parent, 0.045, h, d + 0.022, x - w * 0.5 + 0.02, y, z, matCornerTrim, false, true);
+        addBox(parent, 0.045, h, d + 0.022, x + w * 0.5 - 0.02, y, z, matCornerTrim, false, true);
+      } else {
+        addBox(parent, w + 0.022, h, 0.045, x, y, z - d * 0.5 + 0.02, matCornerTrim, false, true);
+        addBox(parent, w + 0.022, h, 0.045, x, y, z + d * 0.5 - 0.02, matCornerTrim, false, true);
+      }
+    }
+
+    function addWallSlats(parent, x, y, z, width, height, rotY = 0) {
+      // Architectural vertical oak slats (деревянные рейки) on dark backing — signature Dinastia detail!
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+      addBox(g, width, height, 0.02, 0, height * 0.5, 0, matFrameDark, false, true);
+      const count = Math.max(4, Math.floor(width / 0.11));
+      const step = width / count;
+      for (let i = 0; i < count; i++) {
+        const sx = -width * 0.5 + step * (i + 0.5);
+        addBox(g, step * 0.52, height - 0.02, 0.045, sx, height * 0.5, 0.02, matWoodOak, true, true);
+      }
+      parent.add(g);
+    }
+
+    function addDecorVase(parent, x, y, z, scale = 1.0, vaseMat = matVaseGlaze, withBranches = true) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.scale.setScalar(scale);
+      const belly = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.34, 14), vaseMat);
+      belly.position.y = 0.17;
+      belly.castShadow = true;
+      g.add(belly);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.095, 0.14, 14), vaseMat);
+      neck.position.y = 0.38;
+      g.add(neck);
+      if (withBranches) {
+        [[-0.04, 0.24], [0.02, -0.18], [0.05, 0.32]].forEach(([rz, rx]) => {
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.42, 6), matWoodDark);
+          stem.position.set(0, 0.58, 0);
+          stem.rotation.set(rx, 0, rz);
+          g.add(stem);
+          const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 0), matFoliageB);
+          puff.position.set(-Math.sin(rz) * 0.22, 0.76, Math.sin(rx) * 0.20);
+          g.add(puff);
+        });
+      }
+      parent.add(g);
+    }
+
+    function addHallConsole(parent, x, y, z, rotY = 0) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = rotY;
+      // Sleek walnut console table with slender metal frame + lower shelf
+      addBox(g, 1.28, 0.06, 0.34, 0, 0.80, 0, matWoodDark);
+      addBox(g, 1.20, 0.03, 0.28, 0, 0.26, 0, matWoodOak);
+      [[-0.58, -0.13], [0.58, -0.13], [-0.58, 0.13], [0.58, 0.13]].forEach(([lx, lz]) => {
+        addBox(g, 0.03, 0.78, 0.03, lx, 0.39, lz, matFrameDark);
+      });
+      // Decor on top: ceramic vase + stacked books + small brass tray
+      addDecorVase(g, -0.36, 0.83, 0.0, 0.72, matVaseGlaze, true);
+      addBox(g, 0.28, 0.035, 0.20, 0.22, 0.848, 0.02, matFabricTerra, false, false);
+      addBox(g, 0.24, 0.03, 0.18, 0.22, 0.88, 0.02, matFabricCream, false, false);
+      // Tall arched/round framed wall mirror right above console!
+      const mFrame = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 24), matBrass);
+      mFrame.rotation.x = Math.PI * 0.5;
+      mFrame.position.set(0.06, 1.62, -0.14);
+      g.add(mFrame);
+      const mGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.045, 24), matMirror);
+      mGlass.rotation.x = Math.PI * 0.5;
+      mGlass.position.set(0.06, 1.62, -0.135);
+      g.add(mGlass);
+      parent.add(g);
+    }
+
+    function addPendantLight(parent, x, y, z) {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.55, 6), matFrameDark);
+      cord.position.y = -0.275;
+      g.add(cord);
+      const dome = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.16, 16), matBrass);
+      dome.position.y = -0.56;
+      g.add(dome);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), matLampShade);
+      bulb.position.y = -0.62;
+      g.add(bulb);
       parent.add(g);
     }
 
@@ -734,14 +932,13 @@
       parent.add(g);
     }
 
-    function addWallArt(parent, x, y, z, rotY) {
+    function addWallArt(parent, x, y, z, rotY = 0, w = 1.05, h = 0.76, variant = 0) {
       const grp = new THREE.Group();
       grp.position.set(x, y, z);
       grp.rotation.y = rotY;
-      addBox(grp, 0.98, 0.70, 0.04, 0, 0, 0, matFrameDark, false, false);
-      addBox(grp, 0.88, 0.60, 0.05, 0, 0, 0.01, matFabricCream, false, false);
-      addBox(grp, 0.32, 0.32, 0.055, -0.14, 0.04, 0.015, matFabricTerra, false, false);
-      addBox(grp, 0.24, 0.18, 0.055, 0.18, -0.10, 0.015, matFabricSage, false, false);
+      const artMat = variant === 1 ? matArt1 : (variant === 2 ? matArt2 : matArt0);
+      addBox(grp, w + 0.07, h + 0.07, 0.035, 0, 0, 0, matWoodDark, true, false);
+      addBox(grp, w, h, 0.042, 0, 0, 0.008, artMat, false, false);
       parent.add(grp);
     }
 
@@ -763,9 +960,22 @@
         if (axis === "x") {
           addBox(parent, len, h, brickT, mid, my, fixedCoord + brickOff, matBrick);
           addBox(parent, len, h, plasterT, mid, my, fixedCoord + plasterOff, matInteriorWall, false, true);
+          // Interior floor baseboard & top shadow cornice on plastered face
+          if (y0 <= W0 + 0.05) {
+            addBox(parent, len, 0.11, 0.03, mid, W0 + 0.075, fixedCoord + plasterOff + insideSign * (plasterT * 0.5 + 0.01), matBaseboard, false, true);
+          }
+          if (y1 >= W0 + WH - 0.05) {
+            addBox(parent, len, 0.055, 0.025, mid, W0 + WH - 0.18, fixedCoord + plasterOff + insideSign * (plasterT * 0.5 + 0.008), matCornice, false, false);
+          }
         } else {
           addBox(parent, brickT, h, len, fixedCoord + brickOff, my, mid, matBrick);
           addBox(parent, plasterT, h, len, fixedCoord + plasterOff, my, mid, matInteriorWall, false, true);
+          if (y0 <= W0 + 0.05) {
+            addBox(parent, 0.03, 0.11, len, fixedCoord + plasterOff + insideSign * (plasterT * 0.5 + 0.01), W0 + 0.075, mid, matBaseboard, false, true);
+          }
+          if (y1 >= W0 + WH - 0.05) {
+            addBox(parent, 0.025, 0.055, len, fixedCoord + plasterOff + insideSign * (plasterT * 0.5 + 0.008), W0 + WH - 0.18, mid, matCornice, false, false);
+          }
         }
       }
 
@@ -866,13 +1076,13 @@
           { text: "Крыльцо · 4,3 м²", pos: new THREE.Vector3(3.85, 0.95, 2.25) },
         ],
         walkSpots: [
-          { name: "Кухня-гостиная", pos: [-1.1, 1.98, -2.2], yaw: 1.05, pitch: -0.06 },
-          { name: "Холл",           pos: [1.3, 1.98, 0.05],  yaw: 1.55, pitch: -0.04 },
-          { name: "Мастер-спальня", pos: [1.5, 1.98, -2.0],  yaw: -0.95, pitch: -0.08 },
-          { name: "Спальня 13,5",   pos: [-2.2, 1.98, 2.1],  yaw: 0.72, pitch: -0.08 },
-          { name: "Детская 13,5",   pos: [-0.7, 1.98, 2.1],  yaw: -0.68, pitch: -0.08 },
-          { name: "Санузел",        pos: [-2.95, 1.98, 0.4], yaw: 0.92, pitch: -0.08 },
-          { name: "Терраса и мангал", pos: [-2.55, 1.98, -6.1], yaw: 2.65, pitch: -0.08 },
+          { name: "Кухня-гостиная", pos: [-1.1, 1.94, -2.2], yaw: 1.05, pitch: -0.07 },
+          { name: "Холл",           pos: [1.35, 1.92, 0.28], yaw: 1.22, pitch: -0.09 },
+          { name: "Мастер-спальня", pos: [1.5, 1.94, -2.0],  yaw: -0.95, pitch: -0.08 },
+          { name: "Спальня 13,5",   pos: [-2.2, 1.94, 2.1],  yaw: 0.72, pitch: -0.08 },
+          { name: "Детская 13,5",   pos: [-0.7, 1.94, 2.1],  yaw: -0.68, pitch: -0.08 },
+          { name: "Санузел",        pos: [-2.95, 1.94, 0.4], yaw: 0.92, pitch: -0.08 },
+          { name: "Терраса и мангал", pos: [-2.55, 1.94, -6.1], yaw: 2.65, pitch: -0.08 },
         ],
         build() {
           const matBrick = brickMats.bavarian;
@@ -955,26 +1165,33 @@
           addBox(modelGroup, 0.14, 2.75, 0.14, -0.38, W0 + 1.375, -7.24, matFrameDark);
           addBox(modelGroup, 4.65, 0.12, 2.48, -2.55, W0 + 2.80, -6.16, matRoofTrim);
 
-          // Interior partition walls + white baseboards
-          addBox(modelGroup, 4.55, IH, IT, -2.85, IY, -1.12, matInteriorWall);
-          addBox(modelGroup, 0.40, IH, IT, 0.42, IY, -1.12, matInteriorWall);
-          addBox(modelGroup, 3.60, IH, IT, 3.35, IY, -1.12, matInteriorWall);
-          addBox(modelGroup, 2.85, IH, IT, -3.70, IY, 1.18, matInteriorWall);
-          addBox(modelGroup, 0.45, IH, IT, -1.10, IY, 1.18, matInteriorWall);
-          addBox(modelGroup, 2.15, IH, IT, 1.05, IY, 1.18, matInteriorWall);
-          addBox(modelGroup, IT, IH, 3.60, 0.42, IY, -2.96, matInteriorWall);
-          addBox(modelGroup, IT, IH, 1.15, -2.55, IY, -0.46, matInteriorWall);
-          addBox(modelGroup, IT, IH, 1.15, 2.12, IY, -0.46, matInteriorWall);
-          addBox(modelGroup, IT, IH, 3.55, -1.52, IY, 3.00, matInteriorWall);
+          // Interior partition walls WITH contrast baseboards, ceiling cornice & corner pilasters!
+          addTrimmedWall(modelGroup, 4.55, IH, IT, -2.85, IY, -1.12, matInteriorWall);
+          addTrimmedWall(modelGroup, 0.40, IH, IT, 0.42, IY, -1.12, matInteriorWall);
+          addTrimmedWall(modelGroup, 3.60, IH, IT, 3.35, IY, -1.12, matInteriorWall);
+          addTrimmedWall(modelGroup, 2.85, IH, IT, -3.70, IY, 1.18, matInteriorWall);
+          addTrimmedWall(modelGroup, 0.45, IH, IT, -1.10, IY, 1.18, matInteriorWall);
+          addTrimmedWall(modelGroup, 2.15, IH, IT, 1.05, IY, 1.18, matInteriorWall);
+          addTrimmedWall(modelGroup, IT, IH, 3.60, 0.42, IY, -2.96, matWallClay);
+          addTrimmedWall(modelGroup, IT, IH, 1.15, -2.55, IY, -0.46, matWallSlate);
+          addTrimmedWall(modelGroup, IT, IH, 1.15, 2.12, IY, -0.46, matInteriorWall);
+          addTrimmedWall(modelGroup, IT, IH, 3.55, -1.52, IY, 3.00, matWallClay);
 
-          // Interior doors slightly ajar
-          addInteriorDoor(modelGroup, -0.52, FY, -1.12, -0.65);
-          addInteriorDoor(modelGroup, 0.68, FY, -1.12, -2.45);
-          addInteriorDoor(modelGroup, -2.55, FY, 0.12, 0.85);
-          addInteriorDoor(modelGroup, -2.25, FY, 1.18, 0.65);
-          addInteriorDoor(modelGroup, -0.85, FY, 1.18, 2.45);
+          // Accent architectural panels (sage headboard wall in master bedroom, slate bath wall, oak slats in hall & living!)
+          addBox(modelGroup, 4.2, IH - 0.16, 0.03, 2.75, IY, -4.64, matWallSage, false, true);
+          addBox(modelGroup, 0.03, IH - 0.16, 2.05, -4.96, IY, 0.03, matWallSlate, false, true);
+          addBox(modelGroup, 2.35, IH - 0.16, 0.03, -3.78, IY, -0.98, matWallSlate, false, true);
+          addWallSlats(modelGroup, -1.18, FY + 0.11, -1.01, 1.65, IH - 0.18, 0);
+          addWallSlats(modelGroup, 0.30, FY + 0.11, -3.05, 2.10, IH - 0.18, -Math.PI * 0.5);
 
-          // REALISTIC DETAILED INTERIOR FURNITURE
+          // Interior doors WITH warm walnut casings/frames (наличники)
+          addInteriorDoor(modelGroup, -0.58, FY, -1.12, 0);
+          addInteriorDoor(modelGroup, 0.65, FY, -1.12, 0);
+          addInteriorDoor(modelGroup, -2.55, FY, 0.18, -Math.PI * 0.5);
+          addInteriorDoor(modelGroup, -2.28, FY, 1.18, 0);
+          addInteriorDoor(modelGroup, -0.88, FY, 1.18, 0);
+
+          // REALISTIC DETAILED INTERIOR FURNITURE & TASTEFUL DECOR
           // Room 7: Living & Kitchen (21.1 м²)
           addBox(modelGroup, 2.85, 0.025, 2.15, -2.85, FY + 0.03, -3.15, matFabricWarm, false, true);
           addDetailedLSoFa(modelGroup, -3.15, FY + 0.02, -4.08);
@@ -982,30 +1199,41 @@
           tbl.position.set(-2.75, FY + 0.19, -3.02);
           tbl.castShadow = true;
           modelGroup.add(tbl);
+          // Coffee table decor: ceramic vase & art books
+          addDecorVase(modelGroup, -2.88, FY + 0.36, -3.05, 0.52, matVaseGlaze, true);
+          addBox(modelGroup, 0.24, 0.03, 0.18, -2.58, FY + 0.375, -2.96, matFabricTerra, false, false);
           addBox(modelGroup, 0.44, 0.46, 1.85, 0.08, FY + 0.25, -3.05, matWoodDark);
-          addBox(modelGroup, 0.06, 0.82, 1.42, 0.28, FY + 1.38, -3.05, matTv);
-          addWallArt(modelGroup, -2.75, FY + 1.72, -1.24, 0);
+          addBox(modelGroup, 0.06, 0.82, 1.42, 0.26, FY + 1.38, -3.05, matTv);
+          addWallArt(modelGroup, -2.75, FY + 1.72, -1.24, Math.PI, 1.15, 0.78, 0);
+          addWallArt(modelGroup, -1.25, FY + 1.72, -1.24, Math.PI, 0.72, 0.78, 1);
           addDetailedKitchen(modelGroup, -4.72, FY + 0.02, -2.15, 1.85, false);
+          addDecorVase(modelGroup, -4.65, FY + 0.90, -1.45, 0.48, matVaseSand, false);
           addDiningSet(modelGroup, -2.95, FY + 0.02, -1.85, 0);
+          addPendantLight(modelGroup, -2.95, FY + IH - 0.05, -1.85);
           addFloorLamp(modelGroup, -1.35, FY + 0.02, -4.35);
-          addFlowerPlanter(modelGroup, -0.22, FY + 0.02, -4.35, 0.88, null, true);
+          addFlowerPlanter(modelGroup, -0.22, FY + 0.02, -4.35, 0.92, null, true);
 
           // Room 8: Master Bedroom (16.5 м²)
           addBox(modelGroup, 2.75, 0.025, 2.55, 2.80, FY + 0.03, -3.05, matFabricCream, false, true);
           addDetailedBed(modelGroup, 2.75, FY + 0.02, -3.25, 1.78, 2.05, 0, matFabricSage);
           addDetailedWardrobe(modelGroup, 4.66, FY + 0.02, -2.95, 1.95, 0.58, -Math.PI * 0.5);
-          addWallArt(modelGroup, 2.75, FY + 1.72, -4.58, 0);
+          addWallArt(modelGroup, 2.75, FY + 1.75, -4.58, 0, 1.25, 0.76, 1);
+          addDecorVase(modelGroup, 0.88, FY + 0.02, -4.25, 1.25, matVaseSand, true);
           addFlowerPlanter(modelGroup, 4.45, FY + 0.02, -4.35, 0.85, null, true);
 
           // Room 5: Bedroom (13.5 м²)
           addBox(modelGroup, 2.25, 0.025, 2.10, -3.65, FY + 0.03, 2.95, matFabricCream, false, true);
           addDetailedBed(modelGroup, -3.85, FY + 0.02, 2.95, 1.56, 2.0, Math.PI * 0.5, matFabricTerra);
           addDetailedWardrobe(modelGroup, -3.45, FY + 0.02, 1.62, 1.55, 0.56, 0);
+          addWallArt(modelGroup, -1.64, FY + 1.72, 2.95, -Math.PI * 0.5, 1.05, 0.74, 2);
+          addDecorVase(modelGroup, -4.55, FY + 0.02, 4.15, 1.15, matVaseGlaze, true);
 
           // Room 4: Kids / Study Bedroom (13.5 м²)
           addDetailedBed(modelGroup, 1.18, FY + 0.02, 3.28, 1.12, 1.98, Math.PI, matFabricSage);
           addStudyDesk(modelGroup, -0.45, FY + 0.02, 4.22, Math.PI);
           addDetailedWardrobe(modelGroup, 1.56, FY + 0.02, 1.85, 1.18, 0.54, -Math.PI * 0.5);
+          addWallArt(modelGroup, -1.39, FY + 1.72, 2.85, Math.PI * 0.5, 0.96, 0.70, 0);
+          addFlowerPlanter(modelGroup, -1.05, FY + 0.02, 1.62, 0.82, null, true);
 
           // Room 6: Bathroom (5.5 м²)
           addBox(modelGroup, 0.96, 0.12, 0.96, -3.10, FY + 0.08, -0.52, matPorcelain);
@@ -1013,18 +1241,25 @@
           addBox(modelGroup, 0.18, 0.04, 0.18, -3.10, FY + 2.15, -0.52, matChrome);
           addBox(modelGroup, 0.82, 0.78, 0.48, -4.45, FY + 0.41, -0.72, matWoodOak);
           addBox(modelGroup, 0.56, 0.12, 0.36, -4.45, FY + 0.84, -0.72, matPorcelain);
+          addDecorVase(modelGroup, -4.15, FY + 0.82, -0.72, 0.42, matVaseSand, false);
           const mirror = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.04, 24), matMirror);
           mirror.rotation.x = Math.PI * 0.5;
-          mirror.position.set(-4.45, FY + 1.50, -0.96);
+          mirror.position.set(-4.45, FY + 1.50, -0.94);
           modelGroup.add(mirror);
           addBox(modelGroup, 0.42, 0.42, 0.58, -4.65, FY + 0.23, 0.72, matPorcelain);
 
-          // Room 3 & 2: Hall & Entry
-          addBox(modelGroup, 2.55, 0.025, 1.25, -0.25, FY + 0.03, 0.05, matFabricWarm, false, true);
-          addBox(modelGroup, 1.20, 0.78, 0.34, -0.25, FY + 0.41, -0.88, matWoodOak);
+          // Room 3 & 2: Hall & Entry (Richly Styled — Console, Mirror, Oak Slats, Floor Vase, Art, Runner Rug!)
+          addBox(modelGroup, 3.15, 0.025, 1.15, -0.35, FY + 0.03, 0.05, matFabricWarm, false, true);
+          addHallConsole(modelGroup, -1.18, FY + 0.02, -0.82, 0);
+          addDecorVase(modelGroup, -2.18, FY + 0.02, -0.82, 1.15, matVaseSand, true);
+          addWallArt(modelGroup, 0.98, FY + 1.70, 1.06, Math.PI, 1.05, 0.74, 2);
+          addWallArt(modelGroup, -2.42, FY + 1.68, -0.45, Math.PI * 0.5, 0.76, 0.96, 1);
+          addPendantLight(modelGroup, -0.25, FY + IH - 0.05, 0.05);
+          // Entryway (Прихожая): bench, mirror & cabinetry
           addBox(modelGroup, 0.54, 0.78, 0.34, 3.55, FY + 1.58, -0.86, matPorcelain);
           addBox(modelGroup, 0.55, 0.80, 1.05, 4.65, FY + 0.42, 0.08, matKitchen);
           addBox(modelGroup, 1.05, 0.44, 0.38, 2.75, FY + 0.24, 0.92, matWoodDark);
+          addDecorVase(modelGroup, 2.38, FY + 0.02, -0.82, 1.05, matVaseGlaze, true);
 
           const ov = 0.62;
           buildHipRoof(-5.40 - ov, 5.40 + ov, -4.985 - ov, 4.985 + ov, W0 + WH, W0 + WH + 2.55, -1.75, 1.75, -0.35, matBrick);
@@ -1094,22 +1329,27 @@
             { pos: 0.45, width: 1.0, sill: 0.04, height: 2.18, isDoor: true },
           ], -1);
 
-          addBox(modelGroup, 3.55, IH, IT, -1.75, IY, -2.25, matInteriorWall);
-          addBox(modelGroup, 2.35, IH, IT, 2.35, IY, -2.25, matInteriorWall);
-          addBox(modelGroup, 3.40, IH, IT, -1.80, IY, 1.12, matInteriorWall);
-          addBox(modelGroup, 2.35, IH, IT, 2.35, IY, 0.35, matInteriorWall);
-          addBox(modelGroup, 2.40, IH, IT, 2.35, IY, 2.42, matInteriorWall);
-          addBox(modelGroup, IT, IH, 6.2, -0.08, IY, 2.45, matInteriorWall);
-          addBox(modelGroup, IT, IH, 1.4, 1.15, IY, -1.45, matInteriorWall);
+          addTrimmedWall(modelGroup, 3.55, IH, IT, -1.75, IY, -2.25, matInteriorWall);
+          addTrimmedWall(modelGroup, 2.35, IH, IT, 2.35, IY, -2.25, matWallSlate);
+          addTrimmedWall(modelGroup, 3.40, IH, IT, -1.80, IY, 1.12, matInteriorWall);
+          addTrimmedWall(modelGroup, 2.35, IH, IT, 2.35, IY, 0.35, matWallSlate);
+          addTrimmedWall(modelGroup, 2.40, IH, IT, 2.35, IY, 2.42, matInteriorWall);
+          addTrimmedWall(modelGroup, IT, IH, 6.2, -0.08, IY, 2.45, matWallClay);
+          addTrimmedWall(modelGroup, IT, IH, 1.4, 1.15, IY, -1.45, matWallSlate);
+          addWallSlats(modelGroup, 0.03, FY + 0.11, 1.35, 1.85, IH - 0.18, Math.PI * 0.5);
+          addHallConsole(modelGroup, 0.25, FY + 0.02, 1.35, Math.PI * 0.5);
+          addDecorVase(modelGroup, 2.15, FY + 0.02, 2.05, 1.15, matVaseGlaze, true);
 
-          // Rich furniture
+          // Rich furniture & curated art
           addDetailedKitchen(modelGroup, -2.95, FY + 0.02, -4.15, 2.6, false);
           addDiningSet(modelGroup, -1.25, FY + 0.02, -3.75, 0);
+          addPendantLight(modelGroup, -1.25, FY + IH - 0.05, -3.75);
           addDetailedLSoFa(modelGroup, 1.25, FY + 0.02, -4.75);
-          addWallArt(modelGroup, 1.4, FY + 1.72, -2.38, 0);
+          addWallArt(modelGroup, 1.4, FY + 1.72, -2.38, Math.PI, 1.15, 0.76, 0);
           addBox(modelGroup, 0.52, 0.75, 0.34, -2.9, FY + 1.65, -2.42, matPorcelain);
           addDetailedBed(modelGroup, -2.15, FY + 0.02, -0.55, 1.45, 1.95, Math.PI * 0.5, matFabricSage);
           addDetailedBed(modelGroup, -2.05, FY + 0.02, 3.85, 1.65, 2.0, 0, matFabricTerra);
+          addWallArt(modelGroup, -1.85, FY + 1.72, 1.24, 0, 1.05, 0.72, 1);
           addDetailedBed(modelGroup, 1.95, FY + 0.02, 4.25, 1.45, 1.95, Math.PI, matFabricSage);
           addBox(modelGroup, 1.75, 0.55, 0.75, 2.45, FY + 0.29, -1.65, matPorcelain);
           addBox(modelGroup, 0.65, 0.78, 0.45, 2.85, FY + 0.41, -0.25, matWoodOak);
@@ -1180,18 +1420,24 @@
           ], +1);
           addSegmentedWall(modelGroup, matBrick, matFrameDark, W0, WH, WT, "z", 4.43, -4.5, 4.5, [], -1);
 
-          addBox(modelGroup, IT, IH, 3.9, 1.05, IY, -2.4, matInteriorWall);
-          addBox(modelGroup, IT, IH, 3.0, 1.05, IY, 2.85, matInteriorWall);
-          addBox(modelGroup, 3.3, IH, IT, 2.75, IY, 0.35, matInteriorWall);
-          addBox(modelGroup, 3.4, IH, IT, -2.7, IY, -1.05, matInteriorWall);
-          addBox(modelGroup, 3.4, IH, IT, -2.7, IY, 0.85, matInteriorWall);
-          addBox(modelGroup, IT, IH, 2.5, -1.05, IY, 3.1, matInteriorWall);
+          addTrimmedWall(modelGroup, IT, IH, 3.9, 1.05, IY, -2.4, matWallClay);
+          addTrimmedWall(modelGroup, IT, IH, 3.0, 1.05, IY, 2.85, matInteriorWall);
+          addTrimmedWall(modelGroup, 3.3, IH, IT, 2.75, IY, 0.35, matInteriorWall);
+          addTrimmedWall(modelGroup, 3.4, IH, IT, -2.7, IY, -1.05, matWallSlate);
+          addTrimmedWall(modelGroup, 3.4, IH, IT, -2.7, IY, 0.85, matWallSlate);
+          addTrimmedWall(modelGroup, IT, IH, 2.5, -1.05, IY, 3.1, matInteriorWall);
+          addWallSlats(modelGroup, 0.94, FY + 0.11, 2.35, 1.55, IH - 0.18, -Math.PI * 0.5);
+          addHallConsole(modelGroup, 0.74, FY + 0.02, 2.35, -Math.PI * 0.5);
+          addDecorVase(modelGroup, -0.78, FY + 0.02, 1.95, 1.10, matVaseSand, true);
 
-          // Rich detailed furniture
+          // Rich detailed furniture & curated art
           addDetailedKitchen(modelGroup, -3.95, FY + 0.02, -2.65, 2.8, false);
           addDiningSet(modelGroup, -2.45, FY + 0.02, -2.65, Math.PI * 0.5);
+          addPendantLight(modelGroup, -2.45, FY + IH - 0.05, -2.65);
           addDetailedLSoFa(modelGroup, -0.35, FY + 0.02, -3.45);
+          addWallArt(modelGroup, 0.92, FY + 1.72, -2.55, -Math.PI * 0.5, 1.10, 0.76, 0);
           addDetailedBed(modelGroup, 2.75, FY + 0.02, -2.25, 1.72, 1.95, -Math.PI * 0.5, matFabricSage);
+          addWallArt(modelGroup, 2.75, FY + 1.72, 0.22, Math.PI, 1.05, 0.72, 1);
           addDetailedBed(modelGroup, 2.45, FY + 0.02, 2.45, 1.35, 1.95, Math.PI, matFabricTerra);
           addDetailedBed(modelGroup, -3.45, FY + 0.02, 2.35, 1.15, 1.95, Math.PI * 0.5, matFabricSage);
           addStudyDesk(modelGroup, -2.35, FY + 0.02, 3.72, Math.PI);
@@ -1507,13 +1753,13 @@
       else scene.background.copy(dayBg).lerp(duskBg, d);
       scene.fog.color.copy(scene.background);
       sunLight.color.copy(daySunColor).lerp(duskSunColor, d);
-      sunLight.intensity = 1.35 - d * 0.96;
+      sunLight.intensity = isWalkMode ? 0.56 : (1.28 - d * 0.92);
       hemiLight.color.copy(dayHemiSky).lerp(duskHemiSky, d);
-      hemiLight.intensity = isWalkMode ? 1.05 : (0.78 - d * 0.44);
+      hemiLight.intensity = isWalkMode ? 0.42 : (0.74 - d * 0.42);
       matGlass.emissiveIntensity = d * 1.35;
       bbqGlowLight.intensity = 0.65 + d * 1.65;
 
-      const roomLightTarget = isWalkMode ? 0.95 : d * 1.85;
+      const roomLightTarget = isWalkMode ? 0.46 : d * 1.75;
       interiorLights.forEach((pl) => {
         pl.intensity += (roomLightTarget - pl.intensity) * 0.12;
       });
