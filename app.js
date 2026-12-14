@@ -1558,7 +1558,7 @@ const TOUR_ITEMS = {
 
       const target = e.target && e.target.nodeType === 1 ? e.target : null;
       const linkEl = target && target.closest("a, button, [role='button'], [role='tab'], .case-card__media, .finish-thumb, input, select, textarea");
-      const darkEl = target && target.closest(".vision, .chapter-next, .request, .hud-drawer, .footer, .lightbox, .tour-option[aria-selected='true'], .dyn-ai__head, .dyn-ai__fab, .btn--pine, .btn--primary");
+      const darkEl = target && target.closest(".surface-espresso, .surface-pine, .vision, .chapter-next, .request, .chipsa-menu, .hud-drawer, .footer, .lightbox, .tour-option[aria-selected='true'], .dyn-ai__head, .dyn-ai__fab, .btn--pine, .btn--primary");
 
       cursor.classList.toggle("is-hover-link", Boolean(linkEl));
       cursor.classList.toggle("is-on-dark", Boolean(darkEl));

@@ -4308,7 +4308,7 @@ details[open] > summary .faq-item__icon::after {
 }
 
 .surface-espresso .vivid-pill--signal .vivid-pill__dot {
-  background: #DF8A62;
+  background: #C49B72;
 }
 
 .surface-espresso .vivid-pill--emerald {
@@ -4356,7 +4356,7 @@ details[open] > summary .faq-item__icon::after {
 
 .vision-monolith__num em {
   font-style: normal;
-  color: #DF8A62;
+  color: #C49B72;
 }
 
 .vision-monolith__lbl {
@@ -4624,7 +4624,7 @@ details[open] > summary .faq-item__icon::after {
 }
 
 .vision-item__idx {
-  color: var(--signal);
+  color: #C49B72;
 }
 
 .vision-item__title {
