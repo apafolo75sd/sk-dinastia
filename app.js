@@ -380,10 +380,10 @@ const TOUR_ITEMS = {
         return;
       }
 
-      // Continuous, branch-free scroll blend weights
+      // Continuous, branch-free scroll blend weights (strictly ignore hidden chapters where offsetHeight === 0!)
       let evoProgress = 0;
       let evoPresence = 0;
-      if (evolution) {
+      if (evolution && evolution.offsetHeight > 40) {
         const rect = evolution.getBoundingClientRect();
         const span = Math.max(1, evolution.offsetHeight - vh * 0.72);
         evoProgress = clamp01((-rect.top + vh * 0.22) / span);
@@ -393,7 +393,7 @@ const TOUR_ITEMS = {
       }
 
       let reqEvening = 0;
-      if (requestSec) {
+      if (requestSec && requestSec.offsetHeight > 40) {
         const rRect = requestSec.getBoundingClientRect();
         reqEvening = smoothstep(vh * 1.25, vh * 0.15, rRect.top);
       }
