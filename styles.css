@@ -5195,10 +5195,15 @@ body,
     max-width: calc(100vw - 134px);
   }
 
-  .brand__avatar {
+  .hud-brand .brand__avatar,
+  .hud-brand .brand__avatar img {
     width: 34px;
     height: 34px;
     flex-shrink: 0;
+  }
+
+  .living-cursor {
+    display: none !important;
   }
 
   .brand__text {

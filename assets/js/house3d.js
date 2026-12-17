@@ -1552,8 +1552,7 @@
         tgt.roofCut = 0;
         tgt.dusk = 0;
         autoRotate = false;
-        camera.fov = 62;
-        camera.updateProjectionMatrix();
+        updateCameraFov();
         jumpWalkSpot(0);
         walkCur.x = walkTgt.x; walkCur.y = walkTgt.y; walkCur.z = walkTgt.z;
         walkCur.yaw = walkTgt.yaw; walkCur.pitch = walkTgt.pitch;
@@ -1563,8 +1562,7 @@
       }
 
       isWalkMode = false;
-      camera.fov = name === "porch" ? 44 : 36;
-      camera.updateProjectionMatrix();
+      updateCameraFov();
       if (walkNav) walkNav.hidden = true;
       if (hintEl) hintEl.textContent = "Тяните мышкой или пальцем для вращения 360° · выберите ракурс или прогулку внутри";
 
@@ -1663,11 +1661,23 @@
     if (zoomInBtn) zoomInBtn.addEventListener("click", () => { tgt.radius = Math.max(5.0, tgt.radius - 2.4); });
     if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => { tgt.radius = Math.min(26.0, tgt.radius + 2.4); });
 
+    function updateCameraFov() {
+      const portrait = camera.aspect < 0.95;
+      if (isWalkMode) {
+        camera.fov = portrait ? 72 : 62;
+      } else if (activePreset === "porch") {
+        camera.fov = portrait ? 56 : 44;
+      } else {
+        camera.fov = portrait ? 54 : 36;
+      }
+      camera.updateProjectionMatrix();
+    }
+
     function resize() {
       const rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       camera.aspect = rect.width / rect.height;
-      camera.updateProjectionMatrix();
+      updateCameraFov();
       renderer.setSize(rect.width, rect.height, false);
     }
 
