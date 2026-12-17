@@ -4917,13 +4917,571 @@ body.is-chapter-fade #main {
 
 @media (max-width: 720px) {
   .scroll-rail { display: none; }
-  .chapter-lead-section { padding-top: 96px; }
-  .house3d-toolbar { bottom: 32px; gap: 5px; }
-  .house3d-walk-nav { bottom: 72px; }
-  .house3d-pill { padding: 6px 9px; font-size: 9.5px; }
-  .house3d-plan-btn { padding: 5px 9px; font-size: 9.5px; }
-  .house3d-badge { font-size: 8.5px; padding: 4px 8px; }
-  .house3d-hint { font-size: 9.5px; }
+}
+
+/* ==========================================================================
+   Multi-Device Adaptive System (Large Desktop PC Scale + Tablet + Mobile)
+   ========================================================================== */
+html,
+body,
+.site-shell {
+  overflow-x: clip;
+}
+
+/* 1. Desktop PC & Wide Monitors (generous scale — fixes "looks small on PC") */
+@media (min-width: 1121px) and (max-width: 1620px) {
+  .container {
+    width: 100%;
+    max-width: 1580px;
+    padding-left: 164px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1621px) {
+  .container {
+    width: 100%;
+    max-width: 1740px;
+    padding-left: 176px;
+    padding-right: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 17px;
+  }
+
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+  }
+
+  .vivid-pill {
+    font-size: 11.5px;
+    padding: 7px 14px;
+  }
+
+  .section-title {
+    font-size: clamp(40px, 4.4vw, 70px);
+  }
+
+  .lead-text {
+    font-size: clamp(17.5px, 1.25vw, 21px);
+  }
+
+  .btn {
+    min-height: 54px;
+    padding: 14px 34px;
+    font-size: 13.5px;
+  }
+
+  .btn--sm {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 12.5px;
+  }
+
+  .pill-btn {
+    padding: 11px 22px;
+    font-size: 12.5px;
+  }
+
+  /* Bigger Desktop Hero & Pillars */
+  .hero__split-right .hero__lead {
+    font-size: clamp(18px, 1.3vw, 22px);
+  }
+
+  .hero__trust {
+    font-size: 14.5px;
+  }
+
+  .hero-pillar__title {
+    font-size: 26px;
+  }
+
+  .hero-pillar__desc {
+    font-size: 15.5px;
+  }
+
+  /* Bigger Desktop HUD Chrome */
+  .hud-nav {
+    padding: 13px 30px;
+  }
+
+  .hud-nav a {
+    font-size: 14px;
+  }
+
+  .hud-discuss-card {
+    width: 244px;
+    height: 92px;
+    padding: 13px 16px;
+  }
+
+  .hud-discuss-card__meta {
+    font-size: 12px;
+  }
+
+  .hud-discuss-card__label {
+    font-size: 13px;
+  }
+
+  .hud-menu-btn {
+    min-width: 136px;
+    height: 52px;
+    font-size: 15.5px;
+  }
+
+  /* Bigger Desktop Quick Hub, Vision & Cases */
+  .quick-hub__card {
+    padding: 30px 28px 28px;
+  }
+
+  .quick-hub__num {
+    font-size: 26px;
+  }
+
+  .quick-hub__title {
+    font-size: 29px;
+  }
+
+  .quick-hub__desc {
+    font-size: 16px;
+  }
+
+  .quick-hub__go {
+    font-size: 13px;
+  }
+
+  .vision-monolith__lbl {
+    font-size: 12.5px;
+  }
+
+  .vision-item__title {
+    font-size: 28px;
+  }
+
+  .vision-item__text {
+    font-size: 16.5px;
+  }
+
+  .case-card__meta {
+    font-size: 12.5px;
+  }
+
+  .case-card__title {
+    font-size: 26px;
+  }
+
+  .case-card__specs,
+  .case-card__cadastral {
+    font-size: 15.5px;
+  }
+
+  .poi-card__title {
+    font-size: 22px;
+  }
+
+  .poi-card__desc {
+    font-size: 15px;
+  }
+
+  /* Commanding Full-Scale 3D Studio on PC */
+  .tour-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(350px, 0.72fr);
+    gap: clamp(28px, 3vw, 48px);
+  }
+
+  .theater-frame.is-3d {
+    aspect-ratio: 16 / 10;
+    min-height: clamp(480px, 56vh, 660px);
+  }
+
+  .house3d-badge {
+    font-size: 11px;
+    padding: 7px 14px;
+  }
+
+  .house3d-plan-btn {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+
+  .house3d-pill {
+    font-size: 12px;
+    padding: 9px 16px;
+  }
+
+  .house3d-room-btn {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+
+  .house3d-hint {
+    font-size: 12px;
+  }
+
+  .tour-option__title {
+    font-size: 17px;
+  }
+
+  .tour-option__sub {
+    font-size: 14.5px;
+  }
+}
+
+/* Extra-wide PC monitors (1920px Full HD / 2K / 4K) */
+@media (min-width: 1760px) {
+  html {
+    font-size: 18px;
+  }
+
+  .hero__main .display-title {
+    font-size: clamp(92px, 6.4vw, 134px);
+  }
+
+  .theater-frame.is-3d {
+    min-height: clamp(560px, 60vh, 720px);
+  }
+
+  .yandex-map-frame {
+    height: 620px;
+  }
+}
+
+/* 2. Tablet & Narrow Desktop (721px – 1120px) */
+@media (max-width: 1120px) {
+  .container {
+    width: 100%;
+    padding-inline: clamp(18px, 3.5vw, 36px);
+  }
+
+  .theater-frame.is-3d {
+    aspect-ratio: 16 / 11;
+    min-height: 440px;
+  }
+}
+
+/* 3. Mobile Phones (<= 720px — iPhone / Android) */
+@media (max-width: 720px) {
+  html {
+    font-size: 15.5px;
+  }
+
+  .container {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .section {
+    padding-block: 52px;
+  }
+
+  .chapter-lead-section {
+    padding-top: 90px;
+  }
+
+  /* Compact Single-Row Phone Top Bar */
+  .hud-top__inner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .hud-brand {
+    padding: 4px 12px 4px 5px;
+    gap: 8px;
+    min-width: 0;
+    max-width: calc(100vw - 134px);
+  }
+
+  .brand__avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand__text {
+    min-width: 0;
+  }
+
+  .brand__name {
+    font-size: 16.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .brand__sub {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .menu-toggle {
+    min-width: 102px;
+    height: 42px;
+    padding: 0 13px;
+    gap: 7px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  /* Mobile Hero Ergonomics */
+  .hero {
+    min-height: auto;
+    padding-top: 86px;
+    padding-bottom: 44px;
+  }
+
+  .hero__eyebrow-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero__main {
+    padding-block: 16px 24px;
+  }
+
+  .hero__main .display-title {
+    font-size: clamp(34px, 10.2vw, 48px);
+    line-height: 0.98;
+  }
+
+  .hero__split {
+    margin-top: 18px;
+    gap: 18px;
+  }
+
+  .hero__split-right .hero__lead {
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 20px;
+    font-size: 12.5px;
+  }
+
+  .hero__trust {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .hero__bottom {
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  /* Mobile Vision Stats & Cards */
+  .vision-monolith__item {
+    padding: 20px 12px;
+  }
+
+  .vision-monolith__num {
+    font-size: 36px;
+  }
+
+  .vision-monolith__lbl {
+    font-size: 10px;
+  }
+
+  /* Mobile Tall Interactive 3D Studio (unobstructed canvas + scrollable pill strips) */
+  .theater-frame.is-3d {
+    aspect-ratio: auto;
+    min-height: 440px;
+    height: 62dvh;
+    max-height: 540px;
+  }
+
+  .house3d-top-left {
+    top: 10px;
+    left: 10px;
+    right: 54px;
+    gap: 6px;
+  }
+
+  .house3d-badge {
+    font-size: 8.5px;
+    padding: 4px 8px;
+    letter-spacing: 0.06em;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .house3d-plans {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    gap: 5px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .house3d-plans::-webkit-scrollbar,
+  .house3d-toolbar::-webkit-scrollbar,
+  .house3d-walk-nav::-webkit-scrollbar,
+  .catalog-filters::-webkit-scrollbar,
+  .map-mode-switch::-webkit-scrollbar {
+    display: none;
+  }
+
+  .house3d-plan-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .house3d-zoom {
+    top: 10px;
+    right: 10px;
+  }
+
+  .house3d-zoom__btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .house3d-toolbar {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .house3d-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .house3d-walk-nav {
+    left: 10px;
+    right: 10px;
+    bottom: 54px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .house3d-room-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .house3d-hint {
+    display: none;
+  }
+
+  .tour-option {
+    padding: 14px 10px;
+    grid-template-columns: 30px 1fr;
+  }
+
+  .tour-option__tag {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  /* Mobile Cases, Filters & Map */
+  .catalog-filters,
+  .map-mode-switch,
+  .object-views {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .catalog-filters .pill-btn,
+  .map-mode-switch .pill-btn,
+  .object-views .pill-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 15px;
+    font-size: 11px;
+  }
+
+  .case-card__actions {
+    flex-direction: column;
+  }
+
+  .case-card__actions .btn {
+    width: 100%;
+  }
+
+  .location-map-shell {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .location-map__svg {
+    min-width: 620px;
+  }
+
+  .yandex-map-frame {
+    height: 360px;
+  }
+
+  /* Prevent iOS Safari input auto-zoom + comfortable mobile buttons & footer clearance */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .chapter-next__btn {
+    min-height: 230px;
+    padding: 44px 18px;
+  }
+
+  .chapter-next__title {
+    font-size: clamp(28px, 8.2vw, 40px);
+  }
+
+  .site-footer {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand__sub {
+    display: none;
+  }
+
+  .menu-toggle {
+    min-width: 96px;
+    padding: 0 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
